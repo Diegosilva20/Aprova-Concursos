@@ -1,0 +1,22 @@
+schema_version: 1
+project_id: "aprova-concursos"
+mode: "single-repo"
+
+# Caminhos relativos ao diretório que contém este arquivo.
+# A chave é o papel lógico usado em target_repository_role nas tasks.
+repositories:
+  pda:
+    path: "."
+  app:
+    path: "."
+
+pda_paths:
+  inputs: "docs/inputs"
+  product: "docs/product"
+  architecture: "docs/architecture"
+  planning: "docs/planning"
+  testing: "docs/testing"
+  implementation: "docs/implementation"
+  development_plan: "docs/planning/DEVELOPMENT_PLAN.md"
+  project_state: "docs/implementation/PROJECT_STATE.md"
+  features: "docs/features"
