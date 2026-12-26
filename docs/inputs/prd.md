@@ -1,12 +1,12 @@
 # PRD — Aprova Concursos
 ## Plataforma inteligente de preparação para concursos públicos
 
-**Versão:** 3.0  
-**Status:** Escopo enxuto e especificações fechadas para início do MVP  
-**Produto:** Web App Mobile-First instalável (sem modo offline no MVP)  
+**Versão:** 1.0  
+**Status:** Documento inicial de requisitos  
+**Produto:** Plataforma web responsiva (PWA)  
 **Mercado inicial:** Concursos municipais de Goiás  
 **Primeiro preparatório:** Concurso da Prefeitura de Itaberaí – GO  
-**Modelo comercial (MVP):** Pagamento único de **R$ 19,90 por cargo** via Pix (sem mensalidade, sem combos/cupons no lançamento).
+**Modelo comercial:** Pagamento único por cargo, a partir de R$ 19,90.
 
 ---
 
@@ -14,436 +14,772 @@
 
 ## 1.1. Descrição
 
-O **Aprova Concursos** é uma plataforma digital de preparação para concursos públicos focada em **concursos municipais**, oferecendo banco de questões comentadas, modo estudo com feedback imediato, simulados cronometrados fiéis ao edital e acompanhamento de desempenho individual.
+O Aprova Concursos é uma plataforma digital de preparação para concursos públicos que oferece simulados, banco de questões, provas anteriores, acompanhamento de desempenho e recursos de inteligência artificial para auxiliar candidatos em sua preparação.
 
-O primeiro lançamento será direcionado ao concurso da **Prefeitura de Itaberaí – GO**, validando o modelo com um MVP enxuto e rápido de entregar, construído sobre uma base de questões reutilizável para expandir para outros municípios de Goiás e diferentes bancas organizadoras.
+O produto será inicialmente direcionado ao concurso da Prefeitura de Itaberaí, em Goiás, com possibilidade de expansão para outros municípios, órgãos públicos e bancas organizadoras.
 
-O candidato acessa a página do cargo, **testa gratuitamente 5 questões reais sem precisar criar conta**, e decide comprar o preparatório completo por **R$ 19,90 no Pix** com liberação automática em segundos.
+A plataforma permitirá que o candidato escolha um concurso, selecione o cargo desejado e adquira acesso ao respectivo preparatório.
+
+Cada cargo terá conteúdos, disciplinas, questões e simulados específicos, respeitando as exigências do edital e o perfil da banca organizadora.
 
 ## 1.2. Problema que o produto resolve
 
-Candidatos de concursos municipais enfrentam dores pouco atendidas por grandes cursinhos:
+Candidatos de concursos municipais frequentemente enfrentam dificuldades como:
 
-- Falta de questões e simulados direcionados ao cargo específico do edital municipal.
-- **Ausência quase total de questões de Legislação Municipal** (Lei Orgânica, Estatuto dos Servidores) e **Conhecimentos Locais** (História e Geografia do município), ignorados por plataformas nacionais.
-- Alto custo e assinatura mensal obrigatória de cursos preparatórios tradicionais.
-- Experiência ruim no celular (PDFs difíceis de ler, excesso de etapas até estudar).
-- Falta de visibilidade sobre em quais disciplinas e assuntos o candidato mais erra.
+- Falta de materiais de estudo direcionados ao cargo pretendido.
+- Dificuldade para encontrar questões de provas anteriores.
+- Necessidade de utilizar diversas plataformas para estudar.
+- Falta de clareza sobre quais disciplinas precisam de mais atenção.
+- Dificuldade em identificar os assuntos mais recorrentes nas provas.
+- Alto custo de cursos preparatórios tradicionais.
 
-## 1.3. Proposta de valor e diferencial competitivo
+O Aprova Concursos busca oferecer uma alternativa acessível, prática e direcionada.
 
-**Preparação direta ao ponto para o seu concurso municipal, seu cargo e sua banca — incluindo legislação e conhecimentos locais — por R$ 19,90 em pagamento único.**
+## 1.3. Proposta de valor
 
-Diferenciais centrais:
+**Preparação direcionada para o seu concurso, seu cargo e sua banca, por um preço acessível.**
 
-1. **Hiperfoco local:** questões autorais inéditas e comentadas de Lei Orgânica, legislação municipal e conhecimentos locais (onde os grandes players não atuam).
-2. **Degustação sem atrito:** 5 questões grátis do cargo antes mesmo de criar conta ou pagar.
-3. **Estudo prático no celular:** Modo Estudo (feedback e explicação imediatos + filtro de erros) e Modo Simulado (prova cronometrada com distribuição e pesos do edital).
-4. **Explicações didáticas completas:** comentário da alternativa correta e justificativa do erro de cada alternativa incorreta, revisadas antes da publicação.
+O diferencial está na combinação de:
 
----
-
-# 2. Objetivos e indicadores de sucesso
-
-## 2.1. Objetivos do MVP
-
-- Lançar rapidamente uma versão comercial enxuta, segura e confiável para o concurso de **Itaberaí – GO**.
-- Validar demanda real e taxa de conversão antes de construir funcionalidades secundárias (combos, cartão, gamificação, IA ao vivo).
-- Manter custo fixo adicional próximo de zero utilizando a **VPS existente + Neon Postgres (free tier) + Cloudflare R2**.
-- Garantir qualidade editorial, integridade histórica (versionamento de questões) e segurança jurídica sobre a procedência do conteúdo.
-
-## 2.2. Indicadores de sucesso (Fase 1 — Itaberaí, 90 dias)
-
-| Indicador | Definição | Meta inicial |
-|---|---|---|
-| Primeiras vendas | Pedidos Pix confirmados | 50 vendas |
-| Validação comercial | Compradores únicos | 100 compradores |
-| Taxa de degustação | Visitantes da página do cargo que iniciam as 5 questões grátis | ≥ 25% |
-| Conversão geral | Visitantes únicos da página do cargo → compra paga | ≥ 2,5% |
-| Conversão pós-degustação | Visitantes que concluem as 5 questões grátis → compra paga | ≥ 8% |
-| Engajamento | Média de questões respondidas por comprador nos 7 primeiros dias | ≥ 40 questões |
-| Retenção D7 | Compradores que voltam a estudar em até 7 dias após a compra | ≥ 30% |
-| Qualidade do banco | Questões sinalizadas com erro confirmado | < 2% do acervo |
+1. Conteúdo organizado por concurso e cargo.
+2. Questões baseadas em provas anteriores.
+3. Simulados personalizados.
+4. Análise do desempenho individual.
+5. Inteligência artificial aplicada à explicação e recomendação de estudos.
 
 ---
 
-# 3. Público-alvo e diretrizes de UX
+# 2. Objetivos do produto
+
+## 2.1. Objetivos principais
+
+- Criar uma plataforma comercializável de preparação para concursos.
+- Validar o modelo de negócio utilizando o concurso de Itaberaí como primeiro produto.
+- Permitir a comercialização independente de preparatórios por cargo.
+- Construir uma estrutura tecnológica reutilizável para novos concursos.
+- Oferecer uma experiência simples, especialmente para usuários que estudam pelo celular.
+- Automatizar o máximo possível da administração dos conteúdos e questões.
+
+## 2.2. Objetivos comerciais
+
+- Comercializar preparatórios pelo preço inicial de R$ 19,90.
+- Trabalhar com pagamento único, sem mensalidade obrigatória.
+- Aumentar o número de compradores por meio de divulgação digital e regional.
+- Expandir gradualmente para concursos de outros municípios.
+- Possibilitar a venda de múltiplos preparatórios para o mesmo usuário.
+
+## 2.3. Indicadores de sucesso
+
+| Indicador | Objetivo inicial |
+|---|---|
+| Primeiras vendas | 50 acessos |
+| Validação comercial | 100 compradores |
+| Conversão | Medir visitantes que compram |
+| Engajamento | Simulados iniciados por comprador |
+| Retenção | Usuários que retornam para estudar |
+| Satisfação | Avaliação dos candidatos |
+
+As metas serão revisadas após o primeiro lançamento.
+
+---
+
+# 3. Público-alvo
 
 ## 3.1. Público principal
 
-Candidatos de concursos públicos municipais (nível fundamental, médio, técnico e superior) que:
+Pessoas que pretendem participar de concursos públicos municipais, especialmente candidatos que:
 
-- Estudam majoritariamente pelo **smartphone** (muitas vezes em 4G ou intervalos curtos).
-- Preferem pagar um valor único baixo via **Pix Copia e Cola** sem assinatura recorrente.
-- Têm níveis variados de familiaridade com tecnologia e abandonam fluxos longos ou confusos.
+- Estão se preparando para concursos de prefeituras.
+- Procuram materiais específicos para determinado cargo.
+- Não desejam investir em cursos preparatórios caros.
+- Preferem estudar pelo celular.
+- Precisam praticar questões e realizar simulados.
 
-## 3.2. Diretrizes de experiência (Mobile-First)
+## 3.2. Perfil de utilização
 
-- **Zero fricção na entrada:** responder 5 questões reais do cargo sem login.
-- **Transparência antes da compra:** mostrar claramente na página do cargo as disciplinas do edital, a **quantidade real de questões disponíveis na plataforma por disciplina**, o preço (R$ 19,90) e a regra de validade do acesso.
-- **Legibilidade mobile:** tipografia confortável para enunciados, contraste adequado e botões amplos para seleção de alternativas em telas a partir de 360px.
-- **Checkout direto ao ponto:** conta simples (nome, e-mail e senha) → QR Code + botão "Copiar código Pix" → liberação automática na própria tela assim que o pagamento é confirmado.
-- **Botão "Reportar erro"** acessível em todas as questões.
+O sistema deverá ser acessível para usuários com diferentes níveis de familiaridade com tecnologia.
+
+A interface deverá priorizar:
+- Navegação intuitiva.
+- Linguagem simples.
+- Botões e textos de fácil compreensão.
+- Boa experiência em smartphones.
+- Carregamento rápido.
+- Poucas etapas entre entrar na plataforma e começar a estudar.
 
 ---
 
-# 4. Modelo comercial e regras de negócio
+# 4. Modelo de negócio
 
-## 4.1. Oferta do MVP (Foco total em validação)
+## 4.1. Modelo comercial
 
-No lançamento, o produto será comercializado **exclusivamente como preparatório individual por cargo pelo preço único de R$ 19,90**.
+O modelo será baseado na venda de acessos individuais aos preparatórios de cada cargo.
 
-- **Decisão explícita de escopo:** **combos, pacotes multi-cargo e cupons de desconto ficam adiados para a v1.1** (após validar as primeiras 30–50 vendas). Isso simplifica a proposta de valor, reduz complexidade de checkout/reembolso parcial e elimina atraso no lançamento.
-- O candidato que prestar mais de um cargo pode adquirir cada preparatório separadamente usando a mesma conta; os acessos são independentes e acumulativos.
-- O sistema impede compra duplicada de um cargo cujo usuário já possua acesso ativo.
-- **Atribuição simples:** o pedido registra passivamente parâmetros de URL (`utm_source`, `utm_medium`, `utm_campaign`) para identificar quais canais de divulgação trazem vendas, sem exigir gestão de cupons no MVP.
+**Preço inicial: R$ 19,90 por cargo.**
 
-## 4.2. Acesso gratuito vs. acesso pago
+Exemplo:
+
+| Produto | Preço |
+|---|---:|
+| Itaberaí — Assistente Administrativo | R$ 19,90 |
+| Itaberaí — Professor | R$ 19,90 |
+| Itaberaí — Agente de Saúde | R$ 19,90 |
+| Outro concurso — Cargo específico | R$ 19,90 |
+
+Os cargos apresentados são exemplos ilustrativos. Os cargos reais deverão ser cadastrados conforme o edital.
+
+## 4.2. Regras comerciais
+
+- O usuário poderá criar uma conta gratuitamente.
+- Poderá visualizar os concursos disponíveis.
+- Poderá consultar os cargos e as informações gerais dos preparatórios.
+- A compra será realizada individualmente por cargo.
+- Cada compra liberará somente o preparatório correspondente.
+- O usuário poderá adquirir outros preparatórios utilizando a mesma conta.
+- As compras deverão ficar registradas no histórico do usuário.
+
+## 4.3. Acesso gratuito e acesso pago
+
+A proposta inicial é utilizar um modelo freemium.
 
 **Acesso gratuito:**
-- Navegação pelo catálogo de concursos e cargos, com resumo do edital e contagem real de questões por disciplina.
-- Degustação de **5 questões reais por cargo sem exigir cadastro** (com pontuação final e explicação comentada de amostra).
-- Criação de conta gratuita para consultar histórico de compras e acessos.
+- Cadastro e autenticação.
+- Visualização dos concursos.
+- Visualização dos cargos.
+- Informações gerais sobre cada preparatório.
+- Visualização de uma demonstração de questões.
 
-**Acesso pago (R$ 19,90 por cargo adquirido):**
-- Banco completo de questões vinculadas àquele cargo.
-- **Modo Estudo** (filtros por disciplina, assunto e *"Somente que errei"* + feedback e explicação imediatos).
-- **Modo Simulado** (Simulado Oficial do Cargo com pesos do edital e Simulado Rápido por Disciplina, cronometrados).
-- Explicações completas (justificativa da alternativa correta e de cada incorreta).
-- Histórico de tentativas e painel de desempenho por disciplina e assunto.
+**Acesso pago:**
+- Banco completo de questões do preparatório.
+- Simulados completos.
+- Correção automática.
+- Explicações das questões.
+- Histórico de desempenho.
+- Estatísticas individuais.
+- Recomendações de revisão.
 
----
+O acesso deverá ter uma validade configurável por preparatório, preferencialmente vinculada ao calendário do concurso.
 
-# 5. Pagamentos, direitos de acesso e conformidade jurídica
-
-## 5.1. Fluxo de pagamento (Pix — Mercado Pago)
-
-- Integração inicial exclusiva com **Pix via Mercado Pago**, encapsulada atrás de uma interface `PaymentProvider` (permitindo adicionar cartão ou outro gateway na v1.1 sem reescrever o domínio).
-- **Máquina de estados (`orders` e `payments`):**
-  - `pending`: cobrança Pix criada com expiração de **30 minutos**.
-  - `paid`: pagamento confirmado e acesso liberado.
-  - `expired`: Pix venceu sem pagamento.
-  - `cancelled`: cancelado antes da confirmação.
-  - `refunded` / `chargeback`: pagamento estornado ou contestado.
-- **Prevenção de cobranças duplicadas:** se o usuário já possuir um Pix `pending` dentro da janela de validade para o mesmo cargo, o sistema reapresenta o mesmo QR Code / Copia e Cola em vez de criar uma nova transação.
-
-## 5.2. Confirmação em dupla verificação e reconciliação
-
-O acesso **jamais** é liberado apenas por retorno do navegador. A confirmação segue obrigatoriamente 4 passos no backend:
-
-1. **Validação de autenticidade:** o endpoint de webhook valida a assinatura criptográfica HMAC (`x-signature`) enviada pelo Mercado Pago.
-2. **Idempotência:** verifica e registra o identificador do evento na tabela `webhook_events` (`external_event_id` UNIQUE), ignorando reenvios duplicados com HTTP 200.
-3. **Confirmação direta na API do gateway:** o servidor consulta `GET /v1/payments/{id}` no Mercado Pago confirmando `status === "approved"`, valor pago idêntico a `order.amount_cents` e `external_reference === order.id`.
-4. **Efetivação atômica:** em transação SQL única no PostgreSQL, atualiza `payment` e `order` para `paid`, cria `access_grant` (`status = active`) e dispara e-mail de confirmação via Resend.
-
-- **Experiência na tela:** enquanto o usuário aguarda na tela do Pix, um polling leve verifica o status do pedido e redireciona automaticamente para o preparatório segundos após o webhook processar.
-- **Fallback operacional (Reconciliação):** caso algum webhook falhe ou atrase, o painel administrativo oferece o botão **"Reconsultar pagamento no Mercado Pago"** (que executa os passos 3 e 4 manualmente) e uma rotina periódica leve pode verificar pedidos `pending` recentes.
-
-## 5.3. Duração do preparatório e adiamento de prova
-
-Regra exibida de forma clara antes da compra:
-
-- O acesso ao cargo adquirido é válido até **30 dias após a data oficial da prova do concurso**, garantindo sempre um **prazo mínimo de 180 dias corridos** a partir da confirmação do pagamento (prevalecendo a data mais distante).
-- **Prorrogação em caso de adiamento/suspensão:** o registro em `access_grants` possui a flag `sync_with_contest_exam_date = true`. Caso a prefeitura adie a prova, o administrador atualiza `exam_date` no concurso e aciona a prorrogação em lote, estendendo automaticamente `expires_at` de todos os acessos vinculados.
-
-## 5.4. Reembolso (CDC) e revogação de acesso
-
-- **Direito de arrependimento (CDC Art. 49):** garantido integralmente em até **7 dias corridos** após a confirmação do pagamento, mediante solicitação simples por e-mail/canal de suporte e estorno via Mercado Pago.
-- **Revogação automática:** ao receber webhook de `refunded` ou `chargeback` (ou ao confirmar estorno pelo admin), o sistema altera imediatamente `access_grant.status` para `revoked`, grava `revoked_at`, `revoked_reason` e registra em `audit_logs`. O bloqueio ao conteúdo pago ocorre na hora, preservando os registros financeiros/fiscais do pedido.
-- **Suspensão administrativa:** em caso comprovado de fraude, scraping ou compartilhamento abusivo de credenciais (conforme Termos de Uso), o admin pode suspender a conta ou revogar o acesso com justificativa obrigatória registrada em auditoria.
-
-## 5.5. Procedência e autorização de uso das questões (Compliance autoral)
-
-Para evitar passivos jurídicos e não travar o lançamento dependendo de autorizações lentas de bancas:
-
-- **Estratégia prioritária do MVP:** compor o banco majoritariamente com questões **100% autorais (`autoral`)** e **autorais assistidas por IA revisadas (`ia_revisada`)**, modeladas no estilo, formato e grau de dificuldade da banca organizadora, utilizando exclusivamente **legislação pública oficial** (que não possui proteção autoral conforme Art. 8º, IV da Lei 9.610/98), conhecimentos gerais e textos próprios ou em domínio público.
-- **Restrição rigorosa para questões de provas anteriores (`oficial`):**
-  - Somente cadastrar quando a origem pública for verificada (`banca`, `órgão`, `ano`, `cargo`) e não houver restrição expressa conhecida.
-  - **Proibição absoluta** de copiar integralmente obras de terceiros protegidas por direitos autorais (tirinhas, charges, crônicas, poemas, reportagens jornalísticas) sem autorização formal do titular. Questões de interpretação de texto devem utilizar textos próprios, textos em domínio público ou atos normativos/oficiais.
-- **Transparência de procedência:** toda questão informa claramente sua origem (`Autoral`, `Autoral (revisada)` ou `Prova pública — Banca/Órgão/Ano`), jamais apresentando questão autoral/IA como oficial.
-- **Notice & Takedown:** cláusula explícita nos Termos de Uso com canal de contato para remoção; qualquer questão contestada por banca ou titular de direitos pode ser despublicada (`archived`) em até 24 horas pelo painel administrativo.
+Essa validade deverá ser definida antes da comercialização.
 
 ---
 
-# 6. Gestão, vínculo, versionamento e qualidade das questões
+# 5. Estrutura funcional da plataforma
 
-## 6.1. Vínculo entre questões e cargos (Modelo em 2 camadas)
+A plataforma será organizada em três níveis:
 
-Para reaproveitar questões entre cargos e futuros concursos sem perder aderência ao edital:
+**Nível 1 — Concursos**
 
-1. **Camada 1 — Vínculo automático por taxonomia (`scope = general`):**
-   - Questões de disciplinas gerais (Português, Matemática, Informática, Raciocínio Lógico, Conhecimentos Gerais) são cadastradas com `subject_id + topic_id + education_level`.
-   - Cada cargo declara sua matriz do edital em `position_subjects` (disciplina, `exam_question_count` e `weight`) e, opcionalmente, `position_topics` (assuntos específicos do edital) + `education_level` do cargo.
-   - O preparatório puxa automaticamente as questões publicadas daquela taxonomia cujo nível de escolaridade seja compatível com o cargo.
-2. **Camada 2 — Vínculo explícito/exclusivo + exceções:**
-   - **Escopo municipal (`scope = contest`, `contest_scope_id`):** questões de Lei Orgânica, Estatuto dos Servidores e História/Geografia de Itaberaí ficam disponíveis para todos os cargos daquele concurso que exigem essas disciplinas.
-   - **Escopo exclusivo de cargo (`scope = position`, `position_scope_id`):** questões de Conhecimentos Específicos de um cargo específico (ex.: Técnico de Enfermagem, Professor).
-   - **Ajuste fino (`position_question_overrides`):** permite incluir ou excluir pontualmente uma questão de um cargo específico sem alterar o restante do banco.
+Representa cada processo seletivo ou concurso público cadastrado.
 
-## 6.2. Versionamento de questões (3 níveis)
+Exemplo:
+- Prefeitura de Itaberaí – GO.
+- Prefeitura de Goiânia – GO.
+- Prefeitura de Anápolis – GO.
 
-Para manter a integridade das estatísticas e do histórico dos candidatos quando uma questão já respondida precisa de ajuste:
+**Nível 2 — Cargos**
 
-| Nível | Tipo de alteração | Comportamento no sistema |
-|---|---|---|
-| **Nível 1 — Cosmética** | Ortografia, pontuação, clareza do texto ou melhoria na explicação (**sem mudar sentido nem gabarito**) | Edita in-place, incrementa `version` e salva snapshot JSON anterior em `question_revisions`. Histórico dos alunos não muda. |
-| **Nível 2 — Correção de gabarito** | Alternativa correta estava marcada incorretamente | Salva snapshot em `question_revisions`, atualiza `is_correct` e **recalcula `user_answers.is_correct` e a nota das tentativas impactadas**, exibindo aviso *"Gabarito revisado"* no histórico afetado. |
-| **Nível 3 — Mudança substancial ou Anulação** | Alteração que muda o sentido do enunciado/alternativas ou questão inválida/desatualizada por mudança de lei | **Nunca sobrescrever** se já houver respostas: (a) para alteração substancial, arquiva a versão antiga (`archived`) e cria nova questão vinculada via `parent_question_id` (`version + 1`); (b) para anulação, altera status para `annulled` (sai de novos estudos/simulados e recebe selo *"Anulada"* nas tentativas antigas). |
+Cada concurso poderá possuir diversos cargos.
 
-## 6.3. Critérios obrigatórios de revisão e aprovação para IA (Gate humano)
+Exemplo:
+- Assistente Administrativo.
+- Professor.
+- Técnico em Enfermagem.
+- Agente Administrativo.
 
-No MVP, a IA atua exclusivamente em **fluxo offline/CLI** para gerar rascunhos de questões autorais e explicações estruturadas em JSON (custo marginal R$ 0 por aluno). Toda questão entra obrigatoriamente com `status = draft` e só pode passar para `published` após revisão humana aprovar **todos os 6 critérios**:
+**Nível 3 — Preparatórios**
 
-1. **Aderência ao edital e escolaridade:** o assunto consta no conteúdo programático do cargo e a dificuldade condiz com o nível exigido.
-2. **Fundamentação verificável (zero alucinação):** para legislação e normas, o texto legal citado foi conferido na fonte oficial vigente (artigo, inciso, parágrafo e redação atual), com referência citada na explicação.
-3. **Unicidade do gabarito:** existe exatamente **1 alternativa inequivocamente correta** e os distratores são claramente falsos, sem dupla interpretação.
-4. **Qualidade pedagógica da explicação:** explica de forma clara e direta por que a correta está certa e por que cada alternativa incorreta está errada.
-5. **Conformidade autoral e de procedência:** marcada como `origin = ia_revisada` (nunca `oficial`) e livre de cópia indevida de textos protegidos.
-6. **Auditoria editorial preenchida:** campos `reviewed_by`, `reviewed_at` e `source_reference` registrados antes da publicação.
+Cada cargo possuirá seu próprio ambiente de estudos, contendo:
 
----
+- Disciplinas.
+- Assuntos.
+- Questões.
+- Simulados.
+- Provas anteriores.
+- Estatísticas.
+- Recomendações de estudo.
 
-# 7. Requisitos funcionais do MVP
-
-## RF01 — Cadastro, autenticação e controle de sessões
-- Cadastro e login por **e-mail e senha** (via Better Auth), logout, recuperação de senha via e-mail (Resend) e edição básica do perfil.
-- Consulta ao histórico de pedidos e acessos ativos (com data de validade).
-- Perfis (`role`): `student`, `reviewer`, `admin`.
-- **Proteção contra compartilhamento:** limite de **1 sessão ativa simultânea** (configurável até 2); novo login encerra automaticamente a sessão anterior com aviso amigável.
-
-## RF02 — Catálogo público, páginas de cargo e degustação sem login
-- Páginas públicas indexáveis (SEO + Open Graph para WhatsApp/Instagram):
-  - Catálogo de concursos (`/concursos/[slug-concurso]`).
-  - Página do cargo (`/concursos/[slug-concurso]/[slug-cargo]`) exibindo requisitos do edital, disciplinas com nº de questões e pesos, **quantidade real de questões disponíveis na plataforma**, preço (R$ 19,90) e validade do acesso.
-- **Degustação gratuita sem login:** botão *"Testar 5 questões grátis"* na página do cargo; visitante responde às 5 questões marcadas como `is_free_sample`, vê acertos/erros + explicação de amostra e CTA direto para desbloquear o preparatório completo.
-
-## RF03 — Checkout Pix e liberação automática
-- Fluxo enxuto: selecionar cargo → entrar ou criar conta → gerar Pix (Mercado Pago) → QR Code + Copia e Cola → polling de confirmação → liberação automática via webhook (conforme Seção 5).
-- Bloqueio automático de compra duplicada para cargo já ativo na conta.
-
-## RF04 — Banco de questões (MVP)
-- Suporte a questões de **múltipla escolha (4 ou 5 alternativas)** em Markdown seguro, com suporte a **texto-base compartilhado opcional (`question_passages`)** e **imagem no enunciado** (armazenada no Cloudflare R2).
-- Metadados completos: disciplina, assunto, banca, escolaridade, dificuldade, escopo (`general`, `contest`, `position`), origem (`autoral`, `ia_revisada`, `oficial`), referência legal/fonte, status (`draft`, `in_review`, `published`, `annulled`, `archived`), versão e `is_free_sample`.
-- Explicação estruturada armazenada no banco (comentário geral + justificativa por alternativa).
-
-## RF05 — Modo Estudo (Feedback imediato + Filtro de Erros)
-- Permite responder questões do cargo adquirido com filtros por: **disciplina**, **assunto** e **status** (*todas*, *não respondidas*, *somente que errei*).
-- Ao responder, o servidor valida a alternativa e retorna imediatamente acerto/erro, gabarito e explicação completa de todas as alternativas.
-- Opção visual de riscar/eliminar alternativas durante a leitura e botão **"Reportar erro"**.
-
-## RF06 — Modo Simulado (2 formatos no MVP)
-- **Simulado Oficial do Cargo:** monta ou carrega a prova seguindo a distribuição de questões por disciplina, **pesos** e tempo previstos no edital.
-- **Simulado Rápido por Disciplina:** escolha de 1 disciplina e quantidade de questões (ex.: 10, 20 ou 30) com cronômetro.
-- **Execução segura e persistente:**
-  - Tentativa salva no servidor com `status` (`in_progress | completed | abandoned`), `started_at` e `expires_at`; respostas salvas incrementalmente para o aluno poder fechar o celular e retomar.
-  - Navegação entre questões e marcação para revisão.
-  - **Sigilo do gabarito:** durante o simulado, a API **nunca envia** `is_correct` nem explicações.
-  - Ao finalizar ou expirar o tempo, o servidor calcula pontuação simples e ponderada pelos pesos, conclui a tentativa e libera gabarito comentado completo.
-
-## RF07 — Painel de desempenho e reporte de erros
-- Indicadores por cargo: total de questões respondidas, acertos, erros, aproveitamento geral, desempenho por disciplina e por assunto (destacando os **3 assuntos com menor aproveitamento** com botão direto para treinar) e histórico de simulados com revisão do gabarito.
-- **Reportar erro (`question_reports`):** categoria (`gabarito_errado`, `erro_digitacao`, `desatualizada_anulada`, `imagem_quebrada`, `explicacao_confusa`) + comentário opcional.
-
-## RF08 — Painel administrativo enxuto (Backoffice)
-Acesso restrito a `admin` / `reviewer`, com registro de ações críticas em `audit_logs`:
-- **Concursos, Bancas e Cargos:** CRUD completo, status do concurso, data da prova (com **prorrogação em lote de acessos**), matriz de disciplinas/assuntos/pesos por cargo.
-- **Gestão e Importação de Questões:**
-  - **Importador em lote JSON** validado por Zod (alimentado pelo script CLI local de curadoria/IA), com pré-visualização de erros antes de gravar como `draft`.
-  - Edição manual com upload de imagem (R2), texto-base compartilhado, **fila de aprovação editorial** (checklist dos 6 critérios) e controles de **versionamento (Níveis 1, 2 e 3)** e anulação.
-  - **Fila de Reportes de Erro:** visualizar alertas dos alunos, corrigir/anular questão e marcar como resolvido.
-- **Simulados Oficiais:** montar e publicar simulados curados por cargo.
-- **Pedidos e Acessos:** consultar pedidos, pagamentos Pix, UTMs, acessos ativos/expirados/revogados; **reconsultar pagamento no Mercado Pago**; conceder acesso cortesia; revogar acesso / registrar reembolso.
+Essa estrutura deverá permitir a inclusão de novos concursos sem alterações significativas na arquitetura principal do sistema.
 
 ---
 
-# 8. Requisitos não funcionais (Mensuráveis)
+# 6. Requisitos funcionais
 
-- **RNF01 — Responsividade e Web App Instalável:** usabilidade plena em Android/iOS (a partir de 360px), com `manifest.json` e ícones para adicionar à tela inicial; **sem Service Worker / modo offline no MVP**.
-- **RNF02 — Desempenho:** LCP < 2,5s e INP < 200ms em 4G mobile; imagens otimizadas via Cloudflare CDN + `next/image`; paginação em listas e índices SQL nas consultas críticas.
-- **RNF03 — Segurança:**
-  - Senhas com hash seguro (Better Auth) e controle de sessões simultâneas.
-  - **Gabarito blindado:** `is_correct` e explicações nunca trafegam ao cliente antes da resposta (Modo Estudo) ou finalização (Modo Simulado).
-  - Validação server-side de `access_grant` ativo em toda rota/action protegida; rate limiting em login, checkout e API de questões; sanitização de Markdown contra XSS.
-  - Validação HMAC + idempotência + confirmação na API do Mercado Pago em webhooks.
-  - Hardening mínimo da VPS: HTTPS obrigatório (Caddy/Cloudflare), firewall expondo apenas 80/443, SSH somente por chave, conexão ao Neon via TLS (`sslmode=require`) e segredos apenas em variáveis de ambiente.
-- **RNF04 — Confiabilidade e Backup:** container Docker na VPS com `restart: unless-stopped` e `/api/health`; **backups automáticos e point-in-time recovery gerenciados pelo Neon Postgres**; alerta externo de queda (UptimeRobot free tier) e logs estruturados de erros críticos (checkout/webhook).
-- **RNF05 — SEO e Compartilhamento:** páginas públicas SSR/ISR com URLs amigáveis, `sitemap.xml`, `robots.txt` e metadados Open Graph.
-- **RNF06 — LGPD e CDC:** Política de Privacidade, Termos de Uso, Política de Reembolso (7 dias) e canal de Notice & Takedown visíveis; coleta mínima de dados; fluxo para solicitação de exclusão/anonimização de conta preservando apenas registros fiscais obrigatórios.
+## RF01 — Cadastro de usuários
+
+O sistema deverá permitir que candidatos criem suas contas.
+
+Informações:
+- Nome.
+- E-mail.
+- Senha.
+
+Funcionalidades:
+- Cadastro.
+- Login.
+- Logout.
+- Recuperação de senha.
+- Edição de dados básicos.
+- Consulta ao histórico de compras.
+
+## RF02 — Catálogo de concursos
+
+O sistema deverá apresentar os concursos cadastrados.
+
+Cada concurso deverá possuir:
+- Nome do órgão.
+- Município.
+- Estado.
+- Situação do concurso.
+- Banca organizadora.
+- Data de publicação do edital, quando disponível.
+- Data prevista da prova, quando disponível.
+- Descrição.
+- Imagem ou identidade visual.
+
+Situações possíveis:
+- Em preparação.
+- Inscrições abertas.
+- Inscrições encerradas.
+- Prova realizada.
+- Resultado publicado.
+
+## RF03 — Seleção de cargos
+
+O candidato deverá conseguir visualizar os cargos disponíveis em determinado concurso.
+
+Cada cargo deverá apresentar:
+- Nome.
+- Escolaridade exigida.
+- Remuneração, quando disponível.
+- Carga horária, quando disponível.
+- Disciplinas exigidas.
+- Quantidade de questões prevista.
+- Informações sobre o preparatório.
+- Preço de acesso.
+
+Os dados deverão ser provenientes do edital ou de fontes oficiais verificadas.
+
+## RF04 — Pagamento e controle de acesso
+
+O sistema deverá integrar um provedor de pagamento.
+
+Funcionalidades:
+- Compra de preparatório.
+- Pagamento por Pix.
+- Pagamento por cartão, se disponibilizado pelo provedor.
+- Confirmação automática de pagamento.
+- Liberação automática do conteúdo.
+- Registro da transação.
+- Consulta às compras realizadas.
+- Controle de validade do acesso.
+
+O sistema não deverá liberar o conteúdo apenas porque o usuário retornou à página de pagamento. A confirmação deverá ocorrer por meio de comunicação confiável do provedor, como webhook validado.
+
+## RF05 — Banco de questões
+
+O sistema deverá disponibilizar questões organizadas por:
+
+- Concurso.
+- Cargo.
+- Banca.
+- Disciplina.
+- Assunto.
+- Nível de dificuldade.
+- Ano da prova.
+- Origem da questão.
+
+Cada questão deverá conter:
+- Enunciado.
+- Alternativas.
+- Resposta correta.
+- Explicação.
+- Disciplina.
+- Assunto.
+- Dificuldade.
+- Origem.
+- Referência à prova, quando aplicável.
+
+Tipos de questões:
+- Questões oficiais de provas anteriores, quando houver autorização de uso.
+- Questões autorais elaboradas para o preparatório.
+- Questões geradas ou adaptadas com auxílio de IA, após revisão e validação.
+
+O sistema deverá identificar claramente a origem de cada questão, sem apresentar questões autorais como se fossem oficiais.
+
+## RF06 — Simulados
+
+O candidato deverá conseguir realizar simulados de diferentes formatos.
+
+Possibilidades:
+- Simulado completo.
+- Simulado por disciplina.
+- Simulado por assunto.
+- Simulado personalizado.
+- Simulado com questões aleatórias.
+- Simulado com questões de provas anteriores.
+
+Configurações:
+- Quantidade de questões.
+- Disciplinas.
+- Tempo disponível.
+- Nível de dificuldade.
+- Possibilidade de incluir questões já respondidas.
+
+Durante o simulado:
+- Exibir uma questão por vez.
+- Permitir selecionar uma alternativa.
+- Permitir avançar e retornar.
+- Permitir marcar questões para revisão.
+- Exibir o progresso.
+- Exibir o tempo restante.
+- Salvar as respostas durante a execução.
+
+Ao finalizar:
+- Calcular a pontuação.
+- Exibir acertos e erros.
+- Apresentar o gabarito.
+- Mostrar explicações.
+- Registrar o resultado no histórico.
+
+## RF07 — Desempenho individual
+
+O sistema deverá apresentar um painel de desempenho para cada candidato.
+
+Indicadores:
+- Quantidade de questões respondidas.
+- Total de acertos.
+- Total de erros.
+- Percentual de aproveitamento.
+- Desempenho por disciplina.
+- Desempenho por assunto.
+- Evolução ao longo do tempo.
+- Histórico de simulados.
+
+O candidato deverá conseguir identificar suas maiores dificuldades.
+
+## RF08 — Revisão de questões
+
+O candidato poderá:
+- Salvar questões favoritas.
+- Consultar questões respondidas incorretamente.
+- Refazer questões.
+- Consultar explicações.
+- Criar uma lista pessoal de revisão.
+
+## RF09 — Inteligência artificial
+
+A plataforma deverá utilizar inteligência artificial como recurso complementar de aprendizagem.
+
+Funcionalidades planejadas:
+
+**Explicação de questões**
+- Explicar por que uma alternativa está correta.
+- Explicar por que as demais alternativas estão incorretas.
+- Utilizar linguagem didática.
+
+**Análise de desempenho**
+- Identificar disciplinas com baixo aproveitamento.
+- Identificar assuntos com maior incidência de erros.
+- Recomendar conteúdos para revisão.
+
+**Análise do perfil da banca**
+- Identificar assuntos recorrentes em provas anteriores.
+- Analisar características dos enunciados.
+- Identificar padrões de cobrança.
+- Auxiliar na classificação das questões.
+
+**Geração de questões**
+- Criar questões autorais com base no conteúdo programático.
+- Ajustar dificuldade.
+- Criar alternativas plausíveis.
+- Produzir gabarito comentado.
+
+Regras:
+- A IA não deverá inventar informações sobre provas oficiais.
+- Questões geradas deverão passar por validação antes de integrar o banco principal.
+- As explicações deverão ser fundamentadas no conteúdo da disciplina.
+- A IA deverá informar quando não houver segurança suficiente para responder.
+
+## RF10 — Painel administrativo
+
+O sistema deverá possuir uma área administrativa protegida.
+
+O administrador poderá:
+
+**Gerenciar concursos**
+- Cadastrar.
+- Editar.
+- Ativar.
+- Desativar.
+- Atualizar informações.
+
+**Gerenciar cargos**
+- Criar cargos.
+- Editar requisitos.
+- Vincular cargos a concursos.
+- Definir preço.
+- Definir validade do acesso.
+
+**Gerenciar disciplinas**
+- Cadastrar disciplinas.
+- Organizar assuntos.
+- Vincular disciplinas a cargos.
+
+**Gerenciar questões**
+- Cadastrar manualmente.
+- Importar questões.
+- Editar enunciados.
+- Corrigir gabaritos.
+- Revisar explicações.
+- Aprovar ou rejeitar questões.
+- Identificar origem e direitos de utilização.
+
+**Gerenciar simulados**
+- Criar simulados.
+- Configurar quantidade de questões.
+- Definir disciplinas.
+- Definir dificuldade.
+- Publicar e desativar simulados.
+
+**Gerenciar vendas**
+- Consultar pagamentos.
+- Consultar compradores.
+- Verificar transações.
+- Consultar acessos liberados.
+- Consultar pedidos pendentes e reembolsos.
+
+**Gerenciar usuários**
+- Consultar contas.
+- Consultar compras.
+- Suspender acessos em situações justificadas.
+- Consultar histórico de utilização.
 
 ---
 
-# 9. Arquitetura tecnológica definida (Híbrida e Enxuta)
+# 7. Requisitos não funcionais
 
-A arquitetura prioriza **1 único repositório, 1 único deploy, custo fixo adicional próximo de R$ 0 e zero operação manual de banco de dados**:
+## RNF01 — Responsividade
 
-| Camada | Tecnologia | Papel e justificativa |
-|---|---|---|
-| **App Full-Stack** | **Next.js (App Router, `output: "standalone"`) + TypeScript** | Frontend + Backend em um único projeto modular (Server Components, Server Actions, Route Handlers), excelente SEO e sem timeout serverless. |
-| **Interface (UI)** | **Tailwind CSS + shadcn/ui** | Mobile-first, componentes acessíveis sob controle do código e alta velocidade no desenvolvimento assistido por IA. |
-| **Hospedagem do App** | **VPS existente + Docker (Coolify ou Docker Compose + Caddy)** | Aproveita infraestrutura já disponível com HTTPS automático e custo adicional R$ 0. |
-| **Banco de Dados** | **PostgreSQL gerenciado — Neon (região São Paulo `sa-east-1`)** | Plano gratuito inicial com backups automáticos, PITR e sem pausa por inatividade; elimina o risco operacional de gerenciar Postgres na VPS (e continua 100% portável). |
-| **ORM e Validação** | **Drizzle ORM + Zod** | Tipagem ponta a ponta, migrations versionadas em Git e validação estrita de formulários, JSON de importação e webhooks. |
-| **Autenticação** | **Better Auth** | Integrado ao Next.js + Drizzle/Postgres, sem custo por MAU, suporta e-mail/senha, roles e limite de sessões simultâneas. |
-| **DNS, CDN e Mídia** | **Cloudflare (DNS/CDN) + Cloudflare R2** | Proteção DDoS/SSL na frente da VPS + R2 (10 GB grátis, zero egress) para imagens de enunciados e capas. |
-| **Pagamentos** | **Mercado Pago (Pix)** atrás de `PaymentProvider` | Taxa percentual baixa (~0,99%, ~R$ 0,20 em R$ 19,90) e alta confiança do público brasileiro. |
-| **E-mail Transacional** | **Resend** (free tier até 3.000/mês) | Recuperação de senha e confirmação de compra/acesso. |
-| **IA (Offline / CLI)** | **Vercel AI SDK (`ai`) + script CLI local** | Roda localmente na curadoria para pré-gerar explicações e rascunhos de questões ancorados em leis oficiais (gera JSON para revisão e importação no Admin). |
-| **Monitoramento e Testes** | **UptimeRobot (free) + Logs estruturados + Vitest + Playwright** | Monitoramento simples de disponibilidade + testes automatizados nas regras críticas. *(GA4/Meta Pixel adicionados ao iniciar campanhas; Sentry e PostHog opcionais na v1.1).* |
-| **Versionamento** | **Git + GitHub** | Código, migrations e CI básico (lint, typecheck e testes). |
+A plataforma deverá funcionar adequadamente em:
+- Smartphones Android.
+- iPhones.
+- Tablets.
+- Computadores e notebooks.
 
----
+## RNF02 — Desempenho
 
-# 10. Modelo de dados do MVP (Enxuto e normalizado)
+- Carregamento rápido das páginas.
+- Paginação no banco de questões.
+- Consultas otimizadas.
+- Carregamento progressivo de conteúdos.
+- Evitar consultas desnecessárias ao banco de dados.
 
-Sem tabelas ociosas — cada entidade atende diretamente a um requisito do MVP (compatível com Drizzle ORM + Better Auth):
+## RNF03 — Segurança
 
-### Autenticação
-- `users`: dados cadastrais, `role` (`student | reviewer | admin`), `status` (`active | suspended`).
-- `sessions`: sessões ativas (Better Auth) e controle de sessões simultâneas.
-- `accounts` / `verifications`: credenciais e tokens de recuperação de senha.
+- Senhas armazenadas com mecanismos seguros de hash.
+- Controle de acesso por perfil.
+- Proteção das rotas administrativas.
+- Validação de pagamentos.
+- Proteção contra acesso indevido aos preparatórios.
+- Políticas de segurança no banco de dados.
+- Registro de operações administrativas importantes.
 
-### Catálogo e Matriz do Edital
-- `exam_boards`: bancas organizadoras (`name`, `slug`).
-- `contests`: concursos (`organ_name`, `slug`, `city`, `state`, `board_id`, `status`, `edital_date`, `exam_date`, `access_grace_days`, `cover_url`).
-- `positions`: cargos (`contest_id`, `name`, `slug`, `education_level`, `salary_cents`, `workload`, `exam_duration_minutes`, `price_cents`, `active`).
-- `subjects`: disciplinas (`name`, `slug`).
-- `topics`: assuntos vinculados a `subjects` (`subject_id`, `name`, `slug`).
-- `position_subjects`: matriz de disciplinas do cargo (`position_id`, `subject_id`, `exam_question_count`, `weight`).
-- `position_topics`: recorte de assuntos do edital por cargo (`position_id`, `topic_id`).
-- `position_question_overrides`: inclusão/exclusão pontual de questões em um cargo (`position_id`, `question_id`, `action`: `include | exclude`).
+## RNF04 — Escalabilidade
 
-### Acervo de Questões, Versionamento e Qualidade
-- `question_passages`: textos-base e imagens compartilhadas por blocos de questões (`title`, `content_md`, `image_url`, `source_reference`).
-- `questions`: questões (`subject_id`, `topic_id`, `board_id`, `passage_id`, `scope`: `general | contest | position`, `contest_scope_id`, `position_scope_id`, `education_level`, `difficulty`, `statement_md`, `image_url`, `general_explanation_md`, `origin`: `autoral | ia_revisada | oficial`, `source_reference`, `status`: `draft | in_review | published | annulled | archived`, `version`, `parent_question_id`, `is_free_sample`, `reviewed_by`, `reviewed_at`).
-- `alternatives`: alternativas (`question_id`, `label`, `content_md`, `is_correct`, `explanation_md`, `sort_order`).
-- `question_revisions`: histórico imutável de versões (`question_id`, `version`, `change_type`: `cosmetic | answer_key_fix | substantial | annulment`, `snapshot_json`, `reason`, `changed_by`, `created_at`).
-- `question_reports`: alertas enviados por alunos (`question_id`, `user_id`, `category`, `description`, `status`: `open | resolved | dismissed`, `resolved_by`, `resolved_at`).
+A arquitetura deverá permitir:
+- Adicionar novos concursos.
+- Adicionar novos cargos.
+- Aumentar a quantidade de questões.
+- Aumentar o número de usuários.
+- Integrar novos provedores de pagamento.
+- Integrar novos modelos de IA.
 
-### Estudo e Simulados
-- `mock_exams`: simulados oficiais curados por cargo (`position_id`, `title`, `duration_minutes`, `published`).
-- `mock_exam_questions`: questões ordenadas de um simulado curado (`mock_exam_id`, `question_id`, `sort_order`, `weight`).
-- `attempts`: tentativas (`user_id`, `position_id`, `mock_exam_id`, `mode`: `study | mock_exam`, `status`: `in_progress | completed | abandoned`, `started_at`, `expires_at`, `finished_at`, `raw_score`, `weighted_score`, `recalculated_at`).
-- `user_answers`: histórico imutável de respostas (`user_id`, `attempt_id`, `question_id`, `selected_alternative_id`, `is_correct`, `marked_for_review`, `answered_at`).
+## RNF05 — Disponibilidade e confiabilidade
 
-### Vendas, Pagamentos, Acessos e Auditoria
-- `orders`: pedidos (`user_id`, `position_id`, `amount_cents`, `status`, `utm_source`, `utm_medium`, `utm_campaign`, `created_at`).
-- `payments`: transações Pix (`order_id`, `provider`, `provider_payment_id`, `status`, `pix_qr_code`, `pix_copy_paste`, `pix_expires_at`, `paid_at`, `refunded_at`).
-- `webhook_events`: log idempotente de webhooks (`provider`, `external_event_id` UNIQUE, `event_type`, `payload_json`, `processed_at`).
-- `access_grants`: direitos de acesso por cargo (`user_id`, `position_id`, `order_id`, `status`: `active | expired | revoked`, `granted_at`, `expires_at`, `sync_with_contest_exam_date`, `revoked_at`, `revoked_reason`).
-- `audit_logs`: trilha de ações administrativas sensíveis (`actor_id`, `action`, `entity_type`, `entity_id`, `diff_json`, `created_at`).
+- Tratamento de erros.
+- Registro de logs.
+- Backup do banco de dados.
+- Monitoramento de falhas.
+- Recuperação de operações interrompidas.
 
-> **Evolução sem retrabalho na v1.1:** ao adicionar combos e cupons após a validação, basta introduzir `products`, `product_positions` e `coupons`, mantendo `orders` e `access_grants` (que já concedem acesso por `position_id`) 100% compatíveis.
+## RNF06 — LGPD
+
+A plataforma deverá observar a Lei Geral de Proteção de Dados.
+
+Deverá disponibilizar:
+- Política de privacidade.
+- Termos de uso.
+- Informações sobre tratamento de dados.
+- Mecanismos para solicitação de exclusão de conta.
+- Coleta apenas dos dados necessários.
 
 ---
 
-# 11. Fluxo principal do usuário (MVP)
+# 8. Arquitetura tecnológica sugerida
 
-1. Candidato chega à página do concurso ou cargo de Itaberaí – GO (WhatsApp, Instagram ou Google).
-2. Confere disciplinas do edital, contagem real de questões disponíveis e clica em **"Testar 5 questões grátis"** (sem cadastro).
-3. Responde às 5 questões demonstrativas, recebe a nota e explicações comentadas.
-4. Clica em **"Desbloquear preparatório completo por R$ 19,90"**.
-5. Cria conta rápida (nome, e-mail e senha) ou faz login.
-6. Gera o **Pix** (QR Code + botão Copia e Cola).
-7. Paga no banco; webhook validado + confirmação na API do Mercado Pago libera o `access_grant` em segundos, dispara o e-mail de confirmação e redireciona automaticamente para o ambiente do cargo.
-8. Estuda no **Modo Estudo** (filtrando por disciplina, assunto ou *"Somente que errei"*) ou realiza um **Simulado Cronometrado**, acompanhando sua evolução no painel de desempenho.
+A arquitetura deverá privilegiar simplicidade, baixo custo inicial e facilidade de manutenção.
 
----
+| Camada | Tecnologia sugerida |
+|---|---|
+| Frontend | Next.js + TypeScript |
+| Interface | Tailwind CSS + componentes acessíveis |
+| Backend | Next.js inicialmente ou Python/FastAPI |
+| Banco de dados | PostgreSQL |
+| Autenticação | Supabase Auth |
+| Armazenamento | Supabase Storage |
+| Hospedagem | Vercel |
+| IA | API de modelos de linguagem |
+| Pagamentos | Mercado Pago ou Asaas |
+| Versionamento | Git + GitHub |
 
-# 12. Roadmap de escopo — O que entra agora vs. depois
+**Observação arquitetural:** recomenda-se começar com uma aplicação modular, evitando microsserviços prematuros. A separação entre módulos deverá existir no código e no banco de dados, sem exigir infraestrutura complexa.
 
-## MVP — Lançamento e Validação (Itaberaí – GO)
-- [ ] Páginas públicas de Concursos e Cargos com SEO e Open Graph.
-- [ ] Degustação gratuita de **5 questões por cargo sem login**.
-- [ ] Auth com e-mail/senha, recuperação de senha (Resend) e limite de sessões simultâneas (Better Auth).
-- [ ] Venda exclusiva de **cargo individual a R$ 19,90 via Pix (Mercado Pago)** + captura passiva de UTMs.
-- [ ] Webhook com validação HMAC + idempotência + confirmação na API + polling na tela + revogação automática em reembolso/chargeback + botão de reconciliação no Admin.
-- [ ] Regra de validade: 30 dias após a prova (mínimo de 180 dias) com prorrogação em lote se adiar.
-- [ ] Banco de questões com vínculo em 2 camadas, múltipla escolha (4 ou 5 alternativas), texto-base compartilhado e imagem no enunciado (R2).
-- [ ] Versionamento em 3 níveis (`question_revisions`, recálculo de gabarito, arquivamento/anulação) e gate humano de 6 critérios para questões assistidas por IA.
-- [ ] **Modo Estudo** (filtros por disciplina, assunto e *"Somente que errei"* + feedback imediato).
-- [ ] **Modo Simulado** (Simulado Oficial com pesos + Simulado Rápido por Disciplina, cronômetro no servidor e gabarito blindado).
-- [ ] Painel de desempenho individual + histórico de simulados + botão **"Reportar erro"**.
-- [ ] Backoffice enxuto: concursos, cargos/matriz, importador JSON validado, fila editorial/reportes, simulados oficiais, pedidos e acessos.
-- [ ] Script CLI local de apoio com IA (grounding em legislação oficial + saída estruturada JSON para revisão humana).
-- [ ] Deploy em Docker na VPS conectada ao Neon Postgres (São Paulo) + Cloudflare DNS/R2 + UptimeRobot.
-
-## v1.1 — Pós-validação (após 30–50 vendas confirmadas)
-- [ ] **Combos / Passe do Concurso** e **Cupons de desconto** para parceiros locais.
-- [ ] **Cartão de crédito** no checkout.
-- [ ] **Login com Google (OAuth)**.
-- [ ] Questões favoritas, listas personalizadas e Caderno de Erros com status "dominada".
-- [ ] Filtro dedicado por Prova Anterior (`past_exams`), questões Certo/Errado e imagens dentro das alternativas.
-- [ ] Avaliações (estrelas/comentários) dos compradores na plataforma.
-- [ ] Observabilidade avançada (Sentry e PostHog).
-
-## v2.0 — Escala Regional e Recursos Avançados
-- [ ] Expansão para demais municípios de Goiás (reaproveitando 70%–80% do acervo geral).
-- [ ] Tutor/Professor com IA sob demanda (com controle de cota ou add-on).
-- [ ] Plano de estudos adaptativo, revisão espaçada, ranking e gamificação leve.
-- [ ] Modo offline real via Service Worker (se os dados de uso justificarem).
-- [ ] Interface de curadoria assistida por IA integrada ao painel admin.
+A escolha definitiva das tecnologias deverá ocorrer durante o planejamento técnico.
 
 ---
 
-# 13. Plano de lançamento: Itaberaí – GO
+# 9. Modelo de dados inicial
 
-1. Obter o edital oficial (e retificações) e confirmar banca, cargos prioritários, disciplinas, nº de questões e pesos.
-2. Reunir a legislação municipal oficial vigente (Lei Orgânica, Estatuto dos Servidores e leis do edital) e fontes oficiais de História/Geografia local.
-3. Produzir o acervo inicial via script CLI local + revisão humana nos 6 critérios:
-   - Questões gerais (Português, Matemática, Informática) compatíveis com a banca e escolaridade.
-   - Módulo diferencial de Legislação Municipal e Conhecimentos Locais (100% ancorado no texto vigente da lei).
-   - Verificação rigorosa de procedência (zero cópia de textos/charges protegidos de terceiros).
-4. Importar os lotes JSON no Admin, aprovar as questões e marcar as 5 melhores de cada cargo como `is_free_sample`.
-5. Publicar na VPS + Neon + Cloudflare R2 e testar ponta a ponta com Pix real (pagamento, webhook, liberação, bloqueio de acesso não pago, recálculo de gabarito, reembolso/revogação e recuperação de senha).
-6. Iniciar divulgação regional (grupos de WhatsApp, Instagram local e Google com parâmetros UTM).
+Principais entidades:
 
----
+| Entidade | Responsabilidade |
+|---|---|
+| users | Dados dos usuários |
+| contests | Concursos cadastrados |
+| positions | Cargos de cada concurso |
+| subjects | Disciplinas |
+| topics | Assuntos das disciplinas |
+| position_subjects | Disciplinas exigidas por cargo |
+| questions | Banco de questões |
+| alternatives | Alternativas das questões |
+| question_sources | Origem e referência das questões |
+| mock_exams | Simulados |
+| mock_exam_questions | Questões vinculadas aos simulados |
+| attempts | Tentativas dos candidatos |
+| user_answers | Respostas individuais |
+| purchases | Compras realizadas |
+| payments | Transações financeiras |
+| access_grants | Acessos liberados |
+| favorites | Questões favoritas |
+| ai_explanations | Explicações geradas por IA |
+| audit_logs | Registro de operações administrativas |
 
-# 14. Matriz de riscos e mitigações
+O modelo deverá permitir que uma mesma questão seja reutilizada em diferentes simulados, desde que seja compatível com os respectivos conteúdos.
 
-| Risco | Impacto | Mitigação |
-|---|---|---|
-| Excesso de escopo atrasar lançamento antes da prova | Alto | MVP travado em cargo individual (R$ 19,90), Pix único, 2 modos de simulado e IA via CLI local |
-| Adiamento da prova de Itaberaí | Médio/Alto | Validade = 30 dias pós-prova (mín. 180 dias) com prorrogação em lote no Admin |
-| Alucinação de IA em legislação municipal | Alto | Grounding no texto oficial vigente + gate humano obrigatório de 6 critérios + botão "Reportar erro" |
-| Gabarito corrigido distorcer estatísticas | Médio | Versionamento em 3 níveis com recálculo de `user_answers`/tentativas e snapshot em `question_revisions` |
-| Passivo de direitos autorais em provas/textos | Alto | Base prioritariamente autoral/`ia_revisada`, proibição de textos/charges protegidos de terceiros e canal Takedown em 24h |
-| Fraude, duplicidade ou perda de webhook Pix | Alto | Assinatura HMAC + `webhook_events` idempotente + consulta à API do Mercado Pago + botão de reconciliação no Admin |
-| Perda de dados ou manutenção pesada de banco na VPS | Alto | PostgreSQL gerenciado no Neon (São Paulo) com backups automáticos e PITR |
-| Compartilhamento de conta em grupos locais | Médio/Alto | Limite de sessões simultâneas (Better Auth) + rate limiting anti-scraping |
-| Vazamento de gabarito no navegador | Médio | Correção 100% server-side; `is_correct` nunca enviado antes da resposta/finalização |
-
----
-
-# 15. Critérios de aceite do MVP
-
-O MVP está pronto para vendas quando:
-
-1. Visitante acessa páginas públicas de concurso/cargo (com SEO e preview Open Graph) e conclui **5 questões grátis sem login**.
-2. Usuário cria conta (e-mail/senha), recupera senha via Resend e, ao logar em outro dispositivo, a sessão excedente é encerrada automaticamente.
-3. Usuário gera Pix de R$ 19,90 no Mercado Pago (reaproveitando cobrança pendente válida sem duplicar) e o webhook autenticado + confirmação na API libera o acesso em segundos com envio de e-mail.
-4. Botão de reconciliação no Admin consegue confirmar um pedido pendente caso o webhook falhe, e webhook de reembolso/chargeback revoga o `access_grant` imediatamente com registro em `audit_logs`.
-5. Usuário sem acesso ativo é bloqueado tanto na interface quanto em chamadas diretas à API, e `is_correct`/explicações nunca trafegam ao frontend antes da resposta (Modo Estudo) ou finalização (Modo Simulado).
-6. Aluno consegue estudar no **Modo Estudo** (com filtros por disciplina, assunto e *"Somente que errei"*), concluir **Simulado Oficial (com pesos)** e **Simulado Rápido por Disciplina** (retomando após fechar o celular) e ver seus 3 assuntos mais fracos no painel.
-7. Enunciados com Markdown, texto-base compartilhado e imagens (R2) renderizam corretamente a partir de 360px.
-8. Aluno reporta erro em uma questão; Admin recebe na fila, corrige gabarito ou anula a questão seguindo o versionamento em 3 níveis e o histórico/nota afetado é atualizado corretamente.
-9. Admin importa lote JSON validado por Zod como `draft`, aprova questões mediante preenchimento da revisão editorial e consegue prorrogar acessos em lote ao alterar a data da prova.
-10. Operações críticas têm cobertura de testes automatizados (Vitest/Playwright): cálculo de nota/pesos, proteção de acesso, sigilo de gabarito, recálculo de revisão, idempotência de webhook e revogação por reembolso.
-11. Deploy ativo em HTTPS na VPS conectada ao Neon Postgres (São Paulo) + Cloudflare R2, com `/api/health` monitorado pelo UptimeRobot.
+Também deverá manter o histórico das tentativas, sem sobrescrever resultados anteriores.
 
 ---
 
-# 16. Diretrizes de desenvolvimento assistido por IA
+# 10. Fluxo principal do usuário
 
-- Entregar em fatias verticais pequenas e testáveis:
-  1. Setup base (Next.js + Drizzle/Neon + Better Auth + Docker/VPS).
-  2. Catálogo público + páginas SEO + degustação de 5 questões sem login.
-  3. Checkout Pix (Mercado Pago) + webhook dupla verificação + reconciliação + revogação.
-  4. Modo Estudo + Modo Simulado (2 formatos) + Painel de desempenho + Reporte de erro.
-  5. Backoffice enxuto + importador JSON + versionamento/curadoria editorial.
-  6. Script CLI local de apoio com IA (geração/explicação estruturada com grounding).
-- Manter organização modular (`src/modules/{auth,catalog,study,billing,admin}`) e validar todas as regras de negócio no servidor com Zod.
-- Versionar toda evolução de banco via migrations do Drizzle.
-- Revisar todo código e toda questão assistida por IA antes de publicar em produção.
+1. Candidato acessa a plataforma.
+2. Visualiza os concursos disponíveis.
+3. Seleciona o concurso de interesse.
+4. Visualiza os cargos disponíveis.
+5. Seleciona o cargo.
+6. Consulta as informações do preparatório.
+7. Cria uma conta ou entra na conta existente.
+8. Realiza o pagamento de R$ 19,90.
+9. O pagamento é confirmado.
+10. O sistema libera o acesso ao preparatório.
+11. O candidato acessa as disciplinas.
+12. Realiza questões e simulados.
+13. Consulta o resultado.
+14. Acompanha sua evolução.
+15. Recebe recomendações de revisão.
 
-**Fim do PRD — Versão 3.0**
+---
+
+# 11. MVP — Primeira versão comercial
+
+O MVP deverá ser suficientemente completo para vender o primeiro preparatório, mas sem implementar todas as funcionalidades previstas para o produto final.
+
+## Funcionalidades obrigatórias
+
+- [ ] Página inicial da plataforma.
+- [ ] Cadastro e login.
+- [ ] Catálogo de concursos.
+- [ ] Seleção de cargos.
+- [ ] Página de apresentação do preparatório.
+- [ ] Integração com pagamento.
+- [ ] Liberação automática de acesso.
+- [ ] Banco de questões.
+- [ ] Organização por disciplina e assunto.
+- [ ] Simulados cronometrados.
+- [ ] Correção automática.
+- [ ] Gabarito comentado.
+- [ ] Histórico de simulados.
+- [ ] Painel básico de desempenho.
+- [ ] Painel administrativo.
+- [ ] Controle de acesso por cargo.
+
+## Funcionalidades posteriores
+
+- [ ] Professor com IA.
+- [ ] Recomendações personalizadas.
+- [ ] Análise avançada do perfil da banca.
+- [ ] Ranking de candidatos.
+- [ ] Gamificação.
+- [ ] Plano de estudos automático.
+- [ ] Notificações.
+- [ ] Aplicativo nativo, caso a demanda justifique.
+- [ ] Expansão para outros municípios.
+
+---
+
+# 12. Primeiro lançamento: Itaberaí – GO
+
+O concurso de Itaberaí será utilizado para validar o produto.
+
+Antes de publicar o preparatório, será necessário:
+
+1. Confirmar a banca organizadora definitiva.
+2. Obter o edital oficial.
+3. Identificar todos os cargos.
+4. Mapear as disciplinas de cada cargo.
+5. Identificar a quantidade de questões e os pesos.
+6. Pesquisar provas anteriores da banca.
+7. Organizar questões oficiais com uso autorizado.
+8. Produzir questões autorais complementares.
+9. Revisar os gabaritos e explicações.
+10. Configurar os preparatórios.
+11. Testar o fluxo de compra.
+12. Publicar o produto.
+
+A plataforma não deverá depender de uma banca específica. A banca será um atributo de cada concurso, permitindo trabalhar com diferentes organizadoras.
+
+---
+
+# 13. Estratégia de expansão
+
+Após a validação do primeiro concurso, a expansão deverá ocorrer por meio da inclusão de novos preparatórios.
+
+Exemplo:
+
+**Fase 1 — Validação**
+- Concurso de Itaberaí.
+- Diferentes cargos.
+- Primeiras vendas.
+- Avaliação da experiência dos candidatos.
+
+**Fase 2 — Expansão regional**
+- Concursos de outros municípios de Goiás.
+- Ampliação do banco de questões.
+- Inclusão de novas bancas.
+- Melhorias no sistema de desempenho.
+
+**Fase 3 — Plataforma consolidada**
+- Concursos estaduais.
+- Concursos federais.
+- Novos recursos de IA.
+- Recomendações avançadas.
+- Estratégias de aquisição e retenção de usuários.
+
+---
+
+# 14. Indicadores e métricas do produto
+
+O painel administrativo deverá permitir acompanhar:
+
+**Indicadores comerciais**
+- Total de usuários cadastrados.
+- Total de compradores.
+- Quantidade de vendas.
+- Faturamento bruto.
+- Ticket médio.
+- Conversão de visitantes em compradores.
+- Vendas por concurso.
+- Vendas por cargo.
+
+**Indicadores de utilização**
+- Simulados iniciados.
+- Simulados finalizados.
+- Questões respondidas.
+- Média de acertos.
+- Usuários ativos.
+- Frequência de utilização.
+
+**Indicadores de qualidade**
+- Questões sinalizadas.
+- Questões com gabarito corrigido.
+- Avaliações dos usuários.
+- Problemas de pagamento.
+- Erros identificados na plataforma.
+
+---
+
+# 15. Riscos e cuidados
+
+| Risco | Mitigação |
+|---|---|
+| Mudança na banca | Arquitetura independente da banca |
+| Atraso no edital | Preparar infraestrutura antes da publicação |
+| Poucas questões disponíveis | Produzir questões autorais revisadas |
+| Gabaritos incorretos | Revisão e validação |
+| Custo elevado de IA | Limitar chamadas e utilizar cache |
+| Baixa conversão | Testar preço, divulgação e experiência |
+| Cópia de conteúdo protegido | Verificar direitos de utilização |
+| Fraudes em pagamentos | Webhooks e validação de transações |
+| Baixa adesão | Validar demanda antes de investir em expansão |
+
+---
+
+# 16. Critérios de aceite do MVP
+
+O MVP será considerado pronto para lançamento quando:
+
+1. Um usuário conseguir criar uma conta.
+2. Conseguir visualizar concursos e cargos.
+3. Conseguir selecionar um preparatório.
+4. Conseguir realizar uma compra.
+5. O pagamento confirmado liberar automaticamente o acesso correto.
+6. Um usuário sem compra não conseguir acessar o conteúdo protegido.
+7. O candidato conseguir responder questões.
+8. O candidato conseguir finalizar um simulado.
+9. O sistema calcular corretamente os resultados.
+10. O histórico permanecer disponível após sair da conta.
+11. O painel de desempenho apresentar dados consistentes.
+12. O administrador conseguir cadastrar e editar concursos, cargos e questões.
+13. A plataforma funcionar adequadamente em dispositivos móveis.
+14. As operações principais possuírem tratamento de erros.
+15. As questões publicadas possuírem origem identificada e gabarito validado.
+
+---
+
+# 17. Diretrizes de desenvolvimento assistido por IA
+
+O desenvolvimento deverá ser realizado em etapas, utilizando ferramentas de programação assistida por IA.
+
+Diretrizes:
+
+- Trabalhar com tarefas pequenas e verificáveis.
+- Manter o código organizado por módulos.
+- Criar documentação técnica.
+- Utilizar Git para versionamento.
+- Não implementar funcionalidades sem requisitos definidos.
+- Criar testes para operações críticas.
+- Não colocar credenciais ou chaves de API no frontend.
+- Validar regras de negócio no backend.
+- Testar permissões e controle de acesso.
+- Revisar todo código gerado por IA antes de disponibilizar em produção.
+
+A IA deverá atuar como assistente de desenvolvimento, não como substituta da validação técnica.
+
+---
+
+# 18. Definição final do produto
+
+O Aprova Concursos será uma plataforma de preparação para concursos públicos com comercialização individual de preparatórios por cargo.
+
+O candidato poderá escolher o concurso, selecionar o cargo pretendido e adquirir seu acesso por R$ 19,90.
+
+O primeiro lançamento será direcionado ao concurso da Prefeitura de Itaberaí – GO.
+
+A plataforma deverá nascer com arquitetura preparada para expansão, permitindo cadastrar novos concursos, cargos e bancas sem precisar desenvolver um novo sistema para cada oportunidade.
+
+**Princípio central do produto:**
+
+Construir uma plataforma escalável, mas começar com um problema específico, um público definido e um produto simples que possa ser efetivamente vendido.
+
+**Fim do PRD — Versão 1.0**

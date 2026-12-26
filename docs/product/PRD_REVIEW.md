@@ -3,148 +3,186 @@
 ## Cabeçalho da revisão
 
 - **Produto:** Aprova Concursos
-- **Versão do PRD revisada:** 1.0 (PRD canônico PDA — `docs/product/PRD.md`, data 2026-12-22)
-- **Data da revisão:** 2026-12-22
+- **Versão do PRD revisada:** 2.0 (PRD canônico PDA — `docs/product/PRD.md`, data 2026-12-26, reemitido a partir da fonte `prd.md` v1.0)
+- **Data da revisão:** 2026-12-26
 - **Revisor:** Revisor crítico de produto (Contrato PDA P-02)
 - **Fontes verificadas:**
-  - `docs/product/PRD.md` — **verificada** (leitura integral; 420 linhas).
-  - `docs/inputs/prd.md` — **verificada** (leitura integral; versão 3.0; 40.498 bytes; SHA-256 `cce221e559e7e94bea28ec392bf6d1e8c18b4e71e441c93278b7ec2f9d3ab592`).
-  - `docs/inputs/ARCHITECTURE_STANDARDS.md` — **descartada por ser técnica ou não pertinente** (leitura integral confirmou tratar-se do template técnico inicial em branco com placeholders `a definir`/`TODO`, sem autoridade de produto).
+  - `docs/product/PRD.md` — **verificada** (leitura integral; 421 linhas; versão 2.0).
+  - `docs/inputs/prd.md` — **verificada** (leitura integral; versão 1.0; 785 linhas; 24.800 bytes; SHA-256 `dc16d41dd328e0815d36b329720cd91389f94ea72b9844d1c2ca3a37ddb27aae`).
+  - `docs/inputs/ARCHITECTURE_STANDARDS.md` — **descartada por ser técnica ou não pertinente** (leitura integral confirmou tratar-se de template técnico inicial em branco com placeholders `a definir`/`TODO`, sem autoridade de produto).
 - **Fontes não verificadas:**
-  - `briefing fornecido na sessão` (citado no cabeçalho e nas Seções 2, 13, 14, 15, 19.1 e 20 do PRD) — **ausente em arquivo persistido / conflitante** com `docs/inputs/prd.md` (Seção 13, passo 1), sem artefato versionado em `docs/inputs/` que permita auditoria independente.
-- **Conclusão:** `aprovado com ressalvas`
+  - Nenhuma fonte essencial declarada no PRD permaneceu ausente ou ilegível. *(Nota: a instrução verbal da sessão de 2026-12-26 referenciada apenas em `DEC-PROD-01` restringe-se à decisão de reemitir o PRD sobre a fonte v1.0 versionada no repositório, sem introduzir requisitos de negócio fora de `docs/inputs/prd.md`.)*
+- **Conclusão:** `bloqueado`
 
 ---
 
 ## 1. Pontos fortes
 
-- **Separação rigorosa entre produto e arquitetura:** o PRD extraiu os requisitos de negócio e comportamento observável de `docs/inputs/prd.md` e segregou deliberadamente as definições de stack, banco físico, protocolos e infraestrutura (Seções 8, 9, 10 e 16 da fonte) para o Plano Técnico (`docs/product/PRD.md`, Cabeçalho, `DEC-PROD-07` e Seção 22).
-- **Fidelidade e rastreabilidade às fontes:** as 13 regras de negócio (`RN01`–`RN13`), perfis, jornadas, indicadores de sucesso e decisões de produto (`DEC-PROD-01`–`DEC-PROD-06`) referenciam explicitamente as seções correspondentes de `docs/inputs/prd.md`.
-- **Estrutura canônica íntegra e escopo bem delimitado:** apresenta todas as 22 seções obrigatórias na ordem correta, separa claramente visão completa (Seção 6), primeira entrega declarada (Seção 7), itens explicitamente fora de escopo (Seção 8) e fatiamento incremental sugerido (Seções 17 e 22).
-- **Transparência sobre incertezas e riscos:** não oculta conflitos, ambiguidades nem lacunas; explicita `CONF-01`, `AMB-01`–`AMB-05`, `LAC-01`–`LAC-06` e `HIP-01`–`HIP-04` na Seção 19 e sinaliza criticamente a amplitude da primeira entrega na Seção 22.
-- **Cobertura sólida de conformidade e proteção de domínio:** contempla regras claras de reembolso (CDC Art. 49), LGPD, compliance autoral com Notice & Takedown em 24h, sigilo de gabarito (`RN08`) e governança humana para conteúdo assistido por IA (`RN11`).
+- **Fidelidade rigorosa à fonte v1.0 sem contaminação de versões descartadas:** todas as regras de negócio (`RN01`–`RN12`), perfis, jornadas, riscos e decisões (`DEC-PROD-02`–`DEC-PROD-07`) em `docs/product/PRD.md` derivam diretamente de `docs/inputs/prd.md` (v1.0), sem importar silenciosamente regras das versões v2.0/v3.0 descartadas ou de sessões anteriores.
+- **Segregação disciplinada entre produto e arquitetura:** o PRD isolou as sugestões de stack (Seção 8 da fonte), nomes físicos de tabelas (Seção 9 da fonte) e menções a protocolos/mecanismos técnicos (`webhook`, `hash`, consultas de banco) para deliberação exclusiva no Plano Técnico (`DEC-PROD-08`).
+- **Transparência exemplar sobre inconsistências e lacunas da fonte:** em vez de mascarar problemas da v1.0, a Seção 19 catalogou explicitamente 6 conflitos internos (`CONF-01`–`CONF-06`), 7 ambiguidades (`AMB-01`–`AMB-07`) e 12 lacunas (`LAC-01`–`LAC-12`), diferenciando claramente visão completa (Seção 6), primeira entrega declarada (Seção 7) e fatiamento sugerido (Seção 17).
+- **Rastreabilidade clara da reemissão:** o cabeçalho e a Seção 20 (`DEC-PROD-01`) registram de forma auditável o motivo pelo qual a versão canônica anterior (`v1.0`, derivada de `prd.md` v3.0) foi substituída.
 
 ---
 
 ## 2. Lacunas de negócio
 
-### `PRD-RVW-001` — Regras incompletas de ciclo de vida para acesso cortesia
-- **Severidade:** `média`
-- **Evidência:** `docs/product/PRD.md` (`RN02`, `RN06`, RF08 na Seção 7.6) e `docs/inputs/prd.md` (Seção 4.1 e RF08) preveem concessão administrativa de acesso cortesia e bloqueio de compra duplicada para usuários com acesso ativo, mas não definem: (a) qual é a validade padrão do acesso cortesia (vinculado à prova, prazo fixo manual ou indeterminado); (b) se o acesso cortesia entra na prorrogação em lote da `RN04`; e (c) se um usuário com acesso cortesia temporário pode adquirir o acesso pago.
-- **Impacto:** pode gerar inconsistência operacional na liberação de testes iniciais e no comportamento do bloqueio de compra (`RN02`).
-- **Recomendação objetiva:** definir explicitamente se o acesso cortesia possui validade configurável pelo administrador (opcionalmente sem vínculo automático com a prova) e esclarecer se bloqueia ou permite compra futura após expiração ou durante vigência.
-- **Bloqueia a próxima etapa:** `não`
-- **Justificativa da decisão de bloqueio:** o Plano Técnico pode modelar validade configurável e origem do acesso (pago vs. cortesia) sem depender dessa parametrização fina, desde que ela seja fechada antes da especificação da feature de acessos.
+### `PRD-RVW-001` — Regras comerciais e de ciclo de vida de acesso ausentes para a primeira entrega (`LAC-01`, `LAC-02`, `LAC-03`)
+- **Severidade:** `alta`
+- **Evidência:** `docs/product/PRD.md` (Seção 10 `RN05` e Seção 19.3 `LAC-01`, `LAC-02`, `LAC-03`) e `docs/inputs/prd.md` (Seção 4.3 linhas 161–163 e RF10 linha 450). A própria fonte declara que a validade do acesso *"deverá ser definida antes da comercialização"* sem definir a regra nem o tratamento em caso de adiamento de prova; igualmente inexistem regras para tentativa de recompra de cargo já ativo e para política de reembolso (CDC Art. 49) e revogação automática de acesso em estornos/chargebacks.
+- **Impacto:** alto risco jurídico (Código de Defesa do Consumidor), cobrança duplicada e retrabalho estrutural na modelagem de direitos de acesso, estados de pedido/pagamento e rotinas de expiração/revogação.
+- **Recomendação objetiva:** definir explicitamente no PRD: (a) fórmula de validade padrão do acesso e comportamento em caso de adiamento da prova; (b) bloqueio ou regra de extensão em tentativa de compra duplicada de cargo ativo; e (c) política de reembolso (7 dias / CDC) com revogação automática do acesso e preservação do histórico financeiro.
+- **Bloqueia a próxima etapa:** `sim`
+- **Justificativa da decisão de bloqueio:** o ciclo de vida de direitos de acesso, expiração e estorno molda diretamente os contratos de pagamento, estados de pedido e regras de autorização que o Plano Técnico precisa especificar sem suposições.
 
-### `PRD-RVW-002` — Ausência de regras para questões em branco e tentativas abandonadas no Modo Simulado
-- **Severidade:** `média`
-- **Evidência:** `docs/product/PRD.md` (Seção 7.5, Seção 9.3 e critério 18.6) e `docs/inputs/prd.md` (RF06) especificam cronômetro, retomada de tentativa e cálculo de pontuação simples e ponderada ao finalizar ou encerrar o tempo, mas não informam como questões deixadas sem resposta entram na nota, no painel de desempenho e no filtro *"somente que errei"*, nem após quanto tempo uma tentativa não finalizada passa a ser considerada abandonada.
-- **Impacto:** risco de divergência entre expectativa do candidato e cálculo real de aproveitamento e revisão de erros.
-- **Recomendação objetiva:** definir regra explícita para questões em branco (ex.: pontuação zero no simulado e se entram ou não em *"somente que errei"*) e critério de encerramento/abandono automático ao expirar o tempo do simulado.
-- **Bloqueia a próxima etapa:** `não`
-- **Justificativa da decisão de bloqueio:** não impede a arquitetura geral do motor de simulados; é refinamento de regra funcional fechável antes da implementação do módulo de estudo.
+### `PRD-RVW-002` — Indefinição estrutural do acervo de questões, pesos do edital e impacto de correções sobre o histórico (`LAC-05`, `LAC-06`, `CONF-05`)
+- **Severidade:** `alta`
+- **Evidência:** `docs/product/PRD.md` (Seção 19.1 `CONF-05` e Seção 19.3 `LAC-05`, `LAC-06`) e `docs/inputs/prd.md` (RF03, RF05, RF06, RF10 linha 433, Seção 9 linha 570 e Seção 12 passo 5). A fonte não informa se as questões suportam imagens, textos-base compartilhados, formatação rica e quais tipos de alternativa existem (4/5 alternativas, Certo/Errado); exige levantar pesos do edital em Itaberaí (Seção 12) sem refletir pontuação ponderada em RF03/RF06; e permite corrigir gabaritos (RF10) exigindo ao mesmo tempo nunca sobrescrever resultados históricos (Seção 9), sem definir se notas passadas são recalculadas, preservadas ou sinalizadas.
+- **Impacto:** afeta diretamente a modelagem do banco de questões, a necessidade de armazenamento de mídia, o motor de cálculo de pontuação e a estratégia de versionamento/integridade do histórico de tentativas.
+- **Recomendação objetiva:** fechar no PRD: (a) formatos de questão e suportes de mídia obrigatórios no MVP (4/5 alternativas, Certo/Errado, imagens, textos-base compartilhados); (b) se o cálculo de simulado no MVP usa pontuação simples, ponderada por pesos do edital ou ambos; e (c) política de efeito sobre tentativas passadas quando um gabarito é corrigido ou uma questão é anulada.
+- **Bloqueia a próxima etapa:** `sim`
+- **Justificativa da decisão de bloqueio:** a ausência dessas regras impede desenhar responsavelmente o modelo lógico de domínio (acervo, mídia, tentativas e cálculo de nota) no Plano Técnico sem adivinhar requisitos centrais do produto.
 
-### `PRD-RVW-003` — Lacunas operacionais e comerciais em aberto na Seção 19.3
-- **Severidade:** `média`
-- **Evidência:** `docs/product/PRD.md` Seção 19.3 registra corretamente como `Não informado nas fontes`: volume mínimo de questões por cargo (`LAC-01`), lista nominal de cargos prioritários de Itaberaí – GO (`LAC-02`), SLA de atendimento humano para reembolso/suporte (`LAC-03`), enquadramento fiscal/NFS-e (`LAC-04`), detalhes de retenção/anonimização LGPD (`LAC-05`) e critério objetivo de suspensão por abuso (`LAC-06`).
-- **Impacto:** não inviabiliza o desenho arquitetural inicial, mas impede abertura comercial segura e dimensionamento editorial do primeiro lançamento.
-- **Recomendação objetiva:** validar com o dono do produto ao menos `LAC-01` (carga mínima por cargo), `LAC-03` (canal e prazo de suporte/reembolso) e `LAC-05` (política de anonimização LGPD) antes da homologação comercial.
+### `PRD-RVW-003` — Ausência de critério operacional de direitos autorais para provas anteriores e obras de terceiros (`LAC-04`)
+- **Severidade:** `alta`
+- **Evidência:** `docs/product/PRD.md` (Seção 10 `RN08`, Seção 14 e Seção 19.3 `LAC-04`) e `docs/inputs/prd.md` (Seção 1.3 item 2, RF05 linha 304 e Seção 12 passos 6–7). A proposta de valor e o plano de lançamento apoiam-se fortemente em questões de provas anteriores da banca *"quando houver autorização de uso"*, mas não há diretriz sobre como obter/comprovar autorização, como tratar obras protegidas de terceiros em enunciados (tirinhas, charges, textos jornalísticos/literários) nem fluxo de contestação/retirada.
+- **Impacto:** risco jurídico relevante e possibilidade real de travamento na montagem do banco inicial de Itaberaí – GO caso a banca não conceda autorização expressa.
+- **Recomendação objetiva:** definir a estratégia editorial predominante (ex.: priorizar questões autorais/assistidas por IA sobre legislação pública e textos livres vs. provas públicas) e estabelecer uma regra objetiva de remoção rápida de conteúdo contestado.
 - **Bloqueia a próxima etapa:** `não`
-- **Justificativa da decisão de bloqueio:** são definições de operação comercial, editorial e jurídica que não bloqueiam o desenho técnico do sistema.
+- **Justificativa da decisão de bloqueio:** o desenho técnico consegue suportar campos de origem, referência e despublicação de questões independentemente da política editorial final; porém, essa definição é obrigatória antes da produção do acervo e da abertura comercial.
+
+### `PRD-RVW-004` — Lacunas operacionais, de governança de contas e de mensuração (`LAC-07` a `LAC-12`)
+- **Severidade:** `média`
+- **Evidência:** `docs/product/PRD.md` (Seções 5.2, 11, 12.1 e 19.3 `LAC-07`–`LAC-12`) e `docs/inputs/prd.md` (Seção 2.3, RF10, RNF03, RNF06). Faltam definições sobre controle contra compartilhamento de contas e critérios objetivos para suspensão (`LAC-07`), eventual perfil administrativo intermediário (`LAC-08`), prazos e metas numéricas de conversão/engajamento/retenção/satisfação além de volume mínimo de questões por cargo (`LAC-09`), suporte/enquadramento fiscal/detalhe de exclusão LGPD (`LAC-10`), requisitos de descoberta orgânica/compartilhamento (`LAC-11`) e fluxo esperado para importação em lote de questões (`LAC-12`).
+- **Impacto:** aumenta incerteza operacional, dificulta priorização de recursos administrativos e enfraquece a capacidade de medir se a validação em Itaberaí foi bem-sucedida.
+- **Recomendação objetiva:** fechar ao menos `LAC-07` (limite de sessões/compartilhamento), `LAC-08` (perfis) e `LAC-12` (importação/revisão editorial) antes ou durante o Plano Técnico, e definir `LAC-09`/`LAC-10`/`LAC-11` antes da homologação comercial.
+- **Bloqueia a próxima etapa:** `não`
+- **Justificativa da decisão de bloqueio:** são lacunas relevantes de operação e métricas, mas que não invalidam o núcleo funcional do produto nem impedem iniciar a arquitetura após o desbloqueio dos achados bloqueantes.
 
 ---
 
 ## 3. Ambiguidades
 
-### `PRD-RVW-004` — Conflito aberto entre lançamento pós-edital oficial e início em modo pré-edital (`CONF-01`)
+### `PRD-RVW-005` — Ambiguidades estruturais de produto com impacto direto na arquitetura (`AMB-01`, `AMB-04`, `AMB-05`, `AMB-06`, `AMB-07`)
 - **Severidade:** `alta`
-- **Evidência:** `docs/inputs/prd.md` (Seção 13, passo 1) estabelece obter o edital oficial e confirmar banca, cargos, disciplinas, quantidades e pesos antes do lançamento; em contraste, `docs/product/PRD.md` (Seções 2, 13 `P06`, 14, 15 `D01`, 19.1 `CONF-01` e 20 `DEC-PROD-08`) introduz o início em **pré-edital** com banca provável com base em `briefing fornecido na sessão`.
-- **Impacto:** altera a comunicação da vitrine pública (aviso de pré-edital), a obrigatoriedade de campos de edital/data da prova no cadastro de concurso e o critério de prontidão para lançamento.
-- **Recomendação objetiva:** confirmar formalmente com o dono do produto se o concurso poderá ser publicado em estado `pré-edital` (com data de prova opcional e aviso explícito na vitrine) e registrar a decisão na fonte de negócio.
-- **Bloqueia a próxima etapa:** `não`
-- **Justificativa da decisão de bloqueio:** não impede elaborar o Plano Técnico, pois `RN04` já prevê validade mínima de 180 dias (cobrindo ausência de data de prova) e o cadastro de concurso já suporta múltiplos estados e banca editável; entretanto, deve constar como condição explícita de alinhamento antes do Roadmap e da implementação da vitrine.
+- **Evidência:** `docs/product/PRD.md` (Seção 19.2 `AMB-01`, `AMB-04`, `AMB-05`, `AMB-06`, `AMB-07`) e `docs/inputs/prd.md` (Cabeçalho linha 6, Seção 4.3, RF04, RF05, RF06, RNF01, Seção 9 linha 568 e Seção 10). Cinco decisões estruturais estão ambíguas na fonte:
+  1. **Acesso público vs. autenticado (`AMB-01`):** Seção 4.3 mistura cadastro e visualização do catálogo no acesso gratuito, enquanto a Seção 10 exige conta apenas antes do pagamento (passo 7).
+  2. **Meios de pagamento iniciais (`AMB-04`):** RF04 cita cartão apenas como *"se disponibilizado pelo provedor"*, deixando em aberto se o lançamento começa apenas com Pix ou Pix + cartão.
+  3. **Sigilo de gabarito e fim do tempo (`AMB-05`):** RF06 manda exibir gabarito ao finalizar, mas não define sigilo estrito durante a prova nem o que ocorre quando o cronômetro zera.
+  4. **Significado de "PWA" (`AMB-06`):** o cabeçalho classifica o produto como PWA, mas RNF01 descreve apenas responsividade — sem esclarecer se exige instalabilidade e/ou **funcionamento offline**.
+  5. **Reutilização do banco entre cargos/concursos (`AMB-07`):** RF05 organiza questões por concurso e cargo, enquanto a Seção 9 pede reutilização entre simulados compatíveis, sem definir se o acervo é acoplado por cargo ou compartilhado entre cargos/municípios.
+- **Impacto:** escolhas opostas (especialmente modo offline em `AMB-06` e acervo compartilhado vs. acoplado em `AMB-07`) alteram drasticamente a arquitetura de aplicação, sincronização cliente-servidor, segurança de gabarito e modelagem de dados.
+- **Recomendação objetiva:** responder objetivamente às cinco ambiguidades em uma revisão do PRD antes do Plano Técnico (ex.: confirmar catálogo público sem login, definir Pix apenas vs. Pix + cartão, explicitar sigilo de gabarito e encerramento automático ao expirar o tempo, descartar ou confirmar modo offline e definir modelo de compartilhamento de questões).
+- **Bloqueia a próxima etapa:** `sim`
+- **Justificativa da decisão de bloqueio:** modo offline (`AMB-06`), arquitetura de compartilhamento do banco de questões (`AMB-07`) e fronteira entre áreas públicas e autenticadas (`AMB-01`) são decisões arquiteturais fundacionais que não podem ser inferidas pela equipe técnica.
 
-### `PRD-RVW-005` — Ambiguidades funcionais de regras de domínio (`AMB-01` a `AMB-05`)
+### `PRD-RVW-006` — Ambiguidade de precificação fixa vs. variável por cargo (`AMB-03`)
 - **Severidade:** `média`
-- **Evidência:** `docs/product/PRD.md` (Seção 19.2) documenta 5 ambiguidades oriundas de `docs/inputs/prd.md`: cálculo de pontuação de questão anulada em tentativas passadas (`AMB-01`), fronteira de permissões entre `reviewer` e `admin` (`AMB-02`), regra de saída de questões do filtro *"somente que errei"* após acerto posterior (`AMB-03`), descarte ou migração das 5 questões da degustação após cadastro (`AMB-04`) e regra exata vs. hierárquica de compatibilidade de escolaridade (`AMB-05`).
-- **Impacto:** decisões diferentes alteram consultas, regras de autorização e lógica de cálculo de notas/estatísticas, podendo gerar retrabalho se definidas tarde demais.
-- **Recomendação objetiva:** fechar respostas objetivas para `AMB-01`, `AMB-02`, `AMB-03`, `AMB-04` e `AMB-05` antes da decomposição de features (`P-12`), adotando defaults simples caso não haja exigência específica.
+- **Evidência:** `docs/product/PRD.md` (Seção 19.2 `AMB-03`) e `docs/inputs/prd.md` (Cabeçalho *"a partir de R$ 19,90"*, Seção 4.1 *"Preço inicial: R$ 19,90"*, RF10 *"Definir preço"* vs. Seções 10 e 18 indicando *"R$ 19,90"*).
+- **Impacto:** baixo impacto arquitetural se o preço for configurável por cargo, mas gera risco de inconsistência na comunicação comercial e nas regras de exibição da vitrine.
+- **Recomendação objetiva:** confirmar que o preço é configurável por cargo no painel administrativo e definir se no lançamento de Itaberaí todos os cargos usarão o valor padrão de R$ 19,90.
 - **Bloqueia a próxima etapa:** `não`
-- **Justificativa da decisão de bloqueio:** o Plano Técnico consegue prever pontos de extensão e contratos limpos para essas regras sem bloqueio arquitetural, desde que fiquem sinalizadas como pendências de domínio.
+- **Justificativa da decisão de bloqueio:** suportar preço configurável por cargo atende ambos os cenários sem custo arquitetural relevante.
 
 ---
 
 ## 4. Regras aparentemente inferidas sem evidência
 
-### `PRD-RVW-006` — Dependência de `briefing fornecido na sessão` não persistido em `docs/inputs/`
-- **Severidade:** `alta`
-- **Evidência:** `docs/product/PRD.md` (Cabeçalho, Seção 2, Seção 13 `P06`, Seção 14, Seção 15 `D01`, Seção 17 `Marco 1A/1B`, Seção 19.1 `CONF-01` e Seção 20 `DEC-PROD-08`) incorpora o contexto de pré-edital, testes iniciais com acesso cortesia e a sugestão de fatiamento em Marco 1A/1B atribuídos a `briefing fornecido na sessão`, sem que exista documento correspondente em `docs/inputs/`.
-- **Impacto:** embora o PRD seja honesto ao marcar esses pontos como *"sujeito a validação"* ou *"não aprovado ainda"*, a ausência de arquivo versionado impede que revisores futuros verifiquem independentemente a origem dessas afirmações contra as fontes do repositório.
-- **Recomendação objetiva:** registrar em `docs/inputs/` um breve adendo de negócio versionado (ex.: notas de decisões do dono do produto sobre pré-edital, cortesia inicial e fatiamento) ou consolidar a decisão validada em uma revisão futura do PRD.
-- **Bloqueia a próxima etapa:** `não`
-- **Justificativa da decisão de bloqueio:** todos os requisitos centrais do produto estão integralmente sustentados por `docs/inputs/prd.md` (verificada), e os itens vindos da sessão estão devidamente isolados como pendentes de validação sem contaminar decisões aprovadas.
+`Nenhum achado com as fontes verificadas.`
+
+*Alcance da verificação:* auditoria integral das 22 seções de `docs/product/PRD.md` (421 linhas) em confronto direto com `docs/inputs/prd.md` v1.0 (785 linhas). Todas as regras `RN01`–`RN12` e requisitos de escopo possuem referência explícita na fonte; o fatiamento da Seção 17 está claramente rotulado como recomendação pendente de validação, e a decisão `DEC-PROD-01` documenta explicitamente a instrução de reemissão do dono do produto sem introduzir regras de negócio não sustentadas.
 
 ---
 
 ## 5. Decisões técnicas indevidas
 
-### `PRD-RVW-007` — Resíduos pontuais de terminologia técnica herdada da fonte
+### `PRD-RVW-007` — Resíduos pontuais de vocabulário técnico/operacional no texto de produto
 - **Severidade:** `baixa`
-- **Evidência:** `docs/product/PRD.md` manteve termos técnicos literais oriundos de `docs/inputs/prd.md`: métricas técnicas de renderização web na Seção 11 (`LCP inferior a 2,5 segundos`, `resposta de interação inferior a 200 ms`), nomes literais de query parameters na Seção 7.3 (`utm_source`, `utm_medium`, `utm_campaign`) e identificadores literais em inglês no corpo de negócio (`student`, `reviewer`, `admin`, `draft`, `published`, `ia_revisada` nas Seções 5.2, 9.4 e 10).
-- **Impacto:** baixo; não impõe stack, framework, banco ou protocolo de integração, apenas mistura levemente convenção técnica com linguagem de negócio.
-- **Recomendação objetiva:** manter como está nesta iteração (baixo retorno para retrabalho imediato) ou normalizar para termos puramente de negócio caso o PRD passe por nova edição após validação da Seção 19.
+- **Evidência:** `docs/product/PRD.md` Seção 11 (RNF05, linha 208: menção a *"Metas de SLA/RPO/RTO"*) e Seção 19.3 (`LAC-11`, linha 358: menção a *"SEO / Open Graph"*).
+- **Impacto:** baixo; não impõe linguagem, framework, banco, protocolo ou hospedagem, apenas utiliza siglas técnicas/operacionais em trechos de produto.
+- **Recomendação objetiva:** ao atualizar o PRD após a resolução dos bloqueios, substituir por linguagem puramente observável de negócio (ex.: *"metas de disponibilidade e recuperação de dados"* e *"descoberta em buscadores e prévia de compartilhamento em redes sociais"*).
 - **Bloqueia a próxima etapa:** `não`
-- **Justificativa da decisão de bloqueio:** não restringe nem distorce nenhuma escolha do Plano Técnico.
+- **Justificativa da decisão de bloqueio:** não restringe nem distorce qualquer decisão do Plano Técnico.
 
 ---
 
 ## 6. Riscos de escopo
 
-### `PRD-RVW-008` — Primeira entrega extensa para validação inicial de produto
+### `PRD-RVW-008` — Fronteira do MVP indefinida e internamente contraditória na fonte v1.0 (`CONF-01` a `CONF-06` e `AMB-02`)
 - **Severidade:** `alta`
-- **Evidência:** `docs/product/PRD.md` (Seção 7 e Seção 22) mostra que a primeira entrega declarada em `docs/inputs/prd.md` acumula simultaneamente: vitrine pública SEO, degustação sem login, fluxo completo de Pix com dupla verificação/reconciliação/revogação automática, limite de sessões simultâneas, vínculo de questões em duas camadas com exceções manuais, **versionamento em 3 níveis com recálculo retroativo de notas**, 2 formatos de simulado retomáveis, reporte de erros e backoffice completo com importação em lote e fila editorial de 6 critérios.
-- **Impacto:** risco elevado de atraso na entrega útil, sobre-engenharia prematura (especialmente no recálculo retroativo de tentativas e na automação completa de cobrança) e demora para obter feedback de usuários reais antes da prova de Itaberaí – GO.
-- **Recomendação objetiva:** validar explicitamente o fatiamento incremental proposto na Seção 17 (`Marco 1A` focado em estudo + acesso cortesia para testes reais; `Marco 1B` adicionando degustação pública + cobrança Pix + controles avançados) e reavaliar se o recálculo retroativo automático do Nível 2 de versionamento e o perfil separado `reviewer` são indispensáveis no primeiro marco.
-- **Bloqueia a próxima etapa:** `não`
-- **Justificativa da decisão de bloqueio:** o Plano Técnico deve cobrir a arquitetura coerente para a primeira entrega completa e pode projetar fronteiras modulares que suportem o fatiamento em Marcos 1A e 1B no `DEVELOPMENT_PLAN.md`, desde que a priorização seja validada antes da decomposição de tarefas.
+- **Evidência:** `docs/product/PRD.md` (Seções 7, 19.1 `CONF-01`–`CONF-06`, 19.2 `AMB-02` e 22) e `docs/inputs/prd.md` (Seções 1.3, 2.3, 4.3, 6 RF05–RF09, 10, 11, 14 e 16). Seis conflitos diretos deixam indefinido o que entra ou fica de fora da primeira entrega:
+  1. **IA na primeira entrega (`CONF-01`):** RF09 e Seção 10 colocam explicações/recomendações/geração com IA no fluxo principal, mas a Seção 11 adia *"Professor com IA"*, *"Recomendações personalizadas"* e *"Análise avançada do perfil da banca"* sem esclarecer se há IA em tempo real ou apenas interna/editorial no MVP.
+  2. **Revisão de questões (`CONF-02`):** RF08 (favoritas, erradas, refazer questões e lista pessoal) não aparece nem nos itens obrigatórios nem nos posteriores da Seção 11.
+  3. **Demonstração gratuita (`CONF-03`):** prometida no acesso gratuito (Seção 4.3), mas ausente de RF02/RF03, Fluxo (Seção 10), MVP (Seção 11) e Critérios de aceite (Seção 16).
+  4. **Sinalização de questões e avaliações (`CONF-04`):** exigidas como indicadores no painel administrativo (Seções 2.3 e 14), porém sem nenhum requisito funcional que permita ao candidato reportar erros ou avaliar o preparatório.
+  5. **Treino avulso vs. simulados (`CONF-06`):** Seção 10 e Critério 7 mencionam responder questões separadamente de simulados, mas não existe RF descrevendo um modo de estudo livre com retorno imediato.
+  6. **Formatos de simulado (`AMB-02`):** RF06 lista 6 formatos e 5 filtros, enquanto a Seção 11 resume o MVP em *"Simulados cronometrados"*.
+- **Impacto:** risco elevado de construir funcionalidades erradas, subestimar ou superestimar o MVP (especialmente quanto a custos/arquitetura de IA e modos de prática) e desperdiçar esforço no Plano Técnico e no Roadmap.
+- **Recomendação objetiva:** fechar uma matriz explícita **"Entra no MVP vs. Fica para Fase 2"** para os 6 pontos acima (`CONF-01`–`CONF-04`, `CONF-06` e `AMB-02`) e decidir se o MVP será entregue de uma vez ou fatiado conforme a Seção 17.
+- **Bloqueia a próxima etapa:** `sim`
+- **Justificativa da decisão de bloqueio:** o contrato PDA P-02 determina conclusão `bloqueado` quando o **escopo central está indefinido**; hoje não é possível definir no Plano Técnico se a primeira entrega inclui IA em runtime, modo de estudo livre, revisão/favoritas, demonstração pública, reporte de erro ou quais formatos de simulado.
 
 ---
 
 ## 7. Critérios de aceite frágeis ou ausentes
 
-### `PRD-RVW-009` — Cobertura incompleta e formulações subjetivas na Seção 18
+### `PRD-RVW-009` — Critérios de aceite incompletos e com termos qualitativos pendentes na Seção 18
 - **Severidade:** `média`
-- **Evidência:** em `docs/product/PRD.md` (Seção 18): (a) não há critérios de aceite verificáveis cobrindo os RNFs de desempenho em 4G e continuidade/recuperação de dados da Seção 11; (b) não há critério cobrindo a regra de **validade mínima de 180 dias** quando o concurso não possui data de prova definida (`RN04`); (c) não há critério verificando o fluxo de despublicação rápida **Notice & Takedown em até 24h** (`RN12`); e (d) os itens 18.1 (*"prévia adequada"*), 18.2 (*"aviso claro"*) e 18.7 (*"legível e utilizável"*) usam adjetivos qualitativos sem parâmetro objetivo de verificação.
-- **Impacto:** dificulta homologação objetiva de desempenho, conformidade autoral e comportamento de validade em cenário sem data de prova.
-- **Recomendação objetiva:** complementar os critérios de aceite na próxima atualização do PRD (ou na especificação de features e `QUALITY_PLAN.md`) com verificações objetivas para: (1) validade mínima de 180 dias sem `exam_date`; (2) despublicação de questão contestada via painel administrativo; (3) metas mensuráveis de carregamento em 4G e restauração de dados; e (4) parâmetros objetivos de layout mobile (sem rolagem horizontal em 360px, imagem e texto-base visíveis, Open Graph renderizando título/descrição/imagem).
+- **Evidência:** `docs/product/PRD.md` Seção 18 (itens 1 a 9) e `docs/inputs/prd.md` Seção 16 (itens 1 a 15). Embora o PRD canônico tenha tornado os critérios da fonte mais verificáveis (incluindo confirmação confiável de pagamento, validade e LGPD), persistem: (a) parâmetros qualitativos sem limite objetivo no item 8 (*"sem quebra de layout"* sem largura mínima de tela e *"mensagens claras"*); (b) ausência de critérios verificáveis para desempenho (RNF02) e recuperação de dados/backups (RNF05); e (c) ausência de critérios para comportamentos críticos ainda não fechados na fonte (sigilo do gabarito durante o simulado, encerramento por tempo expirado, demonstração gratuita, reembolso/revogação e correção de gabarito).
+- **Impacto:** dificulta homologação objetiva do MVP e cria risco de divergência entre expectativa do dono do produto e entrega validada.
+- **Recomendação objetiva:** ao atualizar o PRD com as decisões da Seção 19, incluir critérios objetivos cobrindo viewport mínimo mobile, sigilo do gabarito, expiração do cronômetro, reembolso/revogação, demonstração (se incluída), correção de gabarito e parâmetros mínimos de desempenho/backup.
 - **Bloqueia a próxima etapa:** `não`
-- **Justificativa da decisão de bloqueio:** os 10 critérios atuais já cobrem de forma verificável todo o núcleo funcional, comercial e de segurança necessário para orientar o Plano Técnico; as complementações podem ser incorporadas sem refazer a arquitetura.
+- **Justificativa da decisão de bloqueio:** os critérios serão naturalmente fechados junto com a atualização do PRD que resolver os 4 achados bloqueantes (`PRD-RVW-001`, `PRD-RVW-002`, `PRD-RVW-005` e `PRD-RVW-008`).
 
 ---
 
 ## 8. Recomendações objetivas
 
-1. **Formalizar as decisões de negócio da Seção 19 em um adendo curto (ou atualização do PRD):** fechar principalmente `CONF-01` (lançamento em pré-edital vs. pós-edital oficial), o fatiamento **Marco 1A / Marco 1B** (`PRD-RVW-008`) e se as preferências técnicas de `docs/inputs/prd.md` (Seções 8–10) são restrições obrigatórias ou sugestões revisáveis no Plano Técnico (Pergunta 7 da Seção 19.5).
-2. **Persistir decisões verbais em `docs/inputs/`:** evitar dependência de `briefing fornecido na sessão` não versionado (`PRD-RVW-006`).
-3. **Simplificar deliberadamente o primeiro marco se o objetivo imediato for teste prático rápido:** avaliar adiar recálculo retroativo automático de notas (Nível 2 de versionamento) e perfil dedicado `reviewer` para depois da validação inicial (`PRD-RVW-008`).
-4. **Fechar regras pontuais de domínio antes de `pda:prepare`:** definir `AMB-01` (questão anulada), `AMB-03` (filtro de erros), `AMB-05` (escolaridade), `PRD-RVW-001` (validade do acesso cortesia) e `PRD-RVW-002` (questões em branco e abandono de simulado).
-5. **Reforçar critérios de homologação no `QUALITY_PLAN.md` e nas Feature Specs:** cobrir validade mínima de 180 dias sem data de prova, fluxo de Notice & Takedown, metas de 4G/360px e recuperação de backup (`PRD-RVW-009`).
+1. **Resolver os 4 achados bloqueantes em uma única rodada de decisões do dono do produto** (usando o Bloco A da Seção 9 abaixo):
+   - fechar a matriz real do MVP (`PRD-RVW-008`: IA, modo estudo avulso, formatos de simulado, RF08 revisão/favoritas, demonstração gratuita, reporte de erro e avaliações);
+   - definir ciclo de vida comercial (`PRD-RVW-001`: validade do acesso/adiamento, recompra duplicada e reembolso/revogação CDC);
+   - definir estrutura do acervo e notas (`PRD-RVW-002`: formatos/mídia das questões, pesos do edital e efeito de correção/anulação de gabarito);
+   - resolver as 5 ambiguidades arquiteturais (`PRD-RVW-005`: catálogo público sem login, Pix vs. Pix + cartão, sigilo/expiração do simulado, PWA com ou sem modo offline e banco compartilhado vs. acoplado por cargo).
+2. **Decidir, na mesma rodada, os pontos de alto impacto comercial não bloqueantes:** estratégia prática de direitos autorais de provas anteriores e eventual diferencial em legislação municipal (`PRD-RVW-003`), além de controle de compartilhamento de conta e precificação (`PRD-RVW-004` e `PRD-RVW-006`).
+3. **Atualizar a fonte de negócio (`docs/inputs/prd.md` ou adendo versionado em `docs/inputs/`) e reexecutar `$pda-prd`** incorporando apenas as decisões explicitamente aprovadas por você, corrigindo também os critérios de aceite (`PRD-RVW-009`) e os resíduos terminológicos (`PRD-RVW-007`).
+4. **Reexecutar `$pda-prd-review` (P-02)** até obter conclusão `aprovado` ou `aprovado com ressalvas` (zero bloqueios).
+5. **Somente após o desbloqueio do PRD**, revisar ou regerar o `TECHNICAL_PLAN.md` (`$pda-architecture`) e os documentos subsequentes (`DEVELOPMENT_PLAN.md`, `QUALITY_PLAN.md`, `TASK_BREAKDOWN.md`), que atualmente ainda refletem o PRD anterior baseado na v3.0.
 
 ---
 
 ## 9. Perguntas para validação humana
 
-1. **Enquadramento de lançamento (`CONF-01` / `PRD-RVW-004`):** confirma que a plataforma suportará publicação em modo **pré-edital** (com banca provável, data de prova opcional e aviso na vitrine) antes do edital oficial de Itaberaí – GO?
-2. **Fatiamento do escopo (`PRD-RVW-008`):** confirma dividir a execução em **Marco 1A (Estudo + Acesso Cortesia para validação prática)** seguido do **Marco 1B (Degustação + Pix R$ 19,90 + controles avançados)**, e deseja manter ou simplificar o recálculo retroativo de notas e o perfil separado `reviewer` no início?
-3. **Regras de domínio em aberto (`PRD-RVW-001`, `PRD-RVW-002`, `PRD-RVW-005`):**
-   - Qual a regra para **questão anulada** em simulados antigos (conta ponto para todos ou exclui do cálculo)?
-   - No filtro **"somente que errei"**, a questão sai da lista ao ser acertada depois? Questões deixadas em branco no simulado contam como erro?
-   - A compatibilidade de **escolaridade** no vínculo automático é exata ou cumulativa?
-   - O **acesso cortesia** tem prazo manual configurável e bloqueia ou permite compra posterior?
-4. **Preferências técnicas da fonte (`PRD.md` Seção 19.5, Pergunta 7):** para a entrada no `pda:architecture`, as escolhas técnicas contidas em `docs/inputs/prd.md` (Seções 8–10) devem ser tratadas como **restrições obrigatórias** ou como **referência revisável** buscando máxima simplicidade operacional?
+### Bloco A — Decisões bloqueantes (indispensáveis antes do Plano Técnico)
+
+1. **Matriz real do MVP (`PRD-RVW-008`):** para a primeira entrega, confirme **SIM (entra no MVP)** ou **NÃO (fica para depois)** para cada item abaixo:
+   - (a) **Modo Estudo livre** (responder questões avulsas com feedback imediato) além do Modo Simulado?
+   - (b) Quais dos **6 formatos de simulado** (completo, disciplina, assunto, personalizado, aleatório, provas anteriores) entram no MVP?
+   - (c) **Revisão de questões (RF08):** favoritas, erradas e lista pessoal entram no MVP?
+   - (d) **Demonstração gratuita de questões:** entra no MVP? Se sim, quantas questões e sem exigir login?
+   - (e) **Botão de sinalizar/reportar erro** em questão e **avaliação do preparatório** entram no MVP?
+   - (f) **IA no MVP:** fica apenas nos bastidores (produção/explicação revisada antes de publicar, sem custo por aluno) ou haverá recurso de IA em tempo real para o aluno?
+2. **Regras comerciais e acesso (`PRD-RVW-001` e `PRD-RVW-005`):**
+   - Qual a regra de **validade do acesso** (ex.: dias após a prova, mínimo de dias corridos, ou prazo fixo) e o que ocorre se a prova for adiada?
+   - O sistema deve **bloquear recompra duplicada** de cargo ativo?
+   - Deve adotar **reembolso CDC (7 dias)** com **revogação automática de acesso** em estorno/chargeback?
+   - O lançamento começa **apenas com Pix** ou **Pix + cartão de crédito**?
+   - O catálogo de concursos/cargos é **público sem login** (pedindo conta apenas para comprar/estudar)?
+3. **Acervo, pontuação e histórico (`PRD-RVW-002` e `PRD-RVW-005`):**
+   - Quais formatos de questão entram no MVP (múltipla escolha 4/5 alternativas, Certo/Errado, imagens no enunciado/alternativas, textos-base compartilhados)?
+   - O banco de questões será **compartilhado/reutilizável** entre cargos e futuros concursos ou exclusivo por concurso/cargo?
+   - Os simulados do MVP precisam calcular **nota ponderada pelos pesos do edital** ou apenas pontuação simples inicialmente?
+   - Ao corrigir gabarito ou anular uma questão já respondida, o que ocorre com as notas anteriores (mantém histórico congelado com aviso, ou recalcula notas)?
+   - Durante o simulado o gabarito permanece **100% sigiloso** até finalizar, e ao zerar o cronômetro o simulado é **finalizado automaticamente** com as respostas salvas?
+4. **Escopo de "PWA" (`PRD-RVW-005`):** o produto no MVP precisa apenas ser **web responsivo (eventualmente instalável na tela inicial)** ou exige **funcionamento offline real**?
+
+### Bloco B — Decisões importantes (não bloqueiam a arquitetura inicial, mas orientam produto e lançamento)
+
+5. **Direitos autorais e diferencial de conteúdo (`PRD-RVW-003`):** como deseja lidar com provas anteriores (priorizar questões autorais/revisadas + legislação pública e evitar obras protegidas de terceiros; ter regra de remoção rápida)? Deseja incluir foco explícito em **Legislação Municipal e Conhecimentos Locais**?
+6. **Segurança comercial e gestão (`PRD-RVW-004` e `PRD-RVW-006`):** deseja limite de sessões simultâneas contra compartilhamento de conta? O preço será único de R$ 19,90 em Itaberaí (mantendo campo configurável por cargo)? Basta apenas o perfil `Administrador` além de `Candidato` no início?
+7. **Fatiamento e stack de referência (`PRD.md` Seção 17 e Seção 19.5):** deseja fatiar a execução (ex.: núcleo de estudo primeiro e cobrança depois) ou manter entrega única? Confirma que as tecnologias sugeridas na Seção 8 da v1.0 são apenas referência revisável no `pda:architecture`?
 
 ---
 
 ## Conclusão obrigatória
 
-`aprovado com ressalvas`
+`bloqueado`
