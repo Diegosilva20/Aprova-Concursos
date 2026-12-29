@@ -2,80 +2,95 @@
 
 ## 1. Cabeçalho
 
-- **Projeto:** Aprova Concursos (`project_id: aprova-concursos`, modo `single-repo`)
-- **Incremento:** `INC-000` — Fundação Local (`FND-001`, `FND-002`, `FND-003`)
+- **Projeto:** Aprova Concursos (`project_id: aprova-concursos`, modo `single-repo`, `repositories.pda = "."`, `repositories.app = "."`)
+- **Incremento:** `INC-000` — Fundação do Projeto (`FND-001`, `FND-002`, `FND-003`)
 - **Status:** Pronto para revisão e execução incremental via `$pda-run` (P-15)
-- **Versão:** 1.0
-- **Data:** 2026-12-23
+- **Versão:** 2.0 (reemissão integral alinhada a `PRD.md` v3.0, `TECHNICAL_PLAN.md` v2.1 `aprovado`, `DEVELOPMENT_PLAN.md` v2.0, `QUALITY_PLAN.md` v2.0 e Design System concluído no Paper)
+- **Data:** 2026-12-29
 - **Fontes lidas:**
-  - `.pda-workspace.yaml` (`single-repo`, `repositories.pda = "."`, `repositories.app = "."`)
-  - `docs/planning/DEVELOPMENT_PLAN.md` (v1.0, 2026-12-23 — Seções 5, 6, 8, 9, 11, 13, 17 e 18)
-  - `docs/architecture/TECHNICAL_PLAN.md` (v1.0, 2026-12-23 — Seções 4, 5, 6, 7, 8, 9, 10, 12, 13 e 17)
-  - `docs/testing/QUALITY_PLAN.md` (v1.0, 2026-12-23 — Seções 4, 6, 7, 9, 12 e 13)
-  - `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (achados aplicáveis ao `INC-000`: `TP-RVW-001`, `TP-RVW-006`, `TP-RVW-007`)
-- **Nível de confiança:** Alto para o fatiamento e dependências técnicas; condicionado apenas à confirmação prévia de Docker Desktop vs. PostgreSQL nativo na máquina local antes de `TASK-INC0-003`.
+  - `.pda-workspace.yaml` (`schema_version: 1`, `project_id: "aprova-concursos"`, `mode: "single-repo"`)
+  - `docs/planning/DEVELOPMENT_PLAN.md` (v2.0, 2026-12-29 — leitura integral: Seções 1–19, em especial Seção 5 `INC-000` e Seções 8, 9, 11, 13, 17 e 18)
+  - `docs/architecture/TECHNICAL_PLAN.md` (v2.1, 2026-12-29 — leitura integral: Seções 1–19, `ADR-001`, `ADR-002`, `TP-RVW-001`, `TP-RVW-006`, `TP-RVW-007`, `TP-RVW-011`, `TP-RVW-015`)
+  - `docs/testing/QUALITY_PLAN.md` (v2.0, 2026-12-29 — leitura integral: Seções 1–14, `QRSK-002`, `QRSK-003`, `QRSK-008`, `QRSK-009`, `QRSK-011`, `QCMD-001`–`QCMD-009`, `QHML-001`, `QHML-002`)
+  - `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (revisão da v2.1, 2026-12-29, conclusão `aprovado` — referência complementar)
+  - **Design System no Paper (referência visual concluída):** `https://app.paper.design/file/01MB1HZ9JK3029EXA9DWT3209C/Pa1` (*Aprova Concursos — MVP v3*, página `MVP v3 · Telas Mobile-First`, 14 artboards, `contentHash.tokens: 91a95d2e` — artboards `00 · Design System & Tokens` (`b1`), `12 · Login, Verificação & Sessão Única` (`eVZ`) e `13 · Conta, Minhas Compras & LGPD` (`eW0`))
+  - Inspeção somente leitura da raiz do repositório: `pre-codebase` (nenhum `package.json`, `tsconfig.json`, `drizzle.config.ts`, `playwright.config.*`, `src/` ou `.github/workflows/` existente)
+- **Nível de confiança:** **Alto** — arquitetura aprovada sem bloqueios, ambiente local já verificado (`Node.js v24.19.0` e `Docker v29.9.3`), Design System e tokens prontos no Paper; comandos permanecem honestamente marcados como `a definir` até serem criados na execução das tasks.
 
 ---
 
 ## 2. Objetivo e limites do Incremento 0
 
 ### Objetivo
-Estabelecer exclusivamente a **fundação executável local** necessária para iniciar o Bloco 1A (`INC-001` — `FEAT-001` a `FEAT-006`): projeto Next.js App Router + TypeScript + Tailwind/shadcn, estrutura modular, harness de testes/CI seguro sem banco, PostgreSQL local + Drizzle ORM + `/api/health`, portas plugáveis locais de mídia (com proteção anti-Path Traversal) e e-mail, e autenticação base Better Auth com papéis `student`/`admin` e telas iniciais.
+Estabelecer exclusivamente a **fundação executável local e de CI** necessária para iniciar `INC-001` (`FEAT-001`, `FEAT-002`, `FEAT-003`, `FEAT-007`) com segurança e sem retrabalho visual:
+- monólito Next.js 15+ (App Router) + TypeScript `strict` + Tailwind CSS + shadcn/ui já configurado com os Design Tokens do Paper (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`, paleta light/dark, raios e breakpoints `360px`+), `src/app/manifest.ts` (instalabilidade básica `DEC-07`), estrutura `src/modules/{auth,catalog,questions,study,review,billing,admin}` e logger JSON mascarado;
+- harness de testes (Vitest unitário/integração + Playwright base `360×800`) e pipeline CI no GitHub Actions com `lint`, `typecheck`, testes unitários, service container `postgres:16` e `next build` seguro sem `DATABASE_URL`;
+- PostgreSQL 16 local via `docker-compose.yml`, Drizzle ORM, tabela/gravador `platform_error_events` (`TP-RVW-015`), endpoint `GET /api/health` e portas plugáveis locais `StorageProvider` (anti-Path Traversal + *magic bytes*/2 MB/UUIDv4) e `EmailProvider` (`ConsoleEmailAdapter`);
+- autenticação base com Better Auth sobre Drizzle/PostgreSQL com **`session.cookieCache` desabilitado**, `requireEmailVerification: true`, papéis MVP `candidate`/`admin` e `status` travados com `input: false` (`TP-RVW-011`), script CLI `scripts/seed-admin.ts`, guards server-side (`requireAuth`, `requireAdmin`) e telas mobile-first de autenticação alinhadas ao Paper.
 
 ### Limites estritos (o que NÃO entra no `INC-000`)
-- Nenhuma capacidade de negócio que exija `FEATURE_SPEC.md` (catálogo de concursos/cargos, banco de questões, importador JSON, `access_grants`/cortesia, Modo Estudo, Modo Simulado, degustação ou cobrança Pix).
-- Nenhum adaptador comercial ou de produção (`PaymentProvider`, `MockPaymentAdapter`, Mercado Pago, rate limiter comercial, S3/R2, Resend ou Dockerfile de produção) — respeitando `TP-RVW-007` e mantendo a hospedagem de produção adiada para `FEAT-010` (`INC-003`).
-- Nenhuma atualização de `PROJECT_STATE.md` durante a criação deste documento (responsabilidade futura de `$pda-run` / `$pda-validate`).
+- Nenhuma capacidade de negócio que exija `FEATURE_SPEC.md`: catálogo de bancas/concursos/cargos/elegibilidade (`FEAT-001`), banco de questões/importação JSON-CSV/ciclo editorial/takedown (`FEAT-002`), sessão única com `revoked_session_notices`/troca de e-mail verificada/anonimização LGPD/`access_grants`/cortesia (`FEAT-003`), vitrine pública SEO e 5 questões grátis (`FEAT-007`), Modo Estudo (`FEAT-004`), Simulados (`FEAT-005`), Revisão RF08 (`FEAT-011`), checkout/webhooks Mercado Pago (`FEAT-008`) ou KPIs admin (`FEAT-009`).
+- Nenhum código ocioso de pagamento ou infraestrutura cloud nesta etapa: `PaymentProvider` (`FEAT-008`, `TP-RVW-007`), `PostgresRateLimiter` (`FEAT-009`), adaptadores cloud R2/Resend e deploy/CD (`FEAT-010` / `ADR-004`) permanecem estritamente fora do `INC-000`.
+- Nenhuma atualização de `docs/implementation/PROJECT_STATE.md` durante a produção deste documento (responsabilidade futura de `$pda-run` / `$pda-validate`).
 
 ---
 
 ## 3. Premissas confirmadas, pendências e decisões necessárias
 
 - **Premissas confirmadas nas fontes:**
-  - Repositório único (`single-repo`), com papel `app` (`.`) para código e `pda` (`.`) para `docs/`.
-  - Stack base: Next.js (App Router) + TypeScript strict + Tailwind CSS + shadcn/ui + PostgreSQL 16 + Drizzle ORM + Zod + Better Auth + Vitest.
-  - Ambiente de execução do `INC-000`: 100% local, sem necessidade de conta cloud paga ou credenciais de pagamento.
-  - Nenhum codebase existe ainda (`package.json`, `tsconfig.json`, `drizzle.config.ts` e pipelines ausentes → todos os comandos permanecem marcados como `a definir` até serem criados na execução).
-- **Pendências / Decisões necessárias antes ou durante `INC-000`:**
-  1. **PostgreSQL local (`TASK-INC0-003`):** confirmar se Docker Desktop está instalado e ativo para `docker-compose.yml`, ou se será usado PostgreSQL instalado nativamente no Windows (ambos suportados via `DATABASE_URL`).
-  2. **Nome do gerenciador de pacotes (`TASK-INC0-001`):** definir/padronizar `npm` (padrão Node.js local) ou `pnpm` na criação do `package.json`.
+  - Repositório único (`single-repo`), com papel `app` (`.`) para código/testes/CI e `pda` (`.`) para `docs/`.
+  - Stack confirmada (`ADR-001`, `ADR-002`): Next.js 15+ (App Router + `src/app/manifest.ts`) + TypeScript `strict: true` + Tailwind CSS + shadcn/ui + PostgreSQL 16 + Drizzle ORM + Zod + Better Auth (sem `cookieCache`, `requireEmailVerification: true`, papéis `candidate`/`admin`) + Vitest + Playwright.
+  - Ambiente local já verificado objetivamente (`TECHNICAL_PLAN.md` Seção 1.2): `Node.js v24.19.0` e `Docker v29.9.3` disponíveis (sem `psql` nativo) → PostgreSQL 16 local padronizado via `docker-compose.yml`.
+  - Design System concluído no Paper (`01MB1HZ9JK3029EXA9DWT3209C`, `contentHash.tokens: 91a95d2e`): fontes `Plus Jakarta Sans` (display), `Inter` (sans), `JetBrains Mono` (mono); paleta azul institucional (`#0072CE` / `#0066B8` / `#F5F8FC`), semânticas verde/âmbar/vermelho com contraste WCAG, modo escuro (`#0B1017` / `#151C26`), raios (`10px`/`14px`/`22px`/`28px`/`999px`) e breakpoint mínimo `360px`.
+  - Estado `pre-codebase`: nenhum manifesto ou script existe ainda → todos os comandos permanecem como `a definir` até serem criados e comprovados na execução.
+- **Pendências / Decisões leves antes ou durante `INC-000` (nenhuma bloqueia o início):**
+  1. **Gerenciador de pacotes (`TASK-INC0-001`):** confirmar uso padrão de `npm` (alinhado ao `npm run dev` citado em `TECHNICAL_PLAN.md` Seção 12 e 18) ao gerar `package.json` e `package-lock.json`.
+  2. **Daemon do Docker Desktop ativo (`TASK-INC0-003`):** garantir que o Docker Desktop esteja em execução no Windows para subir `docker-compose.yml` (`postgres:16`) durante a validação das tasks `003` e `005`.
 
 ---
 
 ## 4. Estratégia de decomposição e convenção de IDs
 
-- **Fatiamento em diffs pequenos e revisáveis:** as 3 fundações de planejamento (`FND-001`, `FND-002`, `FND-003`) foram quebradas em **7 tarefas executáveis pequenas** (`TASK-INC0-001` a `TASK-INC0-007`), separando claramente scaffold/UI base, testes/CI, persistência/health, storage/e-mail locais, backend de autenticação/RBAC, telas de autenticação e sincronização documental de comandos reais.
+- **Fatiamento em diffs pequenos e revisáveis:** as 3 fundações aprovadas (`FND-001`, `FND-002`, `FND-003`) foram decompostas em **7 tarefas fundacionais executáveis** (`TASK-INC0-001` a `TASK-INC0-007`), separando claramente:
+  1. scaffold Next.js + Design Tokens do Paper + estrutura modular + manifest + logger;
+  2. harness Vitest + Playwright base + CI GitHub Actions com `postgres:16` e build sem banco;
+  3. Docker PostgreSQL 16 + Drizzle + `platform_error_events` + `/api/health`;
+  4. portas locais `StorageProvider` (anti-Path Traversal + *magic bytes*) e `EmailProvider` (`ConsoleEmailAdapter`);
+  5. Better Auth endurecido (`TP-RVW-011`), schema auth, guards server-side e `scripts/seed-admin.ts`;
+  6. telas mobile-first de autenticação alinhadas ao Paper e shells protegidos `(candidate)/conta` e `(admin)/admin`;
+  7. sincronização documental dos comandos reais (`QCMD-001`–`QCMD-007`) e da stack em `QUALITY_PLAN.md` e `ARCHITECTURE_STANDARDS.md`.
 - **Convenção canônica de IDs:**
-  - `INC-000` e `FND-001`..`FND-003` servem **apenas** para organização de planejamento e **nunca** são argumentos de `$pda-run`.
-  - Todas as tarefas executáveis deste documento usam exatamente `TASK-INC0-###` (de `TASK-INC0-001` a `TASK-INC0-007`), executáveis via `$pda-run TASK-INC0-###`.
-  - Referências a capacidades futuras usam exclusivamente `FEAT-###` (cujos breakdowns residirão em `docs/features/<FEAT-ID>/TASK_BREAKDOWN.md`).
-- **Repositório-alvo único por task:** em `single-repo`, tasks de código apontam para `app` e tasks puramente documentais apontam para `pda`.
+  - `INC-000` e `FND-001`..`FND-003` organizam exclusivamente o planejamento e **nunca** devem ser passados como argumento de `$pda-run`.
+  - Toda tarefa executável deste documento usa exatamente `TASK-INC0-###` (`TASK-INC0-001` a `TASK-INC0-007`), executável via `$pda-run TASK-INC0-###`.
+  - Referências a capacidades futuras usam exclusivamente `FEAT-###` (cujos breakdowns serão gerados por `$pda-prepare` em `docs/features/<FEAT-ID>/TASK_BREAKDOWN.md`).
+- **Repositório-alvo único por task:** em `single-repo`, tasks de código/infra/CI declaram `Repositório-alvo: app` e tasks exclusivamente documentais declaram `Repositório-alvo: pda`.
 
 ---
 
 ## 5. Ordem de execução e grafo/matriz de dependências
 
 ```text
-TASK-INC0-001 (Scaffold Next.js + Tailwind/shadcn + estrutura modular)
+TASK-INC0-001 (Scaffold Next.js 15+ + Tokens Paper + manifest.ts + módulos + logger)
       │
       ▼
-TASK-INC0-002 (Vitest smoke + CI mínimo seguro sem banco)
+TASK-INC0-002 (Vitest + Playwright base 360×800 + CI GitHub Actions com postgres:16)
       │
-      ├─────────────────────────────┐
-      ▼                             ▼
-TASK-INC0-003                 TASK-INC0-004
-(PostgreSQL local + Drizzle   (StorageProvider local seguro
- + /api/health)                + EmailProvider console)
-      │                             │
-      └──────────────┬──────────────┘
-                     ▼
-TASK-INC0-005 (Better Auth + schema auth + guards requireAuth/requireAdmin + seed admin)
-                     │
-                     ▼
-TASK-INC0-006 (Telas mobile-first de auth + shells mínimos /conta e /admin)
-                     │
-                     ▼
-TASK-INC0-007 (Atualização documental: QCMD reais no QUALITY_PLAN + ARCHITECTURE_STANDARDS)
+      ├────────────────────────────────────────┐
+      ▼                                        ▼
+TASK-INC0-003                            TASK-INC0-004
+(Docker Postgres 16 + Drizzle +          (StorageProvider local anti-Path Traversal
+ platform_error_events + /api/health)     + magic bytes + EmailProvider console)
+      │                                        │
+      └───────────────────┬────────────────────┘
+                          ▼
+TASK-INC0-005 (Better Auth sem cookieCache + requireEmailVerification +
+               role/status input:false + guards + scripts/seed-admin.ts)
+                          │
+                          ▼
+TASK-INC0-006 (Telas mobile-first de auth conforme Paper + shells /conta e /admin)
+                          │
+                          ▼
+TASK-INC0-007 (Atualizar QCMD-001..007 no QUALITY_PLAN + ARCHITECTURE_STANDARDS)
 ```
 
 | Ordem | ID | Fundação | Depende de | Desbloqueia | Paralelizável? |
@@ -86,7 +101,9 @@ TASK-INC0-007 (Atualização documental: QCMD reais no QUALITY_PLAN + ARCHITECTU
 | 4 | `TASK-INC0-004` | `FND-002` | `TASK-INC0-002` | `TASK-INC0-005` | Sim (com `003`) |
 | 5 | `TASK-INC0-005` | `FND-003` | `TASK-INC0-003`, `TASK-INC0-004` | `TASK-INC0-006` | Não |
 | 6 | `TASK-INC0-006` | `FND-003` | `TASK-INC0-005` | `TASK-INC0-007` | Não |
-| 7 | `TASK-INC0-007` | `FND-001`..`003` | `TASK-INC0-006` | Início de `INC-001` (`FEAT-001`) | Não |
+| 7 | `TASK-INC0-007` | `FND-001`..`003` | `TASK-INC0-006` | `$pda-bootstrap` e `$pda-prepare FEAT-001` | Não |
+
+- **Caminho crítico do `INC-000`:** `TASK-INC0-001 → TASK-INC0-002 → TASK-INC0-003 → TASK-INC0-005 → TASK-INC0-006 → TASK-INC0-007` (com `TASK-INC0-004` paralelizável com `TASK-INC0-003`).
 
 ---
 
@@ -94,16 +111,17 @@ TASK-INC0-007 (Atualização documental: QCMD reais no QUALITY_PLAN + ARCHITECTU
 
 | ID | Título resumido | Fundação | Trilha | Repositório-alvo | Autonomia |
 |---|---|---|---|---|---|
-| `TASK-INC0-001` | Scaffold Next.js, TypeScript, Tailwind/shadcn, módulos e logger | `FND-001` | `média` | `app` | `B` |
-| `TASK-INC0-002` | Harness Vitest (smoke) e CI mínimo seguro sem banco | `FND-001` | `leve` | `app` | `A` |
-| `TASK-INC0-003` | PostgreSQL local, Drizzle ORM, migrations base e `/api/health` | `FND-002` | `média` | `app` | `C` |
-| `TASK-INC0-004` | Portas `StorageProvider` local anti-Path Traversal e `EmailProvider` console | `FND-002` | `média` | `app` | `C` |
-| `TASK-INC0-005` | Better Auth sobre Drizzle, schema auth, guards server-side e seed admin | `FND-003` | `completa` | `app` | `C` |
-| `TASK-INC0-006` | Telas mobile-first de autenticação e shells mínimos `/conta` e `/admin` | `FND-003` | `média` | `app` | `B` |
-| `TASK-INC0-007` | Registrar comandos reais (`QCMD-001`–`006`) e stack em docs PDA | `FND-001`..`003` | `leve` | `pda` | `A` |
+| `TASK-INC0-001` | Scaffold Next.js 15+, Tokens Paper, `manifest.ts`, módulos e logger JSON | `FND-001` | `média` | `app` | `B` |
+| `TASK-INC0-002` | Harness Vitest, Playwright base (`360×800`) e CI GitHub Actions com `postgres:16` | `FND-001` | `leve` | `app` | `A` |
+| `TASK-INC0-003` | Docker PostgreSQL 16, Drizzle ORM, `platform_error_events` e `GET /api/health` | `FND-002` | `média` | `app` | `C` |
+| `TASK-INC0-004` | Portas `StorageProvider` local (anti-Path Traversal + *magic bytes*) e `EmailProvider` console | `FND-002` | `média` | `app` | `C` |
+| `TASK-INC0-005` | Better Auth sem `cookieCache`, verificação de e-mail, `role`/`status` travados, guards e `seed-admin` | `FND-003` | `completa` | `app` | `C` |
+| `TASK-INC0-006` | Telas mobile-first de autenticação (Paper) e shells protegidos `/conta` e `/admin` | `FND-003` | `média` | `app` | `B` |
+| `TASK-INC0-007` | Registrar comandos reais (`QCMD-001`–`007`) no `QUALITY_PLAN` e stack em `ARCHITECTURE_STANDARDS` | `FND-001`..`003` | `leve` | `pda` | `A` |
 
 - **Por trilha:** `leve`: 2 (`002`, `007`) | `média`: 4 (`001`, `003`, `004`, `006`) | `completa`: 1 (`005`).
 - **Por repositório-alvo:** `app`: 6 (`001`–`006`) | `pda`: 1 (`007`).
+- **Por autonomia:** `A`: 2 (`002`, `007`) | `B`: 2 (`001`, `006`) | `C`: 3 (`003`, `004`, `005`) | `D`: 0.
 
 ---
 
@@ -111,280 +129,294 @@ TASK-INC0-007 (Atualização documental: QCMD reais no QUALITY_PLAN + ARCHITECTU
 
 ---
 
-### `TASK-INC0-001` — Inicializar scaffold Next.js App Router, TypeScript strict, Tailwind/shadcn, estrutura modular e logger
+### `TASK-INC0-001` — Inicializar scaffold Next.js 15+, Tokens do Paper, `manifest.ts`, estrutura modular e logger JSON
 
-1. **ID único e título:** `TASK-INC0-001` — Inicializar scaffold Next.js App Router, TypeScript strict, Tailwind/shadcn, estrutura modular e logger.
-2. **Objetivo:** criar a base executável da aplicação web full-stack em `single-repo`, com layout mobile-first mínimo, tipagem estrita, estrutura de diretórios por domínio e logger estruturado seguro.
+1. **ID único e título:** `TASK-INC0-001` — Inicializar scaffold Next.js 15+, Tokens do Paper, `manifest.ts`, estrutura modular e logger JSON.
+2. **Objetivo:** criar a base executável da aplicação full-stack em `single-repo`, com tipagem estrita, Design Tokens oficiais do Paper configurados no Tailwind/shadcn, Web App Manifest instalável (`DEC-07`), estrutura modular de domínios e logger estruturado com mascaramento de segredos.
 3. **Escopo:**
-   - Criar `package.json` com Next.js (App Router), React, TypeScript (strict), Tailwind CSS, Zod, ESLint e componentes base do shadcn/ui (ex.: `button`, `card`, `input`, `label`).
-   - Configurar `tsconfig.json` (com alias `@/*` apontando para `src/*`), `next.config.ts` (com suporte portável `output: "standalone"` ou configurável) e `.gitignore` protegendo `.env*` (exceto `.env.example`), `node_modules`, `.next` e diretório local de uploads.
-   - Criar `.env.example` documentando variáveis locais mínimas sem valores sensíveis reais.
-   - Criar estrutura vazia/inicial de módulos (`src/modules/{auth,catalog,questions,study,billing,admin}`) e infraestrutura (`src/lib/logger/` com mascaramento de campos sensíveis).
-   - Criar `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx` (placeholder mobile-first responsivo a partir de 360px) e `manifest.json` básico instalável (`RNF01`, sem Service Worker).
-4. **Fora de escopo:** configuração de Vitest/CI (`TASK-INC0-002`), banco/Drizzle (`TASK-INC0-003`), storage/e-mail (`TASK-INC0-004`), autenticação (`TASK-INC0-005`), qualquer tela ou regra de concurso/questões/pagamentos, e alteração de arquivos em `docs/` ou `prd.md`.
+   - Criar `package.json` (Next.js 15+ App Router, React, TypeScript `strict: true`, Tailwind CSS, shadcn/ui + Radix UI, `lucide-react`, Zod, ESLint) com scripts claros de `dev`, `build`, `start`, `lint` e `typecheck`.
+   - Configurar `tsconfig.json` (`strict: true`, alias `@/*` → `src/*`), `next.config.ts` (`output: "standalone"` portável para `ADR-004`), `components.json` e `.gitignore` protegendo `.env*` (exceto `.env.example`), `node_modules`, `.next` e diretório local de mídia (`storage/` ou configurável).
+   - Criar `.env.example` com variáveis locais mínimas sem valores sensíveis reais.
+   - Incorporar em `src/app/globals.css` e `src/app/layout.tsx` os Design Tokens do Paper (`01MB1HZ9JK3029EXA9DWT3209C`, artboard `00 · Design System & Tokens` / `contentHash.tokens: 91a95d2e`): fontes `Plus Jakarta Sans`, `Inter` e `JetBrains Mono` via `next/font/google`, tokens de cor light/dark, escala tipográfica, espaçamentos, raios (`10px`/`14px`/`22px`/`28px`/`999px`) e suporte a viewport mobile a partir de `360px`; adicionar componentes base shadcn/ui (`button`, `card`, `input`, `label`, `badge`).
+   - Criar `src/app/manifest.ts` gerando Web App Manifest válido (`/manifest.webmanifest`) para instalação básica na tela inicial (`DEC-07`), sem registrar Service Worker de cache offline.
+   - Criar `src/app/page.tsx` (placeholder mobile-first limpo sem overflow em `360px`), estrutura de módulos `src/modules/{auth,catalog,questions,study,review,billing,admin}` e `src/lib/logger/index.ts` (logger JSON estruturado com `timestamp`, `level`, `requestId`, `module`, `event` e mascaramento rigoroso de `password`, `token`, `secret`, `authorization`, `cookie`, `cpf`).
+4. **Fora de escopo:** Vitest, Playwright e CI (`TASK-INC0-002`), PostgreSQL/Drizzle/`platform_error_events`/`/api/health` (`TASK-INC0-003`), storage/e-mail (`TASK-INC0-004`), autenticação (`TASK-INC0-005`/`006`), `PaymentProvider` (`FEAT-008`), `PostgresRateLimiter` (`FEAT-009`), qualquer tela de vitrine/estudo/simulado/admin de negócio e edição de arquivos em `docs/` ou `prd.md`.
 5. **Trilha:** `média`
 6. **Repositório-alvo:** `app`
-7. **Arquivos ou módulos prováveis:** `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.*`, `postcss.config.*`, `components.json`, `.gitignore`, `.env.example`, `public/manifest.json`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx`, `src/components/ui/*`, `src/lib/logger/index.ts`, `src/lib/utils.ts`, diretórios `src/modules/*` (novos).
-8. **Pré-condições:** Node.js 20+ disponível (verificado v24 no ambiente) e preservação integral de `.pda-workspace.yaml`, `prd.md` e `docs/`.
+7. **Arquivos ou módulos prováveis:** `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.*`, `postcss.config.*`, `components.json`, `.gitignore`, `.env.example`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/manifest.ts`, `src/app/page.tsx`, `src/components/ui/*`, `src/lib/utils.ts`, `src/lib/logger/index.ts`, diretórios `src/modules/{auth,catalog,questions,study,review,billing,admin}` (todos novos).
+8. **Pré-condições:** Node.js 22+ disponível (`v24.19.0` verificado localmente) e preservação integral de `.pda-workspace.yaml`, `prd.md` e `docs/`.
 9. **Passos sugeridos:**
-   1. Conferir `git status` e preservar arquivos existentes na raiz (`prd.md`, `.pda-workspace.yaml`, `docs/`).
-   2. Inicializar `package.json` e dependências base (Next.js, React, TypeScript, Tailwind CSS, Zod, shadcn/ui/Radix, ESLint).
-   3. Configurar `tsconfig.json` em modo `strict`, `next.config.ts`, `.gitignore` e `.env.example`.
-   4. Criar `src/lib/logger/index.ts` (JSON estruturado com redaction de chaves sensíveis como `password`, `token`, `secret`, `authorization`).
-   5. Criar estrutura de pastas `src/modules/*` e página inicial mínima responsiva em 360px + `public/manifest.json`.
-   6. Executar scripts reais de lint, typecheck e build criados no `package.json` para validar o scaffold.
+   1. Conferir `git status` para preservar integralmente `.pda-workspace.yaml`, `prd.md` e `docs/`.
+   2. Inicializar `package.json` e instalar dependências base (Next.js 15+, React, TypeScript, Tailwind CSS, shadcn/ui, Zod, ESLint) sem sobrescrever arquivos da raiz.
+   3. Configurar `tsconfig.json` (`strict: true`), `next.config.ts` (`output: "standalone"`), `.gitignore` e `.env.example`.
+   4. Aplicar os Design Tokens do Paper (`01MB1HZ9JK3029EXA9DWT3209C`) em `src/app/globals.css` e carregar `Plus Jakarta Sans`, `Inter` e `JetBrains Mono` em `src/app/layout.tsx`.
+   5. Criar `src/app/manifest.ts`, `src/app/page.tsx` responsiva em `360px`, componentes base shadcn/ui, pastas `src/modules/*` e `src/lib/logger/index.ts` com mascaramento de campos sensíveis.
+   6. Executar os scripts criados (`lint`, `typecheck`, `build`) confirmando sucesso sem `DATABASE_URL`.
 10. **Critérios de aceite verificáveis:**
-    - `package.json`, `tsconfig.json`, `next.config.ts`, `.env.example` e `.gitignore` existem e não contêm segredos.
-    - Estrutura `src/modules/{auth,catalog,questions,study,billing,admin}` e `src/lib/logger/index.ts` existem.
-    - Aplicação sobe localmente e renderiza `src/app/page.tsx` sem erros de console e sem rolagem horizontal em 360px.
-    - Lint, verificação de tipos TypeScript e build de produção executam com código de saída `0` sem exigir `DATABASE_URL`.
-    - Nenhum arquivo em `docs/` ou `prd.md` foi alterado.
+    - `package.json`, `tsconfig.json`, `next.config.ts`, `.env.example`, `.gitignore` e `src/app/manifest.ts` existem e não contêm segredos.
+    - Tokens de cor, tipografia (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`), raios e breakpoints do Paper (`91a95d2e`) estão declarados em `src/app/globals.css` / `layout.tsx`.
+    - Diretórios `src/modules/{auth,catalog,questions,study,review,billing,admin}` e `src/lib/logger/index.ts` existem; nenhum arquivo em `docs/` ou `prd.md` foi alterado.
+    - `/manifest.webmanifest` retorna JSON válido e `/` renderiza sem erros de console e sem rolagem horizontal em `360px`.
+    - Scripts de `lint`, `typecheck` e `build` passam com código de saída `0` sem exigir `DATABASE_URL`.
 11. **Testes e comandos reais ou `a definir`:**
-    - Lint: `a definir` (definir script em `package.json` nesta task).
-    - Typecheck: `a definir` (definir script em `package.json` nesta task).
-    - Build: `a definir` (definir script em `package.json` nesta task).
+    - Lint: `a definir` (script criado no `package.json` nesta task).
+    - Typecheck: `a definir` (script criado no `package.json` nesta task).
+    - Build sem banco: `a definir` (script criado no `package.json` nesta task).
 12. **Autonomia:** `B`
-13. **Riscos:** sobrescrever acidentalmente arquivos existentes na raiz (`prd.md`, `docs/`) ao rodar ferramentas de scaffolding — criar/instalar de forma controlada preservando a raiz.
+13. **Riscos:** ferramenta automática de scaffold sobrescrever arquivos existentes na raiz (`prd.md`, `.pda-workspace.yaml`, `docs/`); divergência de versão entre Tailwind v4 (`@theme`) e configuração do shadcn/ui — mitigar inicializando manualmente ou de forma controlada e validando com `build`.
 14. **Dependências:** nenhuma (primeira task executável do `INC-000`).
-15. **Contexto mínimo para execução:** monólito modular Next.js App Router em `single-repo`, mobile-first a partir de 360px, sem modo offline/Service Worker e sem dependências de hospedagem de produção.
-16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 4, 5 e 10), `docs/planning/DEVELOPMENT_PLAN.md` (Seção 5 — `FND-001`).
-17. **Referências condicionais:** `docs/testing/QUALITY_PLAN.md` (Seções 9 e 12), `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (`TP-RVW-006`, `TP-RVW-007`).
-18. **Critério de bloqueio:** conflito de ambiente/rede impedindo instalação de pacotes ou ambiguidade sobre gerenciador de pacotes que impeça criar `package.json` de forma reproduzível.
+15. **Contexto mínimo para execução:** monólito modular Next.js 15+ em `single-repo`, mobile-first a partir de `360px` com Design System do Paper (`01MB1HZ9JK3029EXA9DWT3209C`), instalável via Web App Manifest sem modo offline/Service Worker e portável via `output: "standalone"`.
+16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 4, 5 e 10), `docs/planning/DEVELOPMENT_PLAN.md` (Seção 5 — `FND-001`), Design System no Paper (`https://app.paper.design/file/01MB1HZ9JK3029EXA9DWT3209C/Pa1`, artboard `00 · Design System & Tokens`).
+17. **Referências condicionais:** `docs/testing/QUALITY_PLAN.md` (Seções 7, 9 e 12), `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (`TP-RVW-006`, `TP-RVW-007`).
+18. **Critério de bloqueio:** falha de rede impedindo instalação de pacotes ou conflito incompatível de versões entre Next.js, Tailwind CSS e shadcn/ui que exija decisão de downgrade/alternativa.
 19. **Prompt de execução:** Executar contrato PDA P-15 com `$pda-run TASK-INC0-001`.
 
 ---
 
-### `TASK-INC0-002` — Configurar Vitest (smoke unitário) e workflow de CI mínimo seguro sem banco
+### `TASK-INC0-002` — Configurar Vitest, Playwright base (`360×800`) e CI GitHub Actions com `postgres:16`
 
-1. **ID único e título:** `TASK-INC0-002` — Configurar Vitest (smoke unitário) e workflow de CI mínimo seguro sem banco.
-2. **Objetivo:** estabelecer o harness de testes automatizados (Vitest) e a pipeline mínima de CI no GitHub Actions executando lint, typecheck, testes unitários e build sem depender de banco conectado (`TP-RVW-006`).
+1. **ID único e título:** `TASK-INC0-002` — Configurar Vitest, Playwright base (`360×800`) e CI GitHub Actions com `postgres:16`.
+2. **Objetivo:** estabelecer a fundação automatizada de qualidade (suítes unitária e de integração em Vitest, configuração base Playwright para viewport `360×800` + desktop e pipeline CI no GitHub Actions com service container `postgres:16` e `next build` seguro sem banco).
 3. **Escopo:**
-   - Instalar e configurar `vitest` (com suporte a alias `@/*` de `tsconfig.json`) e separar scripts claros para testes unitários e futuros testes de integração em `package.json`.
-   - Criar testes unitários smoke para `src/lib/logger/` (incluindo verificação obrigatória de redaction de campos sensíveis — `QRSK-002`/Seção 6 do `QUALITY_PLAN.md`) e utilitários base.
-   - Criar `.github/workflows/ci.yml` disparado em `push`/`pull_request` executando instalação de dependências, lint, typecheck, testes unitários e `next build` (sem requerer `DATABASE_URL`).
-4. **Fora de escopo:** Playwright E2E (adicionado quando entrarem fluxos de UI em `FEAT-004`), PostgreSQL no CI (estendido quando entrarem testes de integração em `TASK-INC0-003`/`TASK-INC0-005`), deploy/CD (reservado a `FEAT-010`).
+   - Instalar e configurar `vitest` (`vitest.config.ts` resolvendo `@/*`) separando scripts no `package.json` para suíte unitária (`tests/unit/`) e suíte de integração (`tests/integration/`).
+   - Criar teste unitário smoke `tests/unit/logger.test.ts` validando estrutura JSON e mascaramento obrigatório de `password`, `token`, `secret`, `authorization`, `cookie` e `cpf` (`QUALITY_PLAN.md` Seção 6).
+   - Instalar e configurar base mínima do `@playwright/test` (`playwright.config.ts` com projeto mobile `360×800` e desktop, script `test:e2e` no `package.json`) e teste smoke mínimo `tests/e2e/smoke.spec.ts` validando `/` sem overflow horizontal em `360px` e resposta `200` em `/manifest.webmanifest`.
+   - Criar `.github/workflows/ci.yml` disparado em `push` e `pull_request` executando: `lint`, `typecheck`, testes unitários, job/etapa de testes de integração com service container **`postgres:16`** (preparado para migrations Drizzle e testes de `TASK-INC0-003`/`005`) e `next build` **sem `DATABASE_URL`**.
+4. **Fora de escopo:** criação de `docker-compose.yml` ou Drizzle (`TASK-INC0-003`), testes de negócio ou fluxos E2E de catálogo/estudo/simulado/checkout (`FEAT-004`+), Lighthouse (`FEAT-010`) e pipeline de deploy/CD (`ADR-004` / `FEAT-010`).
 5. **Trilha:** `leve`
 6. **Repositório-alvo:** `app`
-7. **Arquivos ou módulos prováveis:** `package.json`, `vitest.config.ts`, `tests/unit/logger.test.ts`, `.github/workflows/ci.yml` (novos/atualizados).
-8. **Pré-condições:** `TASK-INC0-001` concluída e validada.
+7. **Arquivos ou módulos prováveis:** `package.json`, `vitest.config.ts`, `playwright.config.ts`, `tests/unit/logger.test.ts`, `tests/e2e/smoke.spec.ts`, `.github/workflows/ci.yml` (novos/atualizados).
+8. **Pré-condições:** `TASK-INC0-001` concluída e validada (`$pda-validate TASK-INC0-001`).
 9. **Passos sugeridos:**
-   1. Instalar Vitest e configurar `vitest.config.ts` resolvendo `@/*` e distinguindo diretório `tests/unit` de `tests/integration`.
-   2. Adicionar scripts de teste no `package.json`.
-   3. Escrever `tests/unit/logger.test.ts` validando estrutura JSON e mascaramento de `password`, `token`, `secret` e `authorization`.
-   4. Criar `.github/workflows/ci.yml` executando lint, typecheck, testes unitários e build com Node LTS.
-   5. Executar localmente todos os passos do CI para confirmar passagem limpa.
+   1. Instalar `vitest` e `@playwright/test` como `devDependencies` e declarar scripts claros de teste unitário, integração e E2E no `package.json`.
+   2. Configurar `vitest.config.ts` (alias `@/*`, separação `tests/unit` vs `tests/integration`) e implementar `tests/unit/logger.test.ts`.
+   3. Configurar `playwright.config.ts` (projetos `mobile-360` em `360×800` e `desktop`, `webServer` local) e `tests/e2e/smoke.spec.ts` verificando ausência de overflow em `360px` e `/manifest.webmanifest`.
+   4. Criar `.github/workflows/ci.yml` com Node 22 LTS, `lint`, `typecheck`, unitários, service container `postgres:16` para integração e `next build` sem `DATABASE_URL`.
+   5. Executar localmente todos os comandos declarados no workflow para confirmar passagem limpa.
 10. **Critérios de aceite verificáveis:**
-    - Suíte unitária Vitest executa e passa verificando que segredos não aparecem em texto puro no logger.
-    - `.github/workflows/ci.yml` é YAML válido e contém exatamente os passos de lint, typecheck, testes unitários e build sem exigir segredos de produção ou `DATABASE_URL`.
-    - Todos os scripts declarados no workflow executam localmente com código de saída `0`.
+    - Suíte unitária Vitest passa comprovando que o logger mascara `password`, `token`, `secret`, `authorization`, `cookie` e `cpf`.
+    - `playwright.config.ts` define viewport `360×800` e o smoke test comprova ausência de overflow horizontal na home e `/manifest.webmanifest` válido (quando executado contra o app local).
+    - `.github/workflows/ci.yml` é YAML válido contendo `lint`, `typecheck`, unitários, service container `postgres:16` para integração e `next build` sem exigir `DATABASE_URL` nem segredos produtivos.
+    - Todos os comandos de `lint`, `typecheck`, unitário e `build` passam localmente com código de saída `0`.
 11. **Testes e comandos reais ou `a definir`:**
-    - Unitário Vitest: `a definir` (criado nesta task).
+    - Unitário Vitest: `a definir` (script criado no `package.json` nesta task).
+    - Integração Vitest: `a definir` (script criado no `package.json` nesta task).
+    - E2E Playwright: `a definir` (script criado no `package.json` nesta task).
     - Lint / Typecheck / Build: `a definir` (provenientes de `TASK-INC0-001`).
 12. **Autonomia:** `A`
-13. **Riscos:** divergência de versão do Node entre local e CI ou falha de `next build` sem variáveis de ambiente — fixar Node 20/22 LTS no workflow e garantir que o build não leia variáveis obrigatórias de runtime.
+13. **Riscos:** falha do passo de integração no CI antes da existência de testes em `tests/integration/` ou demora excessiva de download de navegadores Playwright no CI — configurar `passWithNoTests` apenas até `TASK-INC0-003` adicionar os testes reais de integração e manter Playwright no CI acionado de forma enxuta (ex.: apenas Chromium).
 14. **Dependências:** `TASK-INC0-001`.
-15. **Contexto mínimo para execução:** pipeline leve conforme `TECHNICAL_PLAN.md` Seção 13 e `TP-RVW-006`, garantindo higiene de logs (`QUALITY_PLAN.md` Seção 6).
-16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 10, 13 e 14), `docs/testing/QUALITY_PLAN.md` (Seções 6, 9 e 12).
-17. **Referências condicionais:** `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (`TP-RVW-006`).
-18. **Critério de bloqueio:** scripts de lint/typecheck/build de `TASK-INC0-001` ausentes ou quebrados.
+15. **Contexto mínimo para execução:** pipeline CI aderente ao `TECHNICAL_PLAN.md` Seção 13 e `QUALITY_PLAN.md` Seções 6, 9 e 12, garantindo `next build` independente de banco (`QRSK-009`).
+16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 10, 13 e 14), `docs/testing/QUALITY_PLAN.md` (Seções 6, 7, 9 e 12).
+17. **Referências condicionais:** `docs/planning/DEVELOPMENT_PLAN.md` (Seção 5 — `FND-001`), `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (`TP-RVW-006`).
+18. **Critério de bloqueio:** scripts de `lint`, `typecheck` ou `build` de `TASK-INC0-001` ausentes/quebrados ou bloqueio de ambiente impedindo instalação do Vitest/Playwright.
 19. **Prompt de execução:** Executar contrato PDA P-15 com `$pda-run TASK-INC0-002`.
 
 ---
 
-### `TASK-INC0-003` — Configurar PostgreSQL local, Drizzle ORM, migrations base e endpoint `/api/health`
+### `TASK-INC0-003` — Configurar PostgreSQL 16 (Docker), Drizzle ORM, `platform_error_events` e `GET /api/health`
 
-1. **ID único e título:** `TASK-INC0-003` — Configurar PostgreSQL local, Drizzle ORM, migrations base e endpoint `/api/health`.
-2. **Objetivo:** prover persistência relacional portável via `DATABASE_URL` (PostgreSQL 16 local), fluxo versionado de migrations com Drizzle ORM e endpoint de saúde `/api/health` com verificação real de conectividade SQL.
+1. **ID único e título:** `TASK-INC0-003` — Configurar PostgreSQL 16 (Docker), Drizzle ORM, `platform_error_events` e `GET /api/health`.
+2. **Objetivo:** prover persistência relacional portável em PostgreSQL 16 via Docker local, fluxo versionado de migrations Drizzle, tabela/gravador sanitizado `platform_error_events` (`TP-RVW-015`) e endpoint `GET /api/health` com verificação real de conectividade SQL.
 3. **Escopo:**
-   - Criar `docker-compose.yml` enxuto com serviço `postgres:16` (porta local e volume nomeado, mantendo compatibilidade total com PostgreSQL nativo via `DATABASE_URL` e banco separado de teste `DATABASE_URL_TEST`).
-   - Instalar `drizzle-orm`, `drizzle-kit` e driver PostgreSQL (`pg` / `postgres`), configurar `drizzle.config.ts` apontando para `src/lib/db/schema/` e diretório `drizzle/`.
-   - Criar `src/lib/db/index.ts` (pool/cliente lazy-safe para não quebrar `next build` sem banco) e `src/lib/db/schema/index.ts` + migration base mínima de validação.
-   - Implementar `src/app/api/health/route.ts` (`export const dynamic = "force-dynamic"`) executando `SELECT 1`, retornando HTTP `200` com JSON de status quando saudável e HTTP `503` quando indisponível (sem expor stack trace ou `DATABASE_URL`).
-   - Atualizar `.env.example` com `DATABASE_URL` e `DATABASE_URL_TEST` e adicionar testes de integração para `/api/health` (sucesso e falha simulada).
-4. **Fora de escopo:** tabelas de domínio de concursos, questões, pedidos ou autenticação (`TASK-INC0-005` e `FEAT-001`+); qualquer configuração de banco em nuvem (Neon/VPS de produção reservada a `FEAT-010`).
+   - Criar `docker-compose.yml` com serviço `postgres:16` (volume nomeado para dev + banco dedicado de testes `aprova_concursos_test`, mantendo portabilidade total via `DATABASE_URL` e `DATABASE_URL_TEST`).
+   - Instalar `drizzle-orm`, `drizzle-kit` e driver PostgreSQL (`pg` + `@types/pg` ou `postgres`), configurar `drizzle.config.ts` (`schema: "./src/lib/db/schema/index.ts"`, `out: "./drizzle"`) e adicionar scripts de geração e aplicação de migrations no `package.json`.
+   - Criar `src/lib/db/index.ts` com inicialização lazy-safe (nunca conecta durante `next build` sem `DATABASE_URL`).
+   - Criar schema e migration inicial para `platform_error_events` (`id` UUID PK, `request_id`, `module`, `event`, `error_code` nullable, `message_sanitized`, `severity` enum `'warn' | 'error' | 'critical'`, `resolved` boolean default `false`, `created_at` com índice `created_at DESC`) e helper sanitizado `recordPlatformErrorEvent` em `src/lib/logger/` (incluindo rotina de *pruning* lazy de registros `> 30` dias conforme `TP-RVW-015`/`TP-RVW-017`).
+   - Implementar `src/app/api/health/route.ts` (`export const dynamic = "force-dynamic"`) executando `SELECT 1`, retornando `200 OK` quando saudável e `503` em falha sem expor stack trace ou `DATABASE_URL`.
+   - Atualizar `.env.example` (`DATABASE_URL`, `DATABASE_URL_TEST`), atualizar o passo de integração do `.github/workflows/ci.yml` para aplicar migrations Drizzle no `postgres:16` antes da suíte de integração e criar `tests/integration/health-and-errors.test.ts`.
+4. **Fora de escopo:** tabelas de autenticação (`TASK-INC0-005`), tabelas de catálogo/questões/estudo/revisão/billing/rate-limit (`FEAT-001`–`FEAT-009`), tela admin de listagem de erros (`FEAT-009`) e banco gerenciado de produção (`FEAT-010`).
 5. **Trilha:** `média`
 6. **Repositório-alvo:** `app`
-7. **Arquivos ou módulos prováveis:** `docker-compose.yml`, `drizzle.config.ts`, `package.json`, `.env.example`, `src/lib/db/index.ts`, `src/lib/db/schema/index.ts`, `drizzle/*`, `src/app/api/health/route.ts`, `tests/integration/health.test.ts` (novos/atualizados).
-8. **Pré-condições:** `TASK-INC0-002` concluída e confirmação se há Docker Desktop ou PostgreSQL nativo disponível na máquina para rodar o teste de integração.
+7. **Arquivos ou módulos prováveis:** `docker-compose.yml`, `drizzle.config.ts`, `package.json`, `.env.example`, `.github/workflows/ci.yml`, `src/lib/db/index.ts`, `src/lib/db/schema/index.ts`, `src/lib/db/schema/errors.ts`, `src/lib/logger/error-events.ts`, `drizzle/*`, `src/app/api/health/route.ts`, `tests/integration/health-and-errors.test.ts` (novos/atualizados).
+8. **Pré-condições:** `TASK-INC0-002` concluída e validada; daemon do Docker Desktop ativo no Windows para subir `postgres:16`.
 9. **Passos sugeridos:**
-   1. Verificar disponibilidade de PostgreSQL local (Docker ou nativo); se indisponível, bloquear e solicitar decisão humana antes de prosseguir.
-   2. Criar `docker-compose.yml` com `postgres:16` (banco principal + suporte a banco de teste) e atualizar `.env.example`.
-   3. Configurar `drizzle.config.ts`, scripts de migration no `package.json` e módulo `src/lib/db/index.ts` seguro em tempo de build.
-   4. Gerar e aplicar migration inicial em banco limpo.
-   5. Implementar `GET /api/health` com `force-dynamic` e mascaramento de erros internos no retorno HTTP.
-   6. Escrever e executar teste de integração de `/api/health` e revalidar `next build` sem `DATABASE_URL`.
+   1. Conferir que o daemon Docker está respondendo (`docker info`); caso esteja parado/indisponível, bloquear e avisar o usuário.
+   2. Criar `docker-compose.yml` (`postgres:16`, com init script criando database de teste se necessário) e atualizar `.env.example`.
+   3. Instalar Drizzle ORM + `drizzle-kit` + driver PostgreSQL, configurar `drizzle.config.ts` e implementar `src/lib/db/index.ts` lazy-safe.
+   4. Definir `src/lib/db/schema/errors.ts` (`platform_error_events`), gerar e aplicar a migration inicial em PostgreSQL 16 limpo.
+   5. Implementar `recordPlatformErrorEvent` (sanitizando campos sensíveis e com *pruning* lazy > 30 dias) e `GET /api/health` (`force-dynamic`).
+   6. Escrever `tests/integration/health-and-errors.test.ts` cobrindo `/api/health` (`200` e `503` sem vazar `DATABASE_URL`) e gravação sanitizada em `platform_error_events`; atualizar `.github/workflows/ci.yml` para rodar migrations + integração contra `postgres:16` e revalidar `next build` sem `DATABASE_URL`.
 10. **Critérios de aceite verificáveis:**
-    - Migrations Drizzle aplicam sem erro em PostgreSQL limpo.
-    - `GET /api/health` retorna `200 OK` quando conectado ao PostgreSQL e `503` sem vazar `DATABASE_URL` ou stack trace quando a consulta falha.
-    - `next build` continua passando sem `DATABASE_URL` definida (`QRSK-009`).
-    - `.env` permanece fora do Git; apenas `.env.example` é versionado.
+    - `docker compose up -d` sobe `postgres:16` e migrations Drizzle aplicam sem erro em banco limpo.
+    - `GET /api/health` retorna `200 OK` conectado ao banco e `503` em falha simulada sem vazar `DATABASE_URL` ou stack trace.
+    - `recordPlatformErrorEvent` grava eventos sanitizados em `platform_error_events` sem vazar segredos/tokens e suporta limpeza de registros com mais de 30 dias.
+    - `next build` continua passando sem `DATABASE_URL` (`QRSK-009`) e `.env` permanece fora do Git.
+    - Testes de integração de saúde e `platform_error_events` passam contra `postgres:16`.
 11. **Testes e comandos reais ou `a definir`:**
-    - Migrations Drizzle: `a definir` (definir script em `package.json` nesta task).
-    - Integração `/api/health`: `a definir` (script de integração Vitest criado nesta task).
-    - Lint / Typecheck / Build: `a definir` (de `TASK-INC0-001`/`002`).
-12. **Autonomia:** `C` *(envolve banco de dados, migrations e decisão de runtime local Docker vs. Postgres nativo)*
-13. **Riscos:** Docker Desktop ausente ou porta `5432` ocupada por PostgreSQL local; inicialização ansiosa do pool quebrando `next build` no CI.
+    - Migrations Drizzle: `a definir` (script criado no `package.json` nesta task).
+    - Integração Vitest (`postgres:16`): `a definir` (de `TASK-INC0-002`).
+    - Lint / Typecheck / Unitário / Build: `a definir` (de `TASK-INC0-001`/`002`).
+12. **Autonomia:** `C` *(persistência relacional, migrations SQL versionadas, healthcheck e observabilidade de erros)*
+13. **Riscos:** Docker Desktop desligado ou porta `5432` ocupada no host Windows; pool SQL abrindo conexão no import e quebrando `next build` sem banco — mitigar usando inicialização lazy e porta configurável via `.env`.
 14. **Dependências:** `TASK-INC0-002`.
-15. **Contexto mínimo para execução:** banco 100% portável via `DATABASE_URL`, sem acoplamento a Neon/Supabase/VPS nesta etapa (`TECHNICAL_PLAN.md` Seções 6 e 12).
-16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 6, 8.1, 12 e 16), `docs/testing/QUALITY_PLAN.md` (Seções 8, 9 e `QHML-001`).
-17. **Referências condicionais:** `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (`TP-RVW-006`).
-18. **Critério de bloqueio:** ausência simultânea de Docker e de PostgreSQL nativo utilizável no ambiente local impede validar migrations e `/api/health` — finalizar como `blocked` informando o pré-requisito ao usuário.
+15. **Contexto mínimo para execução:** banco 100% portável via `DATABASE_URL`, observabilidade local enxuta via `platform_error_events` (`TP-RVW-015`) sem dependência externa no MVP.
+16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 6.1 E, 8.1, 10, 12, 13 e 16), `docs/testing/QUALITY_PLAN.md` (`QRSK-009`, `QRSK-011`, Seção 9 e `QHML-001`).
+17. **Referências condicionais:** `docs/planning/DEVELOPMENT_PLAN.md` (Seção 5 — `FND-002`), `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (`TP-RVW-006`, `TP-RVW-015`, `TP-RVW-017`).
+18. **Critério de bloqueio:** daemon do Docker indisponível na máquina local sem PostgreSQL 16 utilizável para validar migrations e testes de integração reais — finalizar como `blocked` informando o pré-requisito.
 19. **Prompt de execução:** Executar contrato PDA P-15 com `$pda-run TASK-INC0-003`.
 
 ---
 
-### `TASK-INC0-004` — Implementar portas `StorageProvider` (disco local anti-Path Traversal) e `EmailProvider` (console)
+### `TASK-INC0-004` — Implementar portas `StorageProvider` local (anti-Path Traversal + *magic bytes*) e `EmailProvider` console
 
-1. **ID único e título:** `TASK-INC0-004` — Implementar portas `StorageProvider` (disco local anti-Path Traversal) e `EmailProvider` (console).
-2. **Objetivo:** criar as interfaces plugáveis `StorageProvider` e `EmailProvider` com adaptadores 100% locais e rota controlada `GET /api/media/[...key]` blindada contra Path Traversal e uploads inválidos (`TP-RVW-001` / `QRSK-003`).
+1. **ID único e título:** `TASK-INC0-004` — Implementar portas `StorageProvider` local (anti-Path Traversal + *magic bytes*) e `EmailProvider` console.
+2. **Objetivo:** implementar as interfaces plugáveis `StorageProvider` e `EmailProvider` com adaptadores 100% locais e rota `GET /api/media/[...key]` endurecida contra Path Traversal, symlinks e uploads falsificados (`TP-RVW-001`, `QRSK-003`).
 3. **Escopo:**
-   - Criar `src/lib/storage/types.ts` (`uploadImage`, `deleteObject`, `getPublicUrl`), `src/lib/storage/local-disk-adapter.ts` e factory `src/lib/storage/index.ts`.
-   - Aplicar validação rigorosa no upload: apenas MIME types `image/jpeg`, `image/png`, `image/webp` (validando extensão/assinatura básica), tamanho máximo configurável (padrão 2 MB) e geração de chave UUID sob prefixos permitidos (`public/` e `questions/`).
-   - Implementar `src/app/api/media/[...key]/route.ts` (`force-dynamic`) com validação estrita de `key` (regex segura proibindo `..`, `\\`, caracteres de controle e symlinks), verificação de que `path.resolve` permanece estritamente dentro do diretório base configurado e cabeçalhos `X-Content-Type-Options: nosniff` + `Content-Type` seguro.
-   - Criar `src/lib/email/types.ts` (`sendPasswordReset`, `sendPurchaseConfirmation`), `src/lib/email/console-adapter.ts` e factory `src/lib/email/index.ts` (imprimindo assunto/destinatário/URL apenas em ambiente dev via logger controlado).
-   - Criar testes automatizados de segurança cobrindo upload válido, rejeição de MIME/tamanho inválidos, leitura válida e rejeição (`400`/`403`) de Path Traversal (`../`, `%2e%2e`, caminho absoluto, symlink).
-4. **Fora de escopo:** adaptadores de nuvem (`S3CompatibleStorageProvider`, `ResendEmailProvider` — reservados a `FEAT-010`), interface de upload no painel admin (`FEAT-002`) e `PaymentProvider` (`FEAT-008`, `TP-RVW-007`).
+   - Criar `src/lib/storage/types.ts` (`uploadImage`, `deleteObject`, `getPublicUrl`), `src/lib/storage/validation.ts` (validação obrigatória por ***magic bytes*** para `image/jpeg`, `image/png` e `image/webp`, limite máximo `2 MB`, geração de chave UUIDv4 sob prefixos permitidos `public/` e `questions/`), `src/lib/storage/local-disk-adapter.ts` (armazenando fora de `public/`) e factory `src/lib/storage/index.ts`.
+   - Implementar `src/app/api/media/[...key]/route.ts` (`export const dynamic = "force-dynamic"`) com regex estrita de chave (bloqueando `..`, `\\`, caracteres de controle, segmentos vazios e caminhos absolutos), validação de que o caminho real (`realpath`/`path.resolve`) permanece estritamente dentro do diretório base sem seguir symlinks, e cabeçalhos `Content-Type` seguro, `X-Content-Type-Options: nosniff` e `Content-Security-Policy: default-src 'none'`.
+   - Criar `src/lib/email/types.ts` exatamente com os 4 métodos definidos em `TECHNICAL_PLAN.md` Seção 8.2 (`sendEmailVerification`, `sendEmailChangeVerification`, `sendPasswordReset`, `sendPurchaseReceipt`), `src/lib/email/console-adapter.ts` (registrando envios em ambiente local/dev via logger estruturado sem vazar em produção) e factory `src/lib/email/index.ts`.
+   - Atualizar `.env.example` (ex.: `LOCAL_STORAGE_DIR`) e garantir diretório local de uploads no `.gitignore`.
+   - Escrever testes de segurança/integração `tests/integration/storage-media.test.ts` e unitários para validação de *magic bytes*/tamanho e `ConsoleEmailAdapter`.
+4. **Fora de escopo:** adaptadores cloud (`S3CompatibleStorageProvider` / R2 e `ResendEmailProvider` — `FEAT-010`), UI de upload admin (`FEAT-002`), `PaymentProvider` (`FEAT-008`, `TP-RVW-007`) e `PostgresRateLimiter` (`FEAT-009`).
 5. **Trilha:** `média`
 6. **Repositório-alvo:** `app`
-7. **Arquivos ou módulos prováveis:** `src/lib/storage/types.ts`, `src/lib/storage/local-disk-adapter.ts`, `src/lib/storage/index.ts`, `src/app/api/media/[...key]/route.ts`, `src/lib/email/types.ts`, `src/lib/email/console-adapter.ts`, `src/lib/email/index.ts`, `.env.example`, `tests/integration/storage-media.test.ts` (novos/atualizados).
-8. **Pré-condições:** `TASK-INC0-002` concluída (pode rodar em paralelo a `TASK-INC0-003`).
+7. **Arquivos ou módulos prováveis:** `src/lib/storage/types.ts`, `src/lib/storage/validation.ts`, `src/lib/storage/local-disk-adapter.ts`, `src/lib/storage/index.ts`, `src/app/api/media/[...key]/route.ts`, `src/lib/email/types.ts`, `src/lib/email/console-adapter.ts`, `src/lib/email/index.ts`, `.env.example`, `.gitignore`, `tests/unit/storage-validation.test.ts`, `tests/integration/storage-media.test.ts` (novos/atualizados).
+8. **Pré-condições:** `TASK-INC0-002` concluída e validada (pode executar em paralelo a `TASK-INC0-003`).
 9. **Passos sugeridos:**
    1. Definir interfaces `StorageProvider` e `EmailProvider` conforme `TECHNICAL_PLAN.md` Seção 8.2.
-   2. Implementar `LocalDiskStorageProvider` com validação de MIME, tamanho máximo (2 MB), chaves UUID e verificação de caminho base seguro.
-   3. Implementar `GET /api/media/[...key]` bloqueando qualquer tentativa de escape de diretório e adicionando `X-Content-Type-Options: nosniff`.
-   4. Implementar `ConsoleEmailProvider` para fluxos locais de recuperação de senha e testes.
-   5. Garantir que o diretório local de uploads esteja listado no `.gitignore`.
-   6. Escrever e executar testes de segurança/integração de storage, `/api/media` e e-mail console.
+   2. Implementar validação binária de *magic bytes* (`JPEG`, `PNG`, `WEBP`), limite `2 MB` e geração de chave UUIDv4 em `src/lib/storage/validation.ts`.
+   3. Implementar `LocalDiskStorageProvider` e `GET /api/media/[...key]` tratando corretamente separadores Windows (`\` vs `/`), symlinks e cabeçalhos `nosniff` + `Content-Security-Policy: default-src 'none'`.
+   4. Implementar `ConsoleEmailAdapter` cobrindo os 4 contratos de e-mail (`sendEmailVerification`, `sendEmailChangeVerification`, `sendPasswordReset`, `sendPurchaseReceipt`).
+   5. Escrever e executar testes automatizados cobrindo uploads válidos, arquivo com extensão `.png` mas bytes inválidos (SVG/texto/HTML), arquivo `> 2 MB`, leitura válida e ataques Path Traversal (`../`, `%2e%2e`, `\`, caminho absoluto, symlink).
 10. **Critérios de aceite verificáveis:**
-    - Upload aceita `image/jpeg`, `image/png` e `image/webp` até 2 MB gerando chave UUID sob prefixo válido; rejeita arquivos acima do limite ou MIME não permitido.
-    - `GET /api/media/[...key]` serve imagem salva com `Content-Type` correto e `X-Content-Type-Options: nosniff`.
-    - Requisições com `..`, `%2e%2e`, barras invertidas, caminhos absolutos ou arquivo inexistente nunca leem fora da pasta de mídia e retornam `400`/`403`/`404` conforme o caso (comprovado em teste automatizado).
-    - `ConsoleEmailProvider` registra envio em ambiente local sem erro e satisfaz a interface `EmailProvider`.
+    - Upload aceita exclusivamente `image/jpeg`, `image/png` e `image/webp` confirmados por *magic bytes* até `2 MB`, gerando chave UUIDv4 sob `public/` ou `questions/`; rejeita MIME falsificado e arquivos `> 2 MB`.
+    - `GET /api/media/[...key]` serve arquivo válido com `Content-Type` correto, `X-Content-Type-Options: nosniff` e `Content-Security-Policy: default-src 'none'`.
+    - Tentativas de Path Traversal (`../`, `%2e%2e`, `\`, caminho absoluto ou symlink) retornam `400`/`403` e nunca leem fora da pasta configurada (comprovado em teste automatizado).
+    - `ConsoleEmailAdapter` implementa os 4 métodos da interface `EmailProvider` e passa nos testes sem erro.
+    - `lint`, `typecheck`, testes e `next build` (sem `DATABASE_URL`) passam com código `0`.
 11. **Testes e comandos reais ou `a definir`:**
-    - Testes de segurança/integração de storage e mídia: `a definir` (Vitest de `TASK-INC0-002`).
+    - Unitários / Integração Vitest: `a definir` (de `TASK-INC0-002`).
     - Lint / Typecheck / Build: `a definir` (de `TASK-INC0-001`).
-12. **Autonomia:** `C` *(segurança de arquivos, validação de uploads e prevenção de Path Traversal — `QRSK-003`)*
-13. **Riscos:** diferenças de separador de caminho no Windows (`\` vs. `/`) ao validar `path.resolve` — usar `path.relative` e rejeitar `..`, `path.isAbsolute` e `\` explicitamente na entrada.
+12. **Autonomia:** `C` *(segurança de upload, validação por magic bytes e mitigação de Path Traversal — `QRSK-003`)*
+13. **Riscos:** tratamento incorreto de barras invertidas (`\`) ou symlinks no Windows — mitigar rejeitando `\` e `..` na entrada bruta antes de resolver e comparando `path.relative` + `lstat`/`realpath` dentro da pasta base.
 14. **Dependências:** `TASK-INC0-002`.
-15. **Contexto mínimo para execução:** portas desacopladas permitindo trocar disco local por S3/R2 e console por Resend apenas em `FEAT-010`, usando chaves relativas (`image_key`) e UUIDs não previsíveis (`TP-RVW-001`).
-16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 6.2, 8.1, 8.2 e 9), `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (`TP-RVW-001`), `docs/testing/QUALITY_PLAN.md` (`QRSK-003`, Seção 7 e `QHML-001`).
-17. **Referências condicionais:** `docs/planning/DEVELOPMENT_PLAN.md` (Seção 5 — `FND-002`).
-18. **Critério de bloqueio:** qualquer dúvida não resolvida sobre permissões de escrita no diretório local de uploads ou conflito de rota em `src/app/api/`.
+15. **Contexto mínimo para execução:** portas desacopladas (`ADR-002`) permitindo migração transparente para Cloudflare R2 (UUIDv4 CDN) e Resend em `FEAT-010`, mantendo dev 100% local e seguro (`TP-RVW-001`).
+16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 6.2, 8.1, 8.2 e 9), `docs/testing/QUALITY_PLAN.md` (`QRSK-003`, Seções 7, 9 e `QHML-001`), `docs/planning/DEVELOPMENT_PLAN.md` (Seção 5 — `FND-002`).
+17. **Referências condicionais:** `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (`TP-RVW-001`).
+18. **Critério de bloqueio:** restrição de sistema operacional impedindo criação de diretório temporário de teste ou ambiguidade de rota conflitando em `src/app/api/`.
 19. **Prompt de execução:** Executar contrato PDA P-15 com `$pda-run TASK-INC0-004`.
 
 ---
 
-### `TASK-INC0-005` — Configurar Better Auth sobre Drizzle/PostgreSQL, schema de identidade, guards server-side e seed admin
+### `TASK-INC0-005` — Configurar Better Auth sem `cookieCache`, verificação de e-mail, `role`/`status` travados, guards e `scripts/seed-admin.ts`
 
-1. **ID único e título:** `TASK-INC0-005` — Configurar Better Auth sobre Drizzle/PostgreSQL, schema de identidade, guards server-side e seed admin.
-2. **Objetivo:** implementar a infraestrutura de autenticação e autorização base no servidor com Better Auth + Drizzle/PostgreSQL (e-mail/senha, recuperação de senha via `EmailProvider`, papéis `student`/`admin` e guards `requireAuth`/`requireAdmin`).
+1. **ID único e título:** `TASK-INC0-005` — Configurar Better Auth sem `cookieCache`, verificação de e-mail, `role`/`status` travados, guards e `scripts/seed-admin.ts`.
+2. **Objetivo:** implementar a infraestrutura de autenticação e autorização base no servidor com Better Auth + Drizzle/PostgreSQL incorporando integralmente as salvaguardas `TP-RVW-011` (`session.cookieCache` desabilitado, `requireEmailVerification: true`, papéis MVP `candidate`/`admin` e `status` travados com `input: false`, `scripts/seed-admin.ts` e guards `requireAuth`/`requireAdmin`).
 3. **Escopo:**
-   - Instalar e configurar `better-auth` com adapter Drizzle/PostgreSQL, cookies HTTP-only (`SameSite=Lax`, `Secure` condicional à produção) e `BETTER_AUTH_SECRET` validado via variável de ambiente.
-   - Criar schema e migration Drizzle das tabelas `users` (com `role` default `'student'`, suportando `'admin'` e extensível a `'reviewer'`; `status` default `'active'`, suportando `'suspended'`), `sessions`, `accounts` e `verifications`.
-   - Expor `src/app/api/auth/[...all]/route.ts` (`force-dynamic`) e conectar envio de link de recuperação de senha ao `EmailProvider` (`TASK-INC0-004`).
-   - Implementar guards server-side em `src/modules/auth/guards.ts`: `getCurrentSession()`, `requireAuth()` (bloqueando também `status === 'suspended'`) e `requireAdmin()` (exigindo `role === 'admin'`).
-   - Criar script idempotente de seed do primeiro administrador local (lendo e-mail/senha de variáveis locais `.env`, nunca hardcoded no código).
-   - Escrever testes de integração (`QRSK-002`): cadastro, login válido, credencial inválida (sem enumeração), acesso anônimo bloqueado, `student` bloqueado em `requireAdmin`, usuário `suspended` bloqueado em `requireAuth`, `admin` autorizado e fluxo de solicitação de recuperação via `EmailProvider`.
-4. **Fora de escopo:** telas de interface (`TASK-INC0-006`), limite de sessões simultâneas (`FEAT-009`), login social/Google (v1.1), gestão de usuários no painel admin e `access_grants`/cortesia (`FEAT-003`).
+   - Instalar `better-auth` e configurar `src/modules/auth/auth.ts` sobre Drizzle/PostgreSQL com:
+     - `emailAndPassword.enabled: true` e **`requireEmailVerification: true`** conectado a `EmailProvider.sendEmailVerification` e `EmailProvider.sendPasswordReset`;
+     - **`session.cookieCache` explicitamente desabilitado** (toda requisição autenticada consulta o PostgreSQL);
+     - cookies `HttpOnly`, `SameSite=Lax`, `Secure` em produção e `BETTER_AUTH_SECRET` / `BETTER_AUTH_URL` via variáveis de ambiente;
+     - `user.additionalFields`: `role` (`'candidate' | 'admin'`, default `'candidate'`, **`input: false`**), `status` (`'active' | 'suspended' | 'deleted'`, default `'active'`, **`input: false`**), `suspendedReason`, `suspendedAt`, `anonymizedAt`.
+   - Criar schema e migration Drizzle em `src/lib/db/schema/auth.ts` (`users`, `sessions`, `accounts`, `verifications`) aderente ao `TECHNICAL_PLAN.md` Seção 6.1 (A) e exportá-lo em `src/lib/db/schema/index.ts`.
+   - Expor `src/app/api/auth/[...all]/route.ts` (`export const dynamic = "force-dynamic"`) e criar cliente frontend `src/modules/auth/auth-client.ts`.
+   - Implementar guards server-side em `src/modules/auth/guards.ts`: `getCurrentSession()`, `requireAuth()` (exige sessão ativa no PostgreSQL, `emailVerified === true` e `status === 'active'`) e `requireAdmin()` (exige também `role === 'admin'`).
+   - Criar script CLI idempotente fora do bundle web `scripts/seed-admin.ts` (lendo `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD` e `ADMIN_SEED_NAME` de `.env`, criando/promovendo o primeiro `admin` já com `emailVerified = true`, sem credenciais hardcoded) + script no `package.json` e variáveis documentadas no `.env.example`.
+   - Escrever testes de integração `tests/integration/auth.test.ts` (`QRSK-002`, `QHML-002`): cadastro envia link de verificação via `EmailProvider` e bloqueia login enquanto `email_verified = false`; após verificar, login funciona; payload de signup tentando enviar `role: 'admin'` ou `status: 'suspended'` é ignorado/rejeitado; remoção da sessão no banco invalida imediatamente a requisição seguinte (comprovando ausência de `cookieCache`); `scripts/seed-admin.ts` cria admin verificado de forma idempotente; `requireAuth()` bloqueia anônimos e `status !== 'active'`; `requireAdmin()` bloqueia anônimos e `candidate` e autoriza `admin`; recuperação de senha aciona `EmailProvider`.
+4. **Fora de escopo:** telas de UI (`TASK-INC0-006`), limite de 1 sessão simultânea + `revoked_session_notices`, troca de e-mail verificada na conta, anonimização LGPD, `access_grants` e `requireActivePositionAccess` (`FEAT-003`), `PostgresRateLimiter` (`FEAT-009`), OAuth/login social (`futuro`).
 5. **Trilha:** `completa`
 6. **Repositório-alvo:** `app`
 7. **Arquivos ou módulos prováveis:** `package.json`, `.env.example`, `src/lib/db/schema/auth.ts`, `src/lib/db/schema/index.ts`, `drizzle/*`, `src/modules/auth/auth.ts`, `src/modules/auth/auth-client.ts`, `src/modules/auth/guards.ts`, `src/app/api/auth/[...all]/route.ts`, `scripts/seed-admin.ts`, `tests/integration/auth.test.ts` (novos/atualizados).
-8. **Pré-condições:** `TASK-INC0-003` e `TASK-INC0-004` concluídas e validadas.
+8. **Pré-condições:** `TASK-INC0-003` e `TASK-INC0-004` concluídas e validadas (`$pda-validate`).
 9. **Passos sugeridos:**
-   1. Instalar `better-auth` e declarar variáveis `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` e variáveis opcionais de seed admin no `.env.example`.
-   2. Definir schema Drizzle `src/lib/db/schema/auth.ts` compatível com Better Auth + campos `role` e `status`, gerar e aplicar migration.
-   3. Configurar `src/modules/auth/auth.ts` (e-mail/senha, hash seguro nativo, hook de recuperação via `EmailProvider`) e expor `/api/auth/[...all]`.
-   4. Implementar `src/modules/auth/guards.ts` (`getCurrentSession`, `requireAuth`, `requireAdmin`) com erros padronizados (`401`/`403`) e cliente frontend `auth-client.ts`.
-   5. Criar `scripts/seed-admin.ts` idempotente para criar ou promover o admin local inicial sem credenciais fixas no código.
-   6. Executar testes de integração de autenticação/RBAC em banco de teste e confirmar que `next build` continua passando sem `DATABASE_URL`.
+   1. Instalar `better-auth` (e `tsx` se necessário para executar `scripts/seed-admin.ts`) e documentar `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` e variáveis opcionais de seed no `.env.example`.
+   2. Criar `src/lib/db/schema/auth.ts` compatível com Better Auth + campos adicionais (`role`, `status`, `suspended_reason`, `suspended_at`, `anonymized_at`), gerar e aplicar a migration Drizzle em PostgreSQL 16 limpo.
+   3. Configurar `src/modules/auth/auth.ts` com `cookieCache` desabilitado, `requireEmailVerification: true`, `input: false` em `role`/`status` e ganchos conectados a `EmailProvider`; expor `/api/auth/[...all]`.
+   4. Implementar `src/modules/auth/guards.ts` (`getCurrentSession`, `requireAuth`, `requireAdmin`) com erros padronizados (`401`/`403`) e `src/modules/auth/auth-client.ts`.
+   5. Implementar `scripts/seed-admin.ts` idempotente lendo credenciais apenas de variáveis de ambiente.
+   6. Escrever e executar `tests/integration/auth.test.ts` contra `postgres:16` e confirmar que `next build` continua passando sem `DATABASE_URL` ou `BETTER_AUTH_SECRET` produtivos.
 10. **Critérios de aceite verificáveis:**
-    - Migration de `users`, `sessions`, `accounts` e `verifications` aplica limpo no PostgreSQL.
-    - Cadastro, login, logout e recuperação de senha (acionando `EmailProvider`) funcionam em testes de integração; senha nunca é gravada em texto puro nem registrada em logs.
-    - `requireAuth()` rejeita requisições sem sessão ou de usuário `suspended`; `requireAdmin()` rejeita anônimos e `student` e autoriza `admin`.
-    - Script de seed cria o primeiro `admin` de forma idempotente usando variáveis de ambiente locais.
-    - `next build` segue passando sem `DATABASE_URL` ou segredos produtivos.
+    - Migration de `users`, `sessions`, `accounts` e `verifications` aplica limpo em PostgreSQL 16.
+    - Cadastro gera e-mail de verificação via `ConsoleEmailAdapter` e impede login antes de verificar; tentativa de injetar `role: "admin"` ou `status` no cadastro é ignorada/rejeitada (`input: false`).
+    - Revogar/apagar sessão no PostgreSQL derruba acesso na requisição imediatamente seguinte (sem cache em cookie).
+    - `scripts/seed-admin.ts` cria ou promove o primeiro `admin` com `email_verified = true` de forma idempotente via env vars, sem senha fixa no código.
+    - `requireAuth()` bloqueia anônimos, não verificados e suspensos/excluídos; `requireAdmin()` bloqueia anônimos e `candidate` (`401`/`403`) e autoriza `admin`.
+    - `lint`, `typecheck`, testes unitários/integração e `next build` (sem `DATABASE_URL`) passam com código `0`.
 11. **Testes e comandos reais ou `a definir`:**
     - Migrations Drizzle: `a definir` (de `TASK-INC0-003`).
-    - Integração Auth/RBAC: `a definir` (Vitest integração de `TASK-INC0-003`).
-    - Lint / Typecheck / Build: `a definir` (de `TASK-INC0-001`).
-12. **Autonomia:** `C` *(núcleo de identidade, segurança de sessões, credenciais e controle de acesso RBAC — `QRSK-002`)*
-13. **Riscos:** incompatibilidade de nomes de colunas entre Better Auth e Drizzle schema — validar diretamente com a versão instalada do Better Auth via migration e testes de integração reais.
+    - Integração Vitest (`postgres:16`): `a definir` (de `TASK-INC0-002`/`003`).
+    - Seed admin CLI: `a definir` (script criado no `package.json` nesta task).
+    - Lint / Typecheck / Unitário / Build: `a definir` (de `TASK-INC0-001`/`002`).
+12. **Autonomia:** `C` *(núcleo de identidade, segurança de sessões sem cache, verificação de e-mail, proteção contra escalação de privilégio e RBAC — `QRSK-002`, `TP-RVW-011`)*
+13. **Riscos:** divergência de nomes de colunas/campos entre Better Auth e Drizzle adapter ou erro de import em `next build` quando `BETTER_AUTH_SECRET` não está definido no CI — validar diretamente contra a versão instalada do `better-auth` via testes de integração reais e manter inicialização build-safe.
 14. **Dependências:** `TASK-INC0-003`, `TASK-INC0-004`.
-15. **Contexto mínimo para execução:** autenticação local portável sem BaaS externo, cookies HTTP-only, 2 perfis iniciais (`student`/`admin`, extensível a `reviewer`) conforme `TECHNICAL_PLAN.md` Seção 7.
-16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 6.1, 7 e 9), `docs/testing/QUALITY_PLAN.md` (`QRSK-002`, Seções 6, 9 e `QHML-002`).
-17. **Referências condicionais:** `docs/planning/DEVELOPMENT_PLAN.md` (Seção 5 — `FND-003`).
-18. **Critério de bloqueio:** incompatibilidade crítica entre a versão instalada de `better-auth` e o adapter Drizzle/Next.js ou ausência de banco de teste funcionando — reportar evidência e pausar antes de improvisar autenticação caseira.
+15. **Contexto mínimo para execução:** autenticação local portável sobre PostgreSQL 16 (sem BaaS), exatamente 2 papéis no MVP (`candidate`/`admin`), verificação obrigatória de e-mail, `cookieCache` desabilitado e `role`/`status` server-only (`TP-RVW-011`).
+16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 6.1 A, 7 e 9), `docs/testing/QUALITY_PLAN.md` (`QRSK-002`, Seções 6, 9 e `QHML-002`), `docs/planning/DEVELOPMENT_PLAN.md` (Seção 5 — `FND-003`).
+17. **Referências condicionais:** `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (`TP-RVW-011`).
+18. **Critério de bloqueio:** incompatibilidade crítica entre a versão instalada de `better-auth` e o Drizzle adapter / Next.js 15+ que impeça desabilitar `cookieCache`, exigir verificação de e-mail ou travar `role` com `input: false` — pausar e reportar evidência antes de improvisar autenticação caseira.
 19. **Prompt de execução:** Executar contrato PDA P-15 com `$pda-run TASK-INC0-005`.
 
 ---
 
-### `TASK-INC0-006` — Criar telas mobile-first de autenticação e shells mínimos protegidos (`/conta` e `/admin`)
+### `TASK-INC0-006` — Criar telas mobile-first de autenticação (Paper) e shells mínimos protegidos (`/conta` e `/admin`)
 
-1. **ID único e título:** `TASK-INC0-006` — Criar telas mobile-first de autenticação e shells mínimos protegidos (`/conta` e `/admin`).
-2. **Objetivo:** entregar os fluxos mínimos de interface para cadastro, login, logout e recuperação/redefinição de senha utilizáveis em celular (360px+), além de shells protegidos no servidor para `/conta` e `/admin` validando o redirecionamento e bloqueio de acesso.
+1. **ID único e título:** `TASK-INC0-006` — Criar telas mobile-first de autenticação (Paper) e shells mínimos protegidos (`/conta` e `/admin`).
+2. **Objetivo:** entregar as telas mínimas mobile-first (`≥ 360px`) de cadastro, verificação de e-mail, login, logout e recuperação/redefinição de senha seguindo a linguagem visual do Paper, junto aos shells server-side protegidos `/conta` (`(candidate)`) e `/admin` (`(admin)`).
 3. **Escopo:**
-   - Criar páginas mobile-first em `src/app/(auth)/`: `/login`, `/cadastro`, `/recuperar-senha` e `/redefinir-senha` (usando shadcn/ui + validação Zod, com estados claros de loading, erro genérico amigável sem enumeração de contas e sucesso).
-   - Criar shell mínimo autenticado em `src/app/(student)/conta/page.tsx` (`force-dynamic`, protegido por `requireAuth`, exibindo nome, e-mail, papel e botão de logout).
-   - Criar shell mínimo administrativo em `src/app/(admin)/admin/layout.tsx` e `src/app/(admin)/admin/page.tsx` (`force-dynamic`, protegido por `requireAdmin`, redirecionando/bloqueando `student` e anônimos).
-   - Atualizar a página inicial mínima (`src/app/page.tsx`) com links de navegação para login/cadastro/conta (sem construir vitrine SEO de concursos).
-4. **Fora de escopo:** edição completa de perfil e histórico de pedidos/acessos (`FEAT-003`), qualquer CRUD administrativo (`FEAT-001`/`002`), vitrine pública de concursos (`FEAT-007`), login social ou aviso de sessão simultânea (`FEAT-009`).
+   - Criar páginas mobile-first em `src/app/(auth)/` alinhadas ao artboard `12 · Login, Verificação & Sessão Única` (`eVZ`) e aos Design Tokens do Paper (`01MB1HZ9JK3029EXA9DWT3209C`): `/login`, `/cadastro`, `/verificar-email` (feedback pós-cadastro e botão de reenvio), `/recuperar-senha` e `/redefinir-senha` — com validação Zod, alvos de toque `>= 44×44px`, estados explícitos de *loading*, erro amigável genérico (sem enumeração de contas) e sucesso.
+   - Criar shell mínimo autenticado em `src/app/(candidate)/conta/page.tsx` (`export const dynamic = "force-dynamic"`, protegido no servidor por `requireAuth()`, exibindo nome, e-mail, status verificado, papel e botão de logout).
+   - Criar shell mínimo administrativo em `src/app/(admin)/admin/layout.tsx` e `src/app/(admin)/admin/page.tsx` (`export const dynamic = "force-dynamic"`, protegido no servidor por `requireAdmin()`, redirecionando anônimos para `/login` e bloqueando `candidate` com `403`/redirecionamento seguro sem renderizar conteúdo admin).
+   - Atualizar a home mínima `src/app/page.tsx` com links diretos para `/login`, `/cadastro` e `/conta` (sem construir a vitrine pública de concursos) e ampliar o smoke E2E Playwright `360×800` verificando renderização sem overflow em `/login` e `/cadastro` e redirecionamento de `/conta` e `/admin` quando anônimo.
+4. **Fora de escopo:** banner/fluxo completo de sessão única (`revoked_session_notices`), troca de e-mail verificada, edição completa de perfil, exclusão LGPD e "Meus Preparatórios" (`FEAT-003`), CRUDs administrativos (`FEAT-001`/`002`), vitrine pública SEO (`FEAT-007`) e "Minhas Compras" (`FEAT-008`).
 5. **Trilha:** `média`
 6. **Repositório-alvo:** `app`
-7. **Arquivos ou módulos prováveis:** `src/app/(auth)/login/page.tsx`, `src/app/(auth)/cadastro/page.tsx`, `src/app/(auth)/recuperar-senha/page.tsx`, `src/app/(auth)/redefinir-senha/page.tsx`, `src/app/(student)/conta/page.tsx`, `src/app/(admin)/admin/layout.tsx`, `src/app/(admin)/admin/page.tsx`, `src/components/auth/*`, `src/app/page.tsx` (novos/atualizados).
-8. **Pré-condições:** `TASK-INC0-005` concluída e validada.
+7. **Arquivos ou módulos prováveis:** `src/app/(auth)/layout.tsx`, `src/app/(auth)/login/page.tsx`, `src/app/(auth)/cadastro/page.tsx`, `src/app/(auth)/verificar-email/page.tsx`, `src/app/(auth)/recuperar-senha/page.tsx`, `src/app/(auth)/redefinir-senha/page.tsx`, `src/components/auth/*`, `src/app/(candidate)/conta/page.tsx`, `src/app/(admin)/admin/layout.tsx`, `src/app/(admin)/admin/page.tsx`, `src/app/page.tsx`, `tests/e2e/smoke.spec.ts` (novos/atualizados).
+8. **Pré-condições:** `TASK-INC0-005` concluída e validada (`$pda-validate TASK-INC0-005`).
 9. **Passos sugeridos:**
-   1. Implementar formulários mobile-first de cadastro, login, solicitação de recuperação e redefinição de senha integrados ao `auth-client.ts`.
-   2. Implementar shells protegidos `/conta` (`requireAuth`) e `/admin` (`requireAdmin`) no servidor com `force-dynamic`.
-   3. Adicionar navegação simples e logout com limpeza de sessão.
-   4. Validar manualmente (ou via teste) os fluxos completos em viewport mobile 360px, incluindo bloqueio de `student` em `/admin` e confirmação de `next build` sem banco.
+   1. Consultar o artboard `12 · Login, Verificação & Sessão Única` (`eVZ`) do Paper (`01MB1HZ9JK3029EXA9DWT3209C`) para respeitar hierarquia, espaçamento, contraste e alvos de toque `>= 44×44px`.
+   2. Implementar os formulários mobile-first de `/login`, `/cadastro`, `/verificar-email`, `/recuperar-senha` e `/redefinir-senha` integrados ao `auth-client.ts` com validação Zod e mensagens genéricas seguras.
+   3. Implementar os Server Components protegidos `/conta` (`requireAuth`) e `/admin` (`requireAdmin`) com `export const dynamic = "force-dynamic"` e botão de logout.
+   4. Atualizar `src/app/page.tsx` e `tests/e2e/smoke.spec.ts` para validar viewport `360×800` nas telas de autenticação e proteção das rotas `/conta` e `/admin`.
+   5. Executar `lint`, `typecheck`, testes unitários, integração, smoke E2E e `next build` (sem `DATABASE_URL`).
 10. **Critérios de aceite verificáveis:**
-    - Usuário consegue cadastrar conta, fazer login, acessar `/conta`, sair (logout), solicitar recuperação (link emitido no `ConsoleEmailProvider`) e redefinir senha.
-    - Visitante anônimo ao abrir `/conta` ou `/admin` é redirecionado para `/login` sem expor conteúdo protegido; `student` ao abrir `/admin` é bloqueado (`403` ou redirecionamento seguro sem renderizar layout admin); `admin` acessa `/admin`.
-    - Todas as telas de autenticação renderizam sem rolagem horizontal em 360px, com feedback visível de loading, erro e sucesso.
-    - `lint`, `typecheck`, testes existentes e `next build` (sem `DATABASE_URL`) passam com sucesso.
+    - Usuário cadastra conta, recebe link de verificação no `ConsoleEmailAdapter`, verifica e-mail, faz login, acessa `/conta`, efetua logout, solicita recuperação e redefine senha.
+    - Visitante anônimo ao abrir `/conta` ou `/admin` é redirecionado para `/login` sem expor conteúdo protegido; `candidate` ao abrir `/admin` é bloqueado sem renderizar o layout administrativo; `admin` acessa `/admin`.
+    - Todas as telas de autenticação e shells renderizam sem rolagem horizontal em `360×800`, com estados visíveis de loading, erro genérico (sem enumeração) e sucesso, usando os Design Tokens do Paper.
+    - `lint`, `typecheck`, testes e `next build` (sem `DATABASE_URL`) passam com código `0`.
 11. **Testes e comandos reais ou `a definir`:**
-    - Lint / Typecheck / Unitário / Integração / Build: `a definir` (comandos criados em `TASK-INC0-001`–`003`).
+    - Lint / Typecheck / Unitário / Integração / E2E Playwright / Build: `a definir` (comandos criados em `TASK-INC0-001`–`003`).
 12. **Autonomia:** `B`
-13. **Riscos:** vazamento de mensagem específica no login/recuperação indicando se um e-mail existe — manter respostas genéricas seguras.
+13. **Riscos:** vazar se um e-mail existe nas mensagens de erro de login/recuperação; renderização estática acidental em `/conta` ou `/admin` quebrando `next build` sem banco — mitigar com mensagens genéricas padronizadas e `export const dynamic = "force-dynamic"`.
 14. **Dependências:** `TASK-INC0-005`.
-15. **Contexto mínimo para execução:** foco mobile-first simples para usuários com familiaridade variada em tecnologia (`PRD.md` Seção 3.2), validação de autorização sempre no servidor (`Server Components`).
-16. **Referências obrigatórias:** `docs/product/PRD.md` (Seção 3.2 e `RF01`), `docs/architecture/TECHNICAL_PLAN.md` (Seções 4 e 7), `docs/testing/QUALITY_PLAN.md` (Seções 6, 7 e `QHML-002`).
+15. **Contexto mínimo para execução:** foco mobile-first (`≥ 360px`) simples e acessível conforme Paper (`eVZ`), autorização sempre em Server Components (nunca apenas no cliente).
+16. **Referências obrigatórias:** `docs/architecture/TECHNICAL_PLAN.md` (Seções 4 e 7), `docs/testing/QUALITY_PLAN.md` (Seções 6, 7 e `QHML-002`), Design System no Paper (`https://app.paper.design/file/01MB1HZ9JK3029EXA9DWT3209C/Pa1`, artboard `12 · Login, Verificação & Sessão Única`).
 17. **Referências condicionais:** `docs/planning/DEVELOPMENT_PLAN.md` (Seção 5 — `FND-003`).
-18. **Critério de bloqueio:** rotas de autenticação ou guards de `TASK-INC0-005` falhando ou sem suporte ao fluxo de reset de senha.
+18. **Critério de bloqueio:** rotas `/api/auth/[...all]` ou guards de `TASK-INC0-005` falhando ou sem suporte ao fluxo de verificação de e-mail / reset de senha.
 19. **Prompt de execução:** Executar contrato PDA P-15 com `$pda-run TASK-INC0-006`.
 
 ---
 
-### `TASK-INC0-007` — Atualizar `QUALITY_PLAN.md` (comandos reais) e `ARCHITECTURE_STANDARDS.md` pós-fundação
+### `TASK-INC0-007` — Atualizar `QUALITY_PLAN.md` (comandos reais `QCMD-001`–`007`) e `ARCHITECTURE_STANDARDS.md` pós-fundação
 
-1. **ID único e título:** `TASK-INC0-007` — Atualizar `QUALITY_PLAN.md` (comandos reais) e `ARCHITECTURE_STANDARDS.md` pós-fundação.
-2. **Objetivo:** consolidar na documentação PDA os comandos reais comprovados no `package.json` gerado durante `INC-000` (substituindo `comando a definir` em `QCMD-001`–`QCMD-006`) e preencher o template `docs/inputs/ARCHITECTURE_STANDARDS.md` com a stack e convenções efetivas do projeto.
+1. **ID único e título:** `TASK-INC0-007` — Atualizar `QUALITY_PLAN.md` (comandos reais `QCMD-001`–`007`) e `ARCHITECTURE_STANDARDS.md` pós-fundação.
+2. **Objetivo:** consolidar na documentação canônica PDA os comandos exatos comprovados no `package.json`, `drizzle.config.ts`, `playwright.config.ts` e `.github/workflows/ci.yml` gerados durante o `INC-000`, além de preencher o template `docs/inputs/ARCHITECTURE_STANDARDS.md` com a stack e convenções efetivas do repositório.
 3. **Escopo:**
-   - Inspecionar `package.json`, `drizzle.config.ts` e `.github/workflows/ci.yml` reais criados em `TASK-INC0-001`–`006`.
-   - Atualizar a Seção 12 de `docs/testing/QUALITY_PLAN.md` com os comandos reais comprovados (`QCMD-001` a `QCMD-006`), mantendo `QCMD-007` (Playwright — `FEAT-004`) e `QCMD-008` (Lighthouse — `FEAT-010`) como `comando a definir`.
-   - Preencher `docs/inputs/ARCHITECTURE_STANDARDS.md` (Seções 3, 4, 5 e 6) refletindo a stack e os comandos reais do repositório, removendo placeholders `TODO` já resolvidos.
-4. **Fora de escopo:** alterar código-fonte, alterar `PRD.md`, `TECHNICAL_PLAN.md` ou `DEVELOPMENT_PLAN.md`, ou gerar `README.md`/`AGENTS.md` (que podem ser gerados posteriormente via `$pda-bootstrap`).
+   - Inspecionar literalmente `package.json`, `tsconfig.json`, `drizzle.config.ts`, `playwright.config.ts` e `.github/workflows/ci.yml` criados em `TASK-INC0-001`–`006`.
+   - Atualizar a Seção 12 de `docs/testing/QUALITY_PLAN.md` substituindo `comando a definir` pelos comandos reais comprovados em **`QCMD-001` a `QCMD-007`** (e `QCMD-008` somente se existir script real de auditoria de contraste; caso contrário manter como `comando a definir`), mantendo **`QCMD-009` (Lighthouse 4G — `FEAT-010`)** como `comando a definir` / `bloqueado`.
+   - Atualizar `docs/inputs/ARCHITECTURE_STANDARDS.md` removendo placeholders `TODO`/`a definir` já resolvidos com a stack real (`ADR-001`, `ADR-002`), fronteiras `src/app` → `src/modules/*` → `src/lib/*`, referência aos Design Tokens do Paper e comandos reais.
+4. **Fora de escopo:** alterar qualquer arquivo de código-fonte, alterar `PRD.md`, `TECHNICAL_PLAN.md`, `DEVELOPMENT_PLAN.md` ou `TASK_BREAKDOWN.md`, ou gerar `README.md`/`AGENTS.md` (executado em seguida via `$pda-bootstrap`).
 5. **Trilha:** `leve`
 6. **Repositório-alvo:** `pda`
 7. **Arquivos ou módulos prováveis:** `docs/testing/QUALITY_PLAN.md`, `docs/inputs/ARCHITECTURE_STANDARDS.md` (atualizados).
-8. **Pré-condições:** `TASK-INC0-006` concluída e validada, com `package.json` e pipelines estáveis.
+8. **Pré-condições:** `TASK-INC0-006` concluída e validada (`$pda-validate TASK-INC0-006`), com `package.json`, configs e CI estáveis e verdes.
 9. **Passos sugeridos:**
-   1. Ler `package.json`, `drizzle.config.ts` e `.github/workflows/ci.yml` existentes.
-   2. Atualizar `QCMD-001` a `QCMD-006` em `docs/testing/QUALITY_PLAN.md` com os comandos exatos e fonte da evidência.
-   3. Atualizar `docs/inputs/ARCHITECTURE_STANDARDS.md` com stack real, convenções de módulos/DTOs e comandos reais.
-   4. Conferir via `git diff` que nenhum arquivo de código ou outro documento PDA foi modificado.
+   1. Ler integralmente `package.json`, `drizzle.config.ts`, `playwright.config.ts` e `.github/workflows/ci.yml`.
+   2. Atualizar `QCMD-001`–`QCMD-007` (e cabeçalho/status da Seção 12) em `docs/testing/QUALITY_PLAN.md` copiando exatamente os comandos comprovados e a fonte da evidência.
+   3. Atualizar `docs/inputs/ARCHITECTURE_STANDARDS.md` refletindo a stack confirmada, organização modular, Design System do Paper e comandos reais.
+   4. Conferir via `git diff` que somente `docs/testing/QUALITY_PLAN.md` e `docs/inputs/ARCHITECTURE_STANDARDS.md` foram modificados.
 10. **Critérios de aceite verificáveis:**
-    - Todos os comandos registrados em `QCMD-001`–`QCMD-006` e em `ARCHITECTURE_STANDARDS.md` correspondem exatamente aos scripts presentes em `package.json` e `.github/workflows/ci.yml`.
-    - `QCMD-007` e `QCMD-008` permanecem honestamente marcados como `comando a definir` até suas features correspondentes.
-    - Apenas `docs/testing/QUALITY_PLAN.md` e `docs/inputs/ARCHITECTURE_STANDARDS.md` foram alterados nesta task.
-11. **Testes e comandos reais ou `a definir`:** revisão de diff documental e conferência 1-para-1 contra `package.json` (sem alteração de código; comandos do `package.json`: `a definir` até `TASK-INC0-001`–`003`).
+    - Todos os comandos registrados em `QCMD-001`–`QCMD-007` e em `ARCHITECTURE_STANDARDS.md` correspondem literalmente aos scripts presentes no `package.json` e `.github/workflows/ci.yml`.
+    - `QCMD-009` (e `QCMD-008`, se sem script) permanecem honestamente marcados como `comando a definir`.
+    - Apenas `docs/testing/QUALITY_PLAN.md` e `docs/inputs/ARCHITECTURE_STANDARDS.md` foram alterados nesta task (zero alterações em código ou outros docs PDA).
+11. **Testes e comandos reais ou `a definir`:** conferência literal 1-para-1 contra `package.json` e `.github/workflows/ci.yml` + revisão de `git diff` (sem alteração de código; comandos do `package.json`: `a definir` até `TASK-INC0-001`–`003`).
 12. **Autonomia:** `A`
-13. **Riscos:** registrar comando que não existe exatamente no `package.json` — mitigar copiando nomes literais dos scripts inspecionados.
+13. **Riscos:** registrar comando aproximado que não corresponde literalmente ao `package.json` — mitigar copiando os scripts exatos inspecionados nos arquivos reais.
 14. **Dependências:** `TASK-INC0-006`.
-15. **Contexto mínimo para execução:** encerramento documental do `INC-000` para garantir que `$pda-prepare` e `$pda-validate` do Bloco 1A usem comandos reais comprovados.
+15. **Contexto mínimo para execução:** fechamento documental do `INC-000` garantindo que `$pda-bootstrap`, `$pda-prepare FEAT-001` e `$pda-validate` consumam comandos reais comprovados.
 16. **Referências obrigatórias:** `docs/testing/QUALITY_PLAN.md` (Seções 12 e 14), `docs/inputs/ARCHITECTURE_STANDARDS.md`.
-17. **Referências condicionais:** `docs/architecture/TECHNICAL_PLAN.md` (Seção 3).
-18. **Critério de bloqueio:** ausência de `package.json` ou scripts obrigatórios (`lint`, `typecheck`, `test`, `build`, `migrate`) ainda não criados nas tasks anteriores.
+17. **Referências condicionais:** `docs/architecture/TECHNICAL_PLAN.md` (Seção 3 e 19.2).
+18. **Critério de bloqueio:** ausência de `package.json`, `drizzle.config.ts`, `playwright.config.ts` ou `.github/workflows/ci.yml` criados nas tasks anteriores.
 19. **Prompt de execução:** Executar contrato PDA P-15 com `$pda-run TASK-INC0-007`.
 
 ---
@@ -392,16 +424,18 @@ TASK-INC0-007 (Atualização documental: QCMD reais no QUALITY_PLAN + ARCHITECTU
 ## 8. Riscos, bloqueios e critérios para iniciar a execução
 
 ### Critérios para iniciar a execução do Incremento 0
-1. Confirmação humana para iniciar a execução das tarefas (`$pda-run TASK-INC0-001`).
-2. Antes de `TASK-INC0-003`: confirmar se o PostgreSQL local rodará via **Docker Desktop** ou instalação **nativa no Windows**.
+1. Confirmação humana para iniciar a implementação com `$pda-run TASK-INC0-001` (P-15) seguida de validação independente com `$pda-validate TASK-INC0-001` (P-16).
+2. Garantir o daemon do **Docker Desktop** ativo no Windows antes de executar `TASK-INC0-003` e `TASK-INC0-005` (`Docker v29.9.3` já instalado localmente).
 
 ### Riscos e mitigações específicas do `INC-000`
-- **Aumento acidental de escopo na fundação:** nenhuma task acima inclui telas de concurso, questões, acesso cortesia ou pagamento — qualquer tentativa de antecipar regras de negócio deve ser bloqueada até `$pda-prepare FEAT-001`.
-- **Quebra de build no CI por dependência de banco:** mitigado explicitamente em `TASK-INC0-002`, `TASK-INC0-003` e `TASK-INC0-006` com `force-dynamic` e cliente lazy.
-- **Vulnerabilidade em mídia local (`QRSK-003`):** mitigado em `TASK-INC0-004` com testes obrigatórios anti-Path Traversal desde o primeiro momento.
+- **Aumento acidental de escopo na fundação:** nenhuma task do `INC-000` inclui `PaymentProvider`, `PostgresRateLimiter`, sessão única/`revoked_session_notices`, LGPD, `access_grants`, catálogo ou questões — qualquer tentativa de antecipar regra de negócio deve ser bloqueada até `$pda-prepare FEAT-001`/`003`.
+- **Quebra de `next build` sem banco no CI (`QRSK-009`):** mitigado explicitamente em `TASK-INC0-001`, `002`, `003`, `005` e `006` com `export const dynamic = "force-dynamic"`, cliente Drizzle lazy-safe e validação contínua sem `DATABASE_URL`.
+- **Brechas iniciais de segurança (`QRSK-002`, `QRSK-003`):** mitigadas desde a fundação com validação de *magic bytes* + anti-Path Traversal em `TASK-INC0-004` e `cookieCache` desabilitado + `requireEmailVerification: true` + `role`/`status` com `input: false` em `TASK-INC0-005`.
+- **Retrabalho visual:** mitigado ao incorporar os Design Tokens oficiais do Paper (`01MB1HZ9JK3029EXA9DWT3209C`, `contentHash.tokens: 91a95d2e`) já em `TASK-INC0-001` e alinhar as telas de autenticação ao artboard `12 · Login, Verificação & Sessão Única` em `TASK-INC0-006`.
 
 ---
 
 ## 9. Registro de alterações desta versão
 
-- **v1.0 (2026-12-23):** criação inicial do Task Breakdown canônico do Incremento 0 (`INC-000`), decompondo `FND-001`, `FND-002` e `FND-003` em 7 tarefas fundacionais executáveis (`TASK-INC0-001` a `TASK-INC0-007`) com comandos marcados como `a definir` devido à ausência atual de codebase.
+- **v1.0 (2026-12-23):** criação inicial do Task Breakdown do `INC-000` sobre o PRD/Plano Técnico/Roadmap antigos (papéis `student`/`admin`, sem verificação obrigatória de e-mail, sem `cookieCache` desabilitado, sem `platform_error_events`, sem `manifest.ts`, sem módulo `review`, sem Playwright base nem `postgres:16` no CI).
+- **v2.0 (2026-12-29):** reemissão completa sobre `TECHNICAL_PLAN.md` v2.1 (`aprovado`), `DEVELOPMENT_PLAN.md` v2.0, `QUALITY_PLAN.md` v2.0 e o Design System concluído no Paper (`01MB1HZ9JK3029EXA9DWT3209C`), incorporando: Design Tokens do Paper e `src/app/manifest.ts` + pasta `src/modules/review` (`TASK-INC0-001`); Playwright base `360×800` e service container `postgres:16` no CI (`TASK-INC0-002`); Docker `postgres:16` confirmado + tabela/gravador `platform_error_events` (`TASK-INC0-003`); validação por *magic bytes* + `CSP: default-src 'none'` e os 4 contratos de `EmailProvider` (`TASK-INC0-004`); Better Auth endurecido (`cookieCache` desabilitado, `requireEmailVerification: true`, papéis `candidate`/`admin` + `status` com `input: false` e `scripts/seed-admin.ts` — `TASK-INC0-005`); telas mobile-first de auth incluindo `/verificar-email` e `(candidate)/conta` alinhadas ao Paper (`TASK-INC0-006`); e atualização de `QCMD-001`–`QCMD-007` + `ARCHITECTURE_STANDARDS.md` (`TASK-INC0-007`).
