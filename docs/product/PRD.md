@@ -3,381 +3,364 @@
 ## Cabeçalho do documento
 
 - **Produto:** Aprova Concursos
-- **Status:** Em validação (reemitido a partir da fonte `prd.md` v1.0; candidato à revisão crítica P-02)
-- **Versão:** 2.0 (PRD canônico PDA — reemitido sobre a fonte v1.0)
-- **Data:** 2026-12-26
-- **Finalidade:** Estabelecer o documento canônico de produto, escopo, jornadas, regras de negócio, riscos e critérios de aceite do **Aprova Concursos** fielmente ancorado na fonte de negócio `docs/inputs/prd.md` (v1.0), sem definir arquitetura ou escolhas tecnológicas, explicitando lacunas, ambiguidades e inconsistências internas para validação humana e revisão crítica (`P-02`).
-- **Histórico de atualização deste artefato:** A versão anterior deste PRD canônico (`v1.0`, de 2026-12-22) havia sido gerada sobre `docs/inputs/prd.md` v3.0 (SHA-256 `cce221e559e7e94bea28ec392bf6d1e8c18b4e71e441c93278b7ec2f9d3ab592`) e um briefing verbal não versionado. Por solicitação explícita do dono do produto em 2026-12-26, a fonte foi restaurada para a **versão 1.0** (`dd28a45`), motivo pelo qual o PRD foi integralmente reemitido sem perpetuar regras ou decisões originadas nas versões v2.0/v3.0 ou na sessão anterior que não possuam evidência na fonte atual.
+- **Status:** Consolidado — candidato à revisão crítica (`P-02`) para liberação ao Plano Técnico
+- **Versão:** 3.0 (PRD canônico PDA — consolidado sobre `docs/inputs/prd.md` v1.0 e `docs/inputs/PRD_DECISOES_V1.md` v1.0)
+- **Data:** 2026-12-29
+- **Finalidade:** Estabelecer o documento canônico de produto, escopo, jornadas, regras de negócio, riscos e critérios verificáveis de aceite do **Aprova Concursos**, consolidando fielmente a fonte original `docs/inputs/prd.md` (v1.0) e as decisões de negócio validadas pelo dono do produto em `docs/inputs/PRD_DECISOES_V1.md` (v1.0), sem impor decisões técnicas ou arquiteturais.
+- **Histórico de atualização deste artefato:**
+  - `v1.0` (2026-12-22): versão anterior baseada em `prd.md` v3.0 e briefing verbal (substituída em 2026-12-26 por `DEC-PROD-01`).
+  - `v2.0` (2026-12-26): reemissão integral sobre `docs/inputs/prd.md` v1.0 (`dd28a45`), que evidenciou lacunas, ambiguidades e conflitos de fronteira do MVP e resultou em conclusão `bloqueado` na revisão crítica (`PRD_REVIEW.md` de 2026-12-26).
+  - `v3.0` (2026-12-29): atualização completa incorporando as 26 decisões de negócio explicitamente aprovadas pelo dono do produto em `docs/inputs/PRD_DECISOES_V1.md` (`DEC-01` a `DEC-26`), resolvendo os 4 blocos bloqueantes (`PRD-RVW-001`, `PRD-RVW-002`, `PRD-RVW-005` e `PRD-RVW-008`), fortalecendo os critérios de aceite (`PRD-RVW-009`) e eliminando resíduos de vocabulário técnico (`PRD-RVW-007`).
 - **Fontes usadas:**
-  1. `docs/inputs/prd.md` — tipo: `fonte_negocio` (documento inicial de requisitos de produto); versão informada na fonte: `1.0`; data: não informada no arquivo (commit original de 2026-12-17); tamanho: `24.800 bytes`; SHA-256: `dc16d41dd328e0815d36b329720cd91389f94ea72b9844d1c2ca3a37ddb27aae`; autoridade: fonte primária de negócio fornecida no repositório *(observação metodológica: as sugestões técnicas de arquitetura, stack, nomes de tabelas/entidades e protocolos nas Seções 6/RF04, 7/RNF02-RNF03, 8, 9, 15 e 17 da fonte foram segregadas para avaliação exclusiva na etapa de Plano Técnico)*.
+  1. `docs/inputs/prd.md` — tipo: `fonte_negocio` (documento inicial de requisitos de produto); versão: `1.0`; data: não informada no arquivo (commit original de 2026-12-17); tamanho: `24.800 bytes`; SHA-256: `dc16d41dd328e0815d36b329720cd91389f94ea72b9844d1c2ca3a37ddb27aae`; autoridade: fonte primária de visão e requisitos base *(observação metodológica: as sugestões técnicas de arquitetura, stack, nomes de entidades e mecanismos de implementação das Seções 6/RF04, 7/RNF02-RNF03, 8, 9, 15 e 17 foram segregadas para avaliação exclusiva na etapa de Plano Técnico, conforme `DEC-26`)*.
+  2. `docs/inputs/PRD_DECISOES_V1.md` — tipo: `fonte_negocio` (adendo versionado de decisões de produto); versão: `1.0`; data: `2026-12-29`; tamanho: `14.895 bytes`; SHA-256: `ee76b29c4e32b0dedad48c0fe78d451cb9058ed1ad1ca5ef4ab6bc46990f23f9`; autoridade: decisões explícitas do dono do produto que complementam e desambiguam `docs/inputs/prd.md` v1.0.
 - **Fontes descartadas e motivo:**
-  1. `docs/inputs/ARCHITECTURE_STANDARDS.md` — tipo: `tecnico_ou_gerado`; tamanho: `3.079 bytes`; SHA-256: `01249a9e94d2c15d0b8b3ed200530d0b0e0ffb599ceda9fe2f884311af0e4d5c`; descartada por ser template técnico inicial em branco (placeholders `a definir`/`TODO`), sem autoridade de produto.
-- **Nível de confiança:** Médio — o propósito geral, o público, o modelo de venda individual por cargo e o primeiro concurso-alvo (Prefeitura de Itaberaí – GO) são claros, mas a fonte v1.0 apresenta lacunas de regras de negócio essenciais (como validade de acesso, política de reembolso, uso de IA na primeira entrega e fronteira exata do MVP) e inconsistências internas registradas na Seção 19.
-- **Condição para avançar à arquitetura:** Conclusão da revisão crítica do PRD (`P-02`) sem achados bloqueantes e validação humana das decisões em aberto listadas na Seção 19 (em especial: regra de validade de acesso, fronteira real do MVP quanto a simulados/questões avulsas/revisão/IA, escopo da demonstração gratuita, meios de pagamento iniciais e política de direitos autorais/reembolso).
+  1. `docs/inputs/ARCHITECTURE_STANDARDS.md` — tipo: `tecnico_ou_gerado`; tamanho: `3.079 bytes`; SHA-256: `01249a9e94d2c15d0b8b3ed200530d0b0e0ffb599ceda9fe2f884311af0e4d5c`; descartada por ser template técnico inicial com placeholders (`a definir`/`TODO`), sem autoridade de produto.
+- **Nível de confiança:** **Alto** para orientar o Plano Técnico — todas as regras estruturais de produto, escopo real da primeira entrega, ciclo de vida comercial, acervo, simulados, segurança de acesso e operação administrativa possuem evidência explícita nas duas fontes de negócio. Permanecem registradas na Seção 19 apenas dependências externas de lançamento e metas quantitativas a calibrar após a publicação do edital.
+- **Condição para avançar à arquitetura:** Conclusão da revisão crítica do PRD (`P-02`) sem achados bloqueantes (`aprovado` ou `aprovado com ressalvas`).
 
 ---
 
 ## 1. Sumário executivo
 
-O **Aprova Concursos** é uma plataforma digital de preparação para concursos públicos, concebida inicialmente para **concursos municipais de Goiás**, tendo como primeiro produto comercial o preparatório para o concurso da **Prefeitura de Itaberaí – GO** (`docs/inputs/prd.md`, Cabeçalho e Seção 1.1).
+O **Aprova Concursos** é uma plataforma web responsiva focada no uso em smartphones (com suporte básico à instalação na tela inicial e operação conectada à internet) dedicada à preparação para concursos públicos municipais de Goiás, tendo como primeiro produto o preparatório para o concurso da **Prefeitura de Itaberaí – GO** (`prd.md`, Cabeçalho e Seção 1.1; `PRD_DECISOES_V1.md`, `DEC-07`).
 
-A plataforma organiza o estudo em três níveis (**Concursos → Cargos → Preparatórios**) e oferece banco de questões, simulados, provas anteriores, acompanhamento de desempenho individual e recursos complementares de inteligência artificial para explicação de questões e recomendações de estudo (`docs/inputs/prd.md`, Seções 1.1 e 5).
+A plataforma organiza a navegação em três níveis (**Concursos → Cargos → Preparatórios**) sobre um **banco de questões desacoplado e compartilhável** entre cargos e futuros concursos, combinando maioria de questões de provas anteriores divulgadas publicamente pela banca organizadora (com explicações 100% próprias) e questões autorais ou assistidas por IA revisadas — com destaque editorial para **Legislação Municipal e Conhecimentos Locais** (`prd.md`, Seções 1.1 e 5; `PRD_DECISOES_V1.md`, `DEC-15` e `DEC-20`).
 
-Comercialmente, adota um modelo freemium com **pagamento único por cargo** — preço inicial de **R$ 19,90 por cargo**, sem mensalidade obrigatória — permitindo que um mesmo candidato adquira múltiplos preparatórios na mesma conta, com liberação automática após confirmação confiável do pagamento (`docs/inputs/prd.md`, Seções 2.2, 4 e RF04). A estrutura do produto deve nascer reutilizável para expandir para novos municípios, órgãos públicos e bancas organizadoras sem redesenhar a solução (`docs/inputs/prd.md`, Seções 1.1, 2.1, 5 e 18).
+Comercialmente, adota modelo freemium com **catálogo público e demonstração gratuita de 5 questões por cargo sem exigir login** e venda individual por cargo em **pagamento único** (sem mensalidade obrigatória), via **Pix e Cartão de crédito**, com preço configurável por cargo no painel administrativo e valor padrão inicial de **R$ 19,90** em Itaberaí – GO (`prd.md`, Seções 2.2 e 4; `PRD_DECISOES_V1.md`, `DEC-06`, `DEC-09` e `DEC-10`). O produto suporta operação em modo **Pré-Edital** — voltado inicialmente à validação prática com testadores reais por meio de acesso cortesia ou antecipado — e expansão futura para outros municípios de Goiás, concursos estaduais e federais sem reestruturar a solução (`prd.md`, Seções 1.1 e 13; `PRD_DECISOES_V1.md`, `DEC-13`, `DEC-14` e `DEC-25`).
 
 ---
 
 ## 2. Contexto e problema
 
-Conforme `docs/inputs/prd.md` (Seção 1.2), candidatos a concursos públicos municipais enfrentam um conjunto de dificuldades pouco atendidas pelos preparatórios tradicionais:
+Conforme `docs/inputs/prd.md` (Seção 1.2), candidatos a concursos públicos municipais enfrentam lacunas mal atendidas pelos preparatórios tradicionais:
 
-- Falta de materiais de estudo direcionados especificamente ao cargo pretendido no edital.
-- Dificuldade para localizar questões de provas anteriores compatíveis com o concurso e a banca.
-- Necessidade de alternar entre diversas plataformas distintas para estudar.
-- Falta de clareza sobre em quais disciplinas e assuntos o candidato apresenta maior dificuldade.
-- Dificuldade para identificar quais assuntos são mais recorrentes nas provas da banca.
-- Alto custo de cursos preparatórios tradicionais (frequentemente vinculados a mensalidades).
+- Falta de materiais direcionados especificamente ao cargo pretendido no edital (incluindo conteúdos locais e legislação municipal).
+- Dificuldade para reunir questões de provas anteriores compatíveis com o concurso e a banca organizadora.
+- Necessidade de alternar entre várias plataformas distintas para praticar questões, fazer simulados e revisar erros.
+- Falta de clareza sobre em quais disciplinas e assuntos apresentam menor aproveitamento.
+- Dificuldade para identificar os assuntos mais recorrentes nas provas da banca.
+- Alto custo de cursos preparatórios tradicionais, frequentemente atrelados a mensalidades recorrentes.
 
-O Aprova Concursos propõe reunir essas necessidades em uma alternativa acessível, simples, prática no celular e direcionada ao concurso, ao cargo e à banca do candidato (`docs/inputs/prd.md`, Seções 1.2, 1.3 e 3).
+O Aprova Concursos propõe reunir prática direcionada, simulados fiéis ao edital, revisão estruturada e análise clara de desempenho em uma alternativa acessível, simples e pensada para quem estuda pelo celular (`prd.md`, Seções 1.2, 1.3 e 3).
 
 ---
 
 ## 3. Objetivo do produto
 
-Entregar uma plataforma web responsiva, simples e focada no uso em smartphones que permita ao candidato de concursos públicos municipais (`docs/inputs/prd.md`, Seções 1.3, 2.1, 3.2 e 18):
+Entregar uma plataforma web responsiva, simples e focada no uso em smartphones que permita ao candidato de concursos públicos municipais (`prd.md`, Seções 1.3, 2.1, 3.2 e 18; `PRD_DECISOES_V1.md`, `DEC-01` a `DEC-26`):
 
-- Navegar por concursos e cargos com informações claras provenientes do edital ou de fontes oficiais verificadas.
-- Adquirir acesso individual ao preparatório do cargo desejado em poucas etapas e por valor acessível.
-- Praticar questões e realizar simulados cronometrados com correção automática e gabarito comentado.
-- Acompanhar seu desempenho individual por disciplina, assunto e histórico de simulados, identificando com clareza onde precisa focar sua revisão.
-- Permitir à administração gerenciar concursos, cargos, disciplinas, questões, simulados, vendas e usuários com o maior grau possível de automação e reutilização de conteúdo entre novos concursos e bancas.
+- Explorar livremente concursos, cargos, disciplinas, pesos previstos e uma demonstração gratuita de 5 questões por cargo antes mesmo de criar conta.
+- Adquirir acesso individual ao preparatório do cargo desejado em poucas etapas (via Pix ou Cartão de crédito) por valor acessível e sem assinatura recorrente.
+- Estudar no **Modo Estudo livre** (questões avulsas com correção e explicação imediatas), realizar **Simulados cronometrados** (Completos com nota ponderada e Personalizados) e consolidar o aprendizado com **Revisão de questões** (favoritas, caderno de erradas e listas pessoais).
+- Acompanhar seu desempenho individual por disciplina, assunto e histórico de simulados, recebendo indicações objetivas dos pontos que exigem revisão.
+- Permitir à administração operar concursos, cargos, pesos, banco compartilhado de questões (com importação em lote e ciclo editorial), simulados, vendas, estornos, acessos de cortesia, qualidade de conteúdo e indicadores com o maior grau possível de reutilização entre novos municípios e bancas.
 
 ---
 
 ## 4. Objetivos de negócio
 
-Com base em `docs/inputs/prd.md` (Seções 2.1, 2.2, 4.1 e 13):
+Com base em `docs/inputs/prd.md` (Seções 2.1, 2.2, 4.1 e 13) e `docs/inputs/PRD_DECISOES_V1.md` (`DEC-09`, `DEC-10`, `DEC-13`, `DEC-14` e `DEC-25`):
 
-- Criar uma plataforma comercializável e validar o modelo de negócio utilizando o concurso da **Prefeitura de Itaberaí – GO** como primeiro lançamento.
-- Comercializar acessos individuais por cargo pelo preço inicial de **R$ 19,90** em pagamento único, sem mensalidade obrigatória.
-- Possibilitar que o mesmo usuário adquira múltiplos preparatórios (outros cargos ou outros concursos) na mesma conta.
-- Ampliar a base de compradores por meio de divulgação digital e regional.
-- Construir uma estrutura reutilizável e independente de banca específica para expandir gradualmente em três fases: (1) validação em Itaberaí – GO, (2) expansão regional para outros municípios de Goiás e novas bancas, e (3) consolidação em concursos estaduais e federais.
+- Construir uma plataforma comercializável e validar o produto no concurso da **Prefeitura de Itaberaí – GO**, utilizando a fase **pré-edital** para validação prática de usabilidade e qualidade com testadores reais (como candidatas ao cargo de Professor) e a fase **pós-edital** para tracionar as vendas iniciais.
+- Comercializar acessos individuais por cargo em pagamento único (sem mensalidade obrigatória), com preço configurável por cargo e valor padrão inicial de **R$ 19,90** em Itaberaí – GO, aceitando **Pix e Cartão de crédito**.
+- Permitir que o mesmo candidato adquira múltiplos preparatórios (outros cargos ou outros concursos) na mesma conta.
+- Ampliar a base de compradores por meio de divulgação digital/regional, páginas públicas otimizadas para busca e compartilhamento em mensageiros e redes sociais.
+- Estruturar o produto com acervo desacoplado e banca organizadora independente por concurso para escalar em três fases: (1) validação em Itaberaí – GO, (2) expansão regional para outros municípios de Goiás e novas bancas, e (3) consolidação em concursos estaduais e federais.
 
 ---
 
 ## 5. Público-alvo e perfis
 
-### 5.1. Público-alvo principal (`docs/inputs/prd.md`, Seção 3)
+### 5.1. Público-alvo principal (`prd.md`, Seção 3)
 
 Pessoas que pretendem prestar concursos públicos municipais (especialmente de prefeituras) e que:
 
-- Procuram materiais focados em um cargo específico.
-- Não desejam investir em cursos preparatórios caros ou recorrentes.
+- Procuram preparação focada em um cargo específico.
+- Não desejam investir em cursos preparatórios caros ou mensalidades recorrentes.
 - Estudam preferencialmente pelo celular.
-- Precisam praticar questões e simulados de forma prática.
+- Precisam praticar questões, fazer simulados e revisar erros de forma prática.
 - Possuem níveis variados de familiaridade com tecnologia, exigindo interface intuitiva, linguagem simples, carregamento rápido e poucas etapas até começar a estudar.
 
-### 5.2. Perfis de usuário identificados na fonte (`docs/inputs/prd.md`, Seções 4.2, 4.3, RF01, RF10 e RNF03)
+### 5.2. Perfis de usuário no MVP (`prd.md`, Seções 4.2, 4.3, RF01 e RF10; `PRD_DECISOES_V1.md`, `DEC-06`, `DEC-14`, `DEC-21` e `DEC-22`)
 
-| Perfil | Papel no produto | Principais capacidades descritas na fonte |
+A primeira entrega contempla exatamente **dois perfis de conta** (`Candidato` e `Administrador`), além do acesso público de visitantes não autenticados; perfis administrativos intermediários (como Editor/Revisor ou Suporte) ficam para a Fase 2 (`DEC-22`).
+
+| Perfil | Papel no produto | Principais capacidades |
 |---|---|---|
-| **Visitante / Candidato gratuito** | Interessado ou usuário sem compra ativa para o cargo | Criar conta gratuita, autenticar-se, visualizar concursos e cargos, consultar informações gerais do preparatório e visualizar demonstração de questões. *(Ambiguidade sobre exigência de login antes da navegação/demonstração — ver Seção 19.2.)* |
-| **Candidato comprador** | Usuário autenticado com acesso ativo a um ou mais cargos | Acessar o banco completo de questões do(s) cargo(s) adquirido(s), realizar simulados, consultar correção automática, explicações, histórico de compras/simulados, estatísticas individuais, recursos de revisão e recomendações de estudo conforme disponibilidade da entrega. |
-| **Administrador** | Gestor da plataforma | Acessar área administrativa protegida para gerenciar concursos, cargos, disciplinas/assuntos, questões (cadastro, importação, edição, aprovação/rejeição, origem/direitos), simulados, vendas/reembolsos, usuários (incluindo suspensão justificada de acessos) e acompanhar indicadores comerciais, de uso e de qualidade. |
-
-*Nota:* RNF03 cita "controle de acesso por perfil", porém a fonte não define perfis intermediários (como revisor editorial ou suporte) — registrado como lacuna na Seção 19.3.
+| **Visitante (não autenticado)** | Interessado navegando pela vitrine pública | Visualizar página inicial, catálogo de concursos, cargos, informações do preparatório (disciplinas, pesos, quantidade de questões, preço e aviso de pré-edital quando aplicável), responder à demonstração gratuita de 5 questões por cargo (com gabarito e explicação imediatos, sem histórico) e criar conta. |
+| **Candidato (autenticado — gratuito ou comprador)** | Usuário com conta verificada por e-mail | Gerenciar dados básicos, recuperar senha, solicitar exclusão/anonimização de conta (LGPD), comprar preparatórios (Pix ou Cartão), consultar histórico/recibos de compra e — para os cargos com acesso ativo (pago ou cortesia) — usar Modo Estudo livre, Simulados cronometrados, Revisão completa (favoritas, caderno de erradas e listas pessoais), painel de desempenho com recomendações por regras, reportar erros em questões e avaliar o preparatório. |
+| **Administrador** | Gestor único da plataforma no MVP | Acessar área administrativa protegida para gerenciar concursos (incluindo banca e situação/datas), cargos (requisitos, disciplinas, pesos, preço, validade e volume mínimo para venda), banco compartilhado de questões (cadastro manual, importação em lote JSON/CSV, mídia, ciclo editorial de revisão/aprovação/anulação, origem e remoção rápida), simulados, vendas/estornos, concessão manual de acesso (cortesia/teste) e suspensão justificada de acessos, além de consultar indicadores comerciais, de uso e de qualidade. |
 
 ---
 
 ## 6. Escopo do produto
 
-Esta seção representa a **visão completa do produto** descrita em `docs/inputs/prd.md` (Seções 1, 4, 5, 6, 11 e 13), englobando tanto a primeira entrega comercial quanto as evoluções previstas para fases posteriores:
+Esta seção descreve a **visão completa do produto** contemplando tanto o MVP quanto as evoluções planejadas (`prd.md`, Seções 1, 4, 5, 6, 11 e 13; `PRD_DECISOES_V1.md`, `DEC-01` a `DEC-26`):
 
-1. **Conta de usuário e histórico (RF01):** cadastro (nome, e-mail, senha), login, logout, recuperação de senha, edição de dados básicos e consulta ao histórico de compras.
-2. **Catálogo de concursos e cargos (RF02 e RF03):** listagem de concursos (órgão, município, estado, situação, banca, datas de edital e prova quando disponíveis, descrição e imagem) e cargos (nome, escolaridade, remuneração, carga horária, disciplinas exigidas, quantidade de questões prevista, informações do preparatório e preço), com dados provenientes do edital ou fontes oficiais verificadas.
-3. **Modelo freemium, pagamentos e controle de acesso (Seção 4 e RF04):** visualização gratuita do catálogo e demonstração de questões; compra individual por cargo (Pix e cartão, se disponibilizado pelo provedor); confirmação confiável e liberação automática de acesso por cargo; registro de transações e controle de validade do acesso.
-4. **Acervo de questões e provas anteriores (Seção 5 e RF05):** questões organizadas por concurso, cargo, banca, disciplina, assunto, dificuldade, ano da prova e origem (`oficial` com autorização de uso, `autoral` e `gerada/adaptada com IA após revisão`), com enunciado, alternativas, resposta correta, explicação, referência à prova e identificação clara de origem; reutilização de questões compatíveis entre diferentes simulados.
-5. **Simulados diversificados (RF06):** simulado completo, por disciplina, por assunto, personalizado, com questões aleatórias e com provas anteriores; configurações de quantidade, disciplinas, tempo, dificuldade e inclusão de questões já respondidas; execução uma questão por vez com navegação, marcação para revisão, progresso, tempo restante e salvamento contínuo; finalização com pontuação, acertos/erros, gabarito, explicações e histórico preservado.
-6. **Desempenho individual e revisão (RF07 e RF08):** painel com questões respondidas, acertos, erros, aproveitamento geral, por disciplina e por assunto, evolução no tempo e histórico de simulados; revisão com questões favoritas, questões respondidas incorretamente, refazer questões, consultar explicações e lista pessoal de revisão.
-7. **Recursos de Inteligência Artificial (RF09 e Seção 11):** explicação didática da alternativa correta e das incorretas, análise de desempenho com recomendação de revisão, análise do perfil da banca e geração de questões autorais com validação prévia; na evolução do produto, professor com IA, recomendações personalizadas, análise avançada do perfil da banca e plano de estudos automático.
-8. **Painel administrativo e indicadores (RF10 e Seção 14):** gestão completa de concursos, cargos, disciplinas/assuntos, questões, simulados, vendas e usuários, além do acompanhamento de indicadores comerciais, de utilização e de qualidade.
-9. **Evoluções de engajamento e escala (Seções 11 e 13):** ranking de candidatos, gamificação, notificações, aplicativo nativo (se a demanda justificar) e expansão para outros municípios de Goiás, concursos estaduais e federais.
+1. **Vitrine pública, descoberta e demonstração gratuita:** catálogo público de concursos e cargos com dados oficiais verificados (incluindo disciplinas, pesos, preço e aviso de pré-edital quando aplicável), páginas preparadas para descoberta em buscadores e compartilhamento social, e demonstração gratuita de 5 questões por cargo sem login.
+2. **Conta de candidato e segurança de acesso:** cadastro com verificação obrigatória de e-mail, login com limite de 1 sessão ativa simultânea, logout, recuperação de senha, edição de dados básicos, histórico/recibos de compras e exclusão/anonimização de conta pela LGPD.
+3. **Modelo freemium, pagamentos e ciclo de vida de acesso:** compra individual por cargo via Pix ou Cartão de crédito, confirmação confiável originada do provedor, liberação automática restrita ao cargo, bloqueio de recompra ativa, validade vinculada à prova (30 dias após a prova com piso de 180 dias e prorrogação automática em adiamentos), política de pré-edital/retificação, reembolso CDC (7 dias) e revogação automática em estorno/chargeback.
+4. **Acervo compartilhado e curadoria editorial:** banco de questões desacoplado e compartilhável entre cargos/concursos, suportando múltipla escolha (4 ou 5 alternativas), Certo/Errado, formatação básica, imagem no enunciado e texto-base compartilhado; identificação clara de origem (`oficial` pública da banca, `autoral` ou `IA validada`), destaque para Legislação Municipal/Conhecimentos Locais, ciclo editorial explícito (`Em revisão` → `Publicada`, `Rejeitada` ou `Anulada`), importação em lote (JSON/CSV no MVP; upload direto de PDF na Fase 2) e remoção rápida sob contestação autoral.
+5. **Prática de estudo, simulados e revisão:** Modo Estudo livre (questões avulsas com feedback imediato), Simulado Completo (espelho do edital com nota ponderada), Simulado Personalizado (filtros configuráveis) e cadernos pré-montados/provas anteriores publicados pelo admin; execução sigilosa com cronômetro contínuo, auto-finalização e limite de 1 simulado ativo por cargo; módulo completo de revisão (favoritas, caderno de erradas, refazer questões e listas pessoais).
+6. **Desempenho individual, qualidade e IA:** painel individual de desempenho (questões respondidas, acertos, erros, aproveitamento geral, por disciplina, por assunto, evolução no tempo e histórico imutável com avisos de gabarito atualizado/questão anulada), recomendações de revisão por regras no MVP, botão de reportar erro em questão e avaliação do preparatório (1 a 5 estrelas); IA nos bastidores para produção/revisão editorial no MVP e evoluções de IA ao vivo nas fases seguintes (Professor com IA, recomendações personalizadas avançadas e análise avançada do perfil da banca).
+7. **Painel administrativo e indicadores:** gestão completa do catálogo, acervo, simulados, vendas/estornos, acessos manuais de cortesia/teste (separados do faturamento), suspensão justificada auditada e monitoramento de indicadores comerciais, de uso e de qualidade.
+8. **Evoluções de engajamento e escala (Fases 2 e 3):** perfis administrativos intermediários (Editor/Revisor e Suporte), upload direto de PDF com extração assistida no painel, imagens nas alternativas, ranking de candidatos, gamificação, plano de estudos automático, notificações, aplicativo nativo (se a demanda justificar) e expansão para outros municípios de Goiás, concursos estaduais e federais.
 
 ---
 
 ## 7. Escopo da primeira entrega
 
-Conforme `docs/inputs/prd.md` (Seção 11 — *"MVP — Primeira versão comercial"* e Seção 16 — *"Critérios de aceite do MVP"*), a primeira entrega declarada na fonte visa disponibilizar um produto mínimo comercializável para o concurso da **Prefeitura de Itaberaí – GO**, contemplando:
+Conforme `docs/inputs/prd.md` (Seções 11 e 16) e a matriz oficial fechada em `docs/inputs/PRD_DECISOES_V1.md` (`DEC-01` a `DEC-26`), a **primeira entrega comercial (MVP)** será construída em **entrega única completa** (`DEC-26`) para o concurso da **Prefeitura de Itaberaí – GO**, contemplando obrigatoriamente:
 
-1. **Vitrine e descoberta:** página inicial da plataforma, catálogo de concursos, seleção de cargos e página de apresentação do preparatório.
-2. **Contas de usuário:** cadastro, login, logout, recuperação de senha, edição de dados básicos e consulta ao histórico de compras (RF01 + Seção 11).
-3. **Compra e controle de acesso por cargo:** integração com pagamento (Pix e, condicionalmente, cartão se disponibilizado pelo provedor — ver ambiguidade `AMB-04`), confirmação confiável de pagamento, liberação automática de acesso restrito ao cargo comprado e controle de validade do acesso.
-4. **Banco de questões estruturado:** organização por disciplina e assunto, identificação de origem da questão e gabarito validado.
-5. **Simulados cronometrados e correção:** realização de simulados cronometrados com salvamento de respostas, correção automática, cálculo de pontuação, gabarito comentado e histórico persistente de simulados.
-6. **Painel básico de desempenho:** visualização de resultados, acertos, erros, aproveitamento e histórico preservado entre sessões.
-7. **Painel administrativo:** gestão de concursos, cargos, disciplinas/assuntos, questões (cadastro, edição, importação, aprovação/rejeição, origem/direitos), simulados, vendas e usuários.
-8. **Base legal mínima:** disponibilização de Política de Privacidade, Termos de Uso, informações sobre tratamento de dados e mecanismo de solicitação de exclusão de conta (RNF06).
-
-*Atenção às inconsistências de fronteira do MVP na fonte v1.0:* itens descritos no corpo dos RFs — como **demonstração gratuita de questões** (Seção 4.3), **resolução avulsa de questões fora de simulado** (Seção 10 e Critério 7), **quais dos 6 formatos de simulado** (RF06), **revisão de questões / favoritas / lista pessoal** (RF08), **escopo exato de IA no MVP** (RF09) e **sinalização de erro / avaliação por usuários** (Seções 2.3 e 14) — não estão explicitamente classificados entre "obrigatórias" e "posteriores" na Seção 11. Essas indefinições estão detalhadas nas Seções 19 e 22 para decisão humana antes da arquitetura.
+1. **Vitrine pública, descoberta e demonstração (`DEC-06`, `DEC-08`):** página inicial, catálogo público de concursos e cargos sem exigência de login (com disciplinas, pesos, preço, aviso legal de independência da banca e aviso explícito quando em modo Pré-Edital), páginas públicas preparadas para buscadores e prévia de compartilhamento social, e demonstração gratuita de **5 questões por cargo sem login** (com correção e explicação imediatas, sem histórico).
+2. **Contas, verificação e segurança (`RF01`, `DEC-21`, `DEC-24`):** cadastro (nome, e-mail, senha) com **verificação obrigatória de e-mail**, login com **limite de 1 sessão ativa simultânea**, logout, recuperação de senha, edição de dados básicos, consulta ao histórico/recibos de compras e botão de **exclusão de conta LGPD com anonimização automática**.
+3. **Compra, acesso e ciclo de vida comercial (`RF04`, `DEC-09` a `DEC-13`):** compra individual por cargo via **Pix e Cartão de crédito** (preço configurável por cargo, padrão R$ 19,90 em Itaberaí), confirmação confiável originada do provedor, liberação automática restrita ao cargo, **bloqueio de recompra** de cargo ativo, **validade padrão de 30 dias após a prova com piso mínimo de 180 dias** (acompanhando automaticamente adiamentos da prova), operação em **modo Pré-Edital** com regra de atualização/troca/reembolso, e **revogação automática de acesso em estorno ou chargeback** (com reembolso CDC 7 dias via suporte/admin).
+4. **Acervo compartilhado e formatos de questão (`RF05`, `DEC-15`, `DEC-16`, `DEC-19`, `DEC-20`):** banco de questões desacoplado e compartilhável entre cargos e concursos, suportando múltipla escolha (4 ou 5 alternativas), Certo/Errado, formatação básica, imagem no enunciado e texto-base compartilhado; identificação explícita de origem (`oficial` pública da banca, `autoral` ou `IA validada`), gabarito validado e explicações 100% próprias.
+5. **Estudo livre, simulados cronometrados e revisão completa (`RF06`, `RF08`, `DEC-01`, `DEC-02`, `DEC-03`, `DEC-17`, `DEC-18`):**
+   - **Modo Estudo livre:** questões avulsas filtradas por disciplina/assunto com correção e explicação imediatas.
+   - **Simulados cronometrados:** **Simulado Completo** (espelho do edital com nota ponderada por pesos das disciplinas + % de acertos), **Simulado Personalizado** (filtros de disciplina, assunto, quantidade, dificuldade e inclusão de já respondidas, com nota simples + %) e cadernos pré-montados/provas anteriores publicados pelo admin; execução uma questão por vez, navegação, marcação para revisão, salvamento contínuo, **gabarito 100% sigiloso durante a prova**, **cronômetro contínuo**, **auto-finalização ao zerar o tempo** e **limite de 1 simulado em andamento por cargo**.
+   - **Revisão completa (RF08):** favoritas, Caderno de Erradas (consultar/refazer erradas), consulta de explicações e listas pessoais de revisão.
+6. **Desempenho individual, recomendações por regras e qualidade (`RF07`, `DEC-04`, `DEC-05`, `DEC-19`):** painel de desempenho com questões respondidas, acertos, erros, aproveitamento geral, por disciplina, por assunto, evolução no tempo, histórico imutável de simulados (com aviso visual quando questão teve gabarito corrigido ou foi anulada), **recomendações de revisão baseadas em regras** (disciplinas/assuntos com menor aproveitamento), botão **"Reportar erro na questão"** (motivo + observação) e **avaliação do preparatório** (1 a 5 estrelas + comentário opcional).
+7. **Painel administrativo e governança editorial (`RF10`, `DEC-14`, `DEC-22`, `DEC-23`, `DEC-25`):** área protegida exclusiva para o perfil `Administrador` cobrindo gestão de concursos, cargos (incluindo pesos e trava de volume mínimo configurável para venda — referência 100 questões válidas), disciplinas/assuntos, questões (cadastro manual, **importação em lote JSON/CSV** com validação, **ciclo editorial** `Em revisão` → `Publicada` / `Rejeitada` / `Anulada` com aprovação individual ou em lote, correção de gabarito e remoção rápida), simulados, vendas/estornos, **concessão manual de acesso cortesia/teste** (separado do faturamento), suspensão justificada de contas com auditoria, tratamento de questões reportadas/avaliações e painel de indicadores comerciais, de uso e de qualidade.
+8. **Experiência móvel, suporte enxuto e conformidade legal (`RNF01`, `RNF06`, `DEC-07`, `DEC-20`, `DEC-24`):** web responsivo mobile-first (a partir de 360 pixels de largura) com instalação básica na tela inicial (sem modo offline), canais visíveis de suporte via WhatsApp e e-mail, Política de Privacidade, Termos de Uso, aviso legal de independência das bancas e canal de contestação/remoção rápida (24h–48h).
 
 ---
 
 ## 8. Fora de escopo
 
-### 8.1. Explicitamente adiados para funcionalidades posteriores (`docs/inputs/prd.md`, Seção 11 e Seção 13)
-- Professor com IA (tutoria interativa).
-- Recomendações personalizadas.
-- Análise avançada do perfil da banca.
-- Ranking de candidatos.
-- Gamificação.
-- Plano de estudos automático.
-- Notificações.
+### 8.1. Explicitamente adiados para funcionalidades posteriores (Fases 2 e 3) (`prd.md`, Seções 11 e 13; `PRD_DECISOES_V1.md`, `DEC-04`, `DEC-07`, `DEC-16`, `DEC-22`, `DEC-23` e `DEC-24`)
+- Professor com IA (tutoria interativa) e qualquer chamada de IA ao vivo voltada ao aluno.
+- Recomendações personalizadas avançadas baseadas em IA e análise avançada do perfil da banca.
+- Funcionamento offline real (estudo e simulados sem conexão à internet).
+- Imagens dentro das alternativas das questões.
+- Upload direto de arquivos PDF no painel administrativo com extração automática integrada.
+- Perfis administrativos intermediários (`Editor/Revisor`, `Suporte`).
+- Sistema interno de chamados/tickets de suporte.
+- Integração programática de emissão automática de NFS-e no código da plataforma.
+- Ranking de candidatos, gamificação, plano de estudos automático e notificações.
 - Aplicativo nativo (apenas futuro, caso a demanda justifique).
-- Expansão para outros municípios de Goiás (Fase 2) e concursos estaduais/federais (Fase 3) antes da validação do concurso de Itaberaí – GO.
+- Expansão comercial para outros municípios de Goiás (Fase 2) e concursos estaduais/federais (Fase 3) antes da validação em Itaberaí – GO.
 
-### 8.2. Fora de escopo por regra explícita da fonte (`docs/inputs/prd.md`, Seções 2.2, RF05 e RF09)
+### 8.2. Fora de escopo por proibição explícita das fontes (`prd.md`, Seções 2.2, RF04, RF05 e RF09; `PRD_DECISOES_V1.md`, `DEC-20`)
 - Modelo obrigatório de assinatura mensal recorrente.
 - Apresentação de questões autorais ou assistidas por IA como se fossem questões oficiais de provas anteriores.
-- Uso de questões oficiais de provas anteriores sem verificação de direitos/autorização de uso.
-- Invenção pela IA de informações sobre provas oficiais ou publicação de questões geradas por IA sem validação prévia.
+- Cópia de explicações, comentários ou apostilas de terceiros/outros cursinhos, bem como reprodução indevida de obras protegidas de terceiros (charges, tirinhas, textos literários/jornalísticos pagos sem autorização).
+- Invenção pela IA de informações sobre provas oficiais ou publicação de questões geradas/importadas sem validação humana prévia.
 - Liberação de conteúdo pago baseada exclusivamente no retorno do navegador à página pós-pagamento.
 
-### 8.3. Itens não previstos na fonte v1.0
-- Combos multi-cargo, cupons de desconto, programas de afiliados/parceiros e funcionalidades introduzidas apenas em versões posteriores descartadas (`v2.0`/`v3.0`) não fazem parte deste PRD.
+### 8.3. Itens não previstos nas fontes aprovadas
+- Combos multi-cargo, cupons de desconto e programas de afiliados/parceiros não constam nas fontes vigentes (`prd.md` v1.0 e `PRD_DECISOES_V1.md` v1.0).
 
 ---
 
 ## 9. Jornadas principais
 
-### 9.1. Jornada de descoberta, compra e estudo do candidato (`docs/inputs/prd.md`, Seção 10)
-1. O candidato acessa a plataforma e visualiza os concursos disponíveis.
+### 9.1. Jornada de descoberta pública, demonstração e compra (`prd.md`, Seção 10; `PRD_DECISOES_V1.md`, `DEC-06`, `DEC-09` a `DEC-13`, `DEC-21`)
+1. O visitante acessa a plataforma sem precisar fazer login e navega pelos concursos disponíveis.
 2. Seleciona o concurso de interesse (ex.: Prefeitura de Itaberaí – GO) e consulta os cargos disponíveis.
-3. Seleciona um cargo e consulta as informações do preparatório (requisitos, disciplinas, quantidade prevista de questões e preço).
-4. Cria uma conta gratuita ou faz login em uma conta existente.
-5. Realiza o pagamento do preparatório do cargo (preço inicial de R$ 19,90).
-6. Após confirmação confiável do pagamento pelo provedor, o sistema libera automaticamente o acesso ao preparatório correspondente.
-7. O candidato acessa as disciplinas do preparatório, responde questões e realiza simulados.
-8. Ao finalizar um simulado, consulta pontuação, acertos, erros, gabarito e explicações, e acompanha sua evolução no painel de desempenho *(observação: o passo 15 da Seção 10 inclui "Recebe recomendações de revisão", em conflito com a Seção 11 — ver `CONF-01`)*.
+3. Seleciona um cargo e visualiza requisitos, disciplinas, pesos previstos, quantidade de questões, preço e eventual aviso de modo Pré-Edital.
+4. Opcionalmente, testa a **demonstração gratuita de 5 questões** do cargo sem login, conferindo correção e explicação imediatas.
+5. Ao decidir comprar, cria uma conta (com **verificação obrigatória de e-mail**) ou faz login em conta existente (desconectando automaticamente eventual sessão anterior).
+6. Caso já possua acesso ativo ao cargo, o sistema bloqueia compra duplicada e direciona para o preparatório; caso contrário, conclui o pagamento via **Pix ou Cartão de crédito**.
+7. Após confirmação confiável originada do provedor de pagamento, o sistema libera automaticamente o acesso ao cargo (com validade calculada conforme `RN05`), registra a transação em "Minhas Compras" e envia confirmação/recibo por e-mail.
 
-### 9.2. Jornada de execução de simulado (`docs/inputs/prd.md`, RF06)
-1. O candidato com acesso ativo escolhe o tipo/configuração do simulado disponível.
-2. Responde uma questão por vez, podendo avançar, retornar, marcar questões para revisão e acompanhar progresso e tempo restante, com respostas salvas durante a execução.
-3. Ao finalizar, visualiza pontuação calculada, acertos, erros, gabarito comentado e registro permanente no histórico.
+### 9.2. Jornada de estudo livre, simulado cronometrado e revisão (`prd.md`, RF06–RF08; `PRD_DECISOES_V1.md`, `DEC-01` a `DEC-05`, `DEC-17` a `DEC-19`)
+1. O candidato com acesso ativo (pago ou cortesia) acessa o ambiente do cargo adquirido.
+2. Pode praticar no **Modo Estudo livre** (filtrando por disciplina e assunto, recebendo correção e explicação imediatamente), marcar favoritas, criar listas pessoais de revisão ou refazer questões no **Caderno de Erradas**.
+3. Para simular a prova, inicia um **Simulado Completo** (espelho do edital), **Simulado Personalizado** ou caderno publicado pelo admin (respeitando o limite de 1 simulado em andamento por cargo).
+4. Responde uma questão por vez com salvamento contínuo, navegação, marcação para revisão, progresso e cronômetro contínuo — mantendo gabarito e explicações 100% sigilosos durante a execução. Se sair e retornar dentro do prazo, retoma de onde parou; se o tempo zerar, o simulado finaliza automaticamente.
+5. Ao finalizar, visualiza pontuação (ponderada no Simulado Completo; simples no Personalizado), acertos, erros, gabarito comentado e explicações; o resultado fica registrado de forma imutável no histórico (exibindo selo de aviso se alguma questão tiver gabarito corrigido ou for anulada posteriormente).
+6. Acompanha sua evolução no painel de desempenho com recomendações objetivas de revisão (disciplinas e assuntos com menor aproveitamento), podendo reportar erro em qualquer questão e avaliar o preparatório (1 a 5 estrelas).
 
-### 9.3. Jornada de revisão de questões (`docs/inputs/prd.md`, RF08 — *sujeita à definição de escopo no MVP*)
-1. O candidato consulta questões marcadas como favoritas ou respondidas incorretamente.
-2. Refaz questões, consulta explicações e organiza sua lista pessoal de revisão.
-
-### 9.4. Jornada de operação administrativa (`docs/inputs/prd.md`, RF10 e Seções 12 e 14)
+### 9.3. Jornada de operação administrativa e editorial (`prd.md`, RF10 e Seções 12 e 14; `PRD_DECISOES_V1.md`, `DEC-14`, `DEC-20`, `DEC-23` e `DEC-25`)
 1. O administrador acessa a área administrativa protegida.
-2. Cadastra e atualiza concursos (incluindo banca organizadora e situação), cargos (requisitos, preço, validade), disciplinas e assuntos.
-3. Cadastra manualmente ou importa questões, identifica origem e direitos de uso, revisa enunciados, gabaritos e explicações, e aprova ou rejeita questões antes de publicá-las.
-4. Cria, configura e publica simulados.
-5. Monitora vendas, pagamentos, acessos liberados, pendências/reembolsos, usuários (podendo suspender acessos em situações justificadas) e indicadores comerciais, de uso e de qualidade.
+2. Cadastra e atualiza concursos (banca, situação, datas de edital e prova), cargos (requisitos, preço, validade, disciplinas, pesos e mínimo de questões para liberar venda) e assuntos.
+3. Alimenta o banco compartilhado cadastrando questões manualmente ou **importando em lote (JSON/CSV)** (extraídos previamente de PDFs ou produzidos com apoio editorial de IA); todas as questões entram como **`Em revisão`** (invisíveis ao candidato).
+4. Revisa enunciados, mídias (imagens no enunciado e textos-base), origem/créditos, gabarito e explicações 100% próprias, aprovando questões individualmente ou em lote para **`Publicada`** (ou marcando como `Rejeitada`/`Anulada`).
+5. Cria e publica simulados, atende questões reportadas e solicitações de remoção rápida (24h–48h), acompanha vendas/estornos, concede **acessos manuais de cortesia/teste** (com motivo e validade, sem poluir o faturamento), suspende acessos em casos justificados auditados e acompanha indicadores comerciais, de uso e de qualidade.
+
+### 9.4. Jornada de pós-venda, reembolso e privacidade (`prd.md`, RNF06; `PRD_DECISOES_V1.md`, `DEC-12` e `DEC-24`)
+1. Para dúvidas, suporte ou pedido de reembolso dentro do prazo legal (CDC — 7 dias), o candidato aciona o canal de WhatsApp ou e-mail visível no rodapé e em "Minhas Compras".
+2. Confirmado o estorno ou eventual chargeback pelo provedor de pagamento, o sistema revoga automaticamente o acesso ao cargo preservando o registro financeiro.
+3. Para exercer exclusão de dados (LGPD), o candidato aciona o botão de exclusão nas configurações da conta, confirma a ação e tem seu acesso encerrado e dados pessoais anonimizados automaticamente, mantendo anonimizados os registros financeiros obrigatórios por lei.
 
 ---
 
 ## 10. Regras de negócio de alto nível
 
-Todas as regras abaixo derivam diretamente de `docs/inputs/prd.md`:
+Todas as regras abaixo derivam diretamente de `docs/inputs/prd.md` e `docs/inputs/PRD_DECISOES_V1.md`:
 
-- **RN01 — Comercialização individual por cargo sem mensalidade:** a venda ocorre individualmente por cargo com pagamento único (preço inicial R$ 19,90), sem assinatura mensal obrigatória; cada compra libera exclusivamente o preparatório do cargo correspondente (`docs/inputs/prd.md`, Seções 2.2, 4.1 e 4.2).
-- **RN02 — Múltiplos preparatórios na mesma conta:** um mesmo usuário pode comprar diferentes preparatórios usando a mesma conta, mantendo todas as compras registradas em seu histórico (`docs/inputs/prd.md`, Seções 2.2 e 4.2).
-- **RN03 — Acesso protegido por compra válida:** usuários sem compra confirmada (ou com acesso inválido/suspenso) não podem acessar conteúdos pagos do preparatório (`docs/inputs/prd.md`, Seção 4.3, RNF03 e Seção 16 item 6).
-- **RN04 — Confirmação confiável de pagamento:** o conteúdo pago jamais pode ser liberado apenas porque o usuário retornou à página de pagamento; exige confirmação confiável originada do provedor de pagamento (`docs/inputs/prd.md`, RF04).
-- **RN05 — Validade configurável do acesso:** cada preparatório deve ter validade configurável, preferencialmente vinculada ao calendário do concurso, sendo obrigatória a definição dessa regra antes da comercialização (`docs/inputs/prd.md`, Seção 4.3 e RF10).
-- **RN06 — Veracidade e fontes oficiais do catálogo:** os dados de concursos e cargos apresentados ao candidato devem originar-se do edital ou de fontes oficiais verificadas (`docs/inputs/prd.md`, RF03).
-- **RN07 — Independência de banca organizadora:** a banca organizadora é um atributo de cada concurso, não uma restrição fixa da plataforma, permitindo suportar múltiplas bancas e eventuais mudanças de banca (`docs/inputs/prd.md`, Seções 12 e 15).
-- **RN08 — Transparência de origem e direitos das questões:** toda questão publicada deve ter origem identificada (`oficial` de prova anterior quando houver autorização de uso, `autoral` ou `gerada/adaptada com IA após revisão e validação`) e gabarito validado; questões autorais ou assistidas por IA jamais podem ser apresentadas como oficiais (`docs/inputs/prd.md`, RF05 e Seção 16 item 15).
-- **RN09 — Reutilização de questões e imutabilidade do histórico:** uma mesma questão pode ser reutilizada em diferentes simulados compatíveis com seus conteúdos; o histórico de tentativas do candidato deve ser preservado sem sobrescrever resultados anteriores (`docs/inputs/prd.md`, Seção 9 e Seção 16 item 10).
-- **RN10 — Governança de inteligência artificial:** a IA não pode inventar informações sobre provas oficiais, deve fundamentar explicações no conteúdo da disciplina, informar quando não houver segurança suficiente para responder e ter todas as questões geradas validadas antes de integrar o banco principal (`docs/inputs/prd.md`, RF09).
-- **RN11 — Suspensão administrativa justificada:** a administração pode suspender acessos de usuários apenas em situações justificadas, com registro de operações administrativas importantes (`docs/inputs/prd.md`, RF10 e RNF03).
-- **RN12 — Coleta mínima e direitos de privacidade (LGPD):** a plataforma deve coletar apenas os dados necessários, disponibilizar Política de Privacidade, Termos de Uso e informações sobre tratamento de dados, e oferecer mecanismo para solicitação de exclusão de conta (`docs/inputs/prd.md`, RNF06).
+- **RN01 — Comercialização individual por cargo sem mensalidade:** a venda ocorre individualmente por cargo com pagamento único via **Pix ou Cartão de crédito**, preço configurável por cargo (padrão inicial R$ 19,90 em Itaberaí – GO) e sem assinatura mensal obrigatória; cada compra libera exclusivamente o preparatório do cargo correspondente (`prd.md`, Seções 2.2, 4.1 e 4.2; `PRD_DECISOES_V1.md`, `DEC-09` e `DEC-10`).
+- **RN02 — Múltiplos preparatórios e bloqueio de recompra ativa:** um mesmo usuário pode comprar diferentes preparatórios na mesma conta (com histórico completo), mas é impedido de iniciar nova compra de um cargo cujo acesso já esteja ativo — só podendo recomprar após expiração ou revogação (`prd.md`, Seções 2.2 e 4.2; `PRD_DECISOES_V1.md`, `DEC-12`).
+- **RN03 — Acesso protegido por compra válida ou cortesia auditada:** visitantes acessam livremente o catálogo público e a demonstração de 5 questões por cargo sem login; conteúdos pagos do preparatório são restritos a contas verificadas com acesso ativo (compra confirmada ou cortesia manual registrada pelo administrador) e não expirado/suspenso (`prd.md`, Seção 4.3, RNF03 e Seção 16 item 6; `PRD_DECISOES_V1.md`, `DEC-06`, `DEC-14` e `DEC-21`).
+- **RN04 — Confirmação confiável de pagamento e revogação em estorno/chargeback:** o acesso pago jamais pode ser liberado apenas pelo retorno do navegador à página pós-pagamento, exigindo confirmação confiável originada do provedor; inversamente, todo estorno (incluindo direito de arrependimento CDC em 7 dias) ou chargeback confirmado pelo provedor revoga automaticamente o acesso correspondente, preservando integralmente os registros financeiros (`prd.md`, RF04; `PRD_DECISOES_V1.md`, `DEC-12`).
+- **RN05 — Validade vinculada ao calendário da prova e adiamentos:** a validade padrão do acesso é **até 30 dias após a data prevista da prova, com piso mínimo de 180 dias corridos a partir da compra** (configurável por cargo); caso a prova seja adiada ou suspensa, a validade dos acessos ativos acompanha automaticamente a nova data oficial (`prd.md`, Seção 4.3 e RF10; `PRD_DECISOES_V1.md`, `DEC-11`).
+- **RN06 — Operação pré-edital, retificações e prontidão mínima de venda:** preparatórios podem ser comercializados em modo Pré-Edital desde que exibam aviso explícito de referência anterior e garantam atualização gratuita na publicação do edital oficial ou retificações (com direito a troca de cargo ou reembolso integral se o cargo for cancelado no edital definitivo); a liberação comercial de cada cargo respeita volume mínimo configurável de questões publicadas (referência inicial: 100 questões válidas cobrindo todas as disciplinas do cargo) (`prd.md`, RF03; `PRD_DECISOES_V1.md`, `DEC-13` e `DEC-25`).
+- **RN07 — Independência de banca e acervo compartilhável:** a banca organizadora é atributo de cada concurso, e o banco de questões é desacoplado e compartilhável entre cargos e concursos (por disciplina, assunto, banca e escolaridade), com vínculo opcional a concurso/cargo específico para conhecimentos locais (`prd.md`, Seções 5, 12 e 15; `PRD_DECISOES_V1.md`, `DEC-15`).
+- **RN08 — Origem transparente, direitos autorais e ciclo editorial:** toda questão publicada possui origem identificada (`oficial` de prova pública da banca com crédito de banca/órgão/cargo/ano, `autoral` ou `IA validada`), gabarito validado e explicação 100% própria; questões autorais ou assistidas por IA jamais podem ser apresentadas como oficiais; toda questão importada ou gerada entra em estado `Em revisão` (invisível ao candidato) até aprovação humana; obras protegidas de terceiros são evitadas e conteúdos contestados estão sujeitos a remoção rápida em 24h–48h (`prd.md`, RF05 e RF09; `PRD_DECISOES_V1.md`, `DEC-20` e `DEC-23`).
+- **RN09 — Execução sigilosa de simulado, pesos do edital e histórico congelado:** durante simulados cronometrados, gabarito e explicações permanecem 100% sigilosos, o cronômetro é contínuo, o encerramento é automático ao zerar o tempo e o limite é de 1 simulado em andamento por cargo; o Simulado Completo aplica os pesos configurados das disciplinas do cargo; o histórico de tentativas jamais é sobrescrito — em caso de correção de gabarito ou anulação posterior, a nota histórica permanece congelada com aviso visual claro na revisão da tentativa antiga, enquanto novas tentativas já utilizam a versão corrigida e excluem questões anuladas (`prd.md`, RF06 e Seção 9; `PRD_DECISOES_V1.md`, `DEC-17`, `DEC-18` e `DEC-19`).
+- **RN10 — Governança de inteligência artificial:** no MVP, a IA atua exclusivamente nos bastidores editoriais (sem custo variável por aluno), não podendo inventar dados sobre provas oficiais, devendo fundamentar explicações no conteúdo da disciplina, informar incerteza quando não houver segurança suficiente e ter toda questão submetida à validação humana antes da publicação (`prd.md`, RF09; `PRD_DECISOES_V1.md`, `DEC-04` e `DEC-23`).
+- **RN11 — Proteção contra rateio de conta, verificação de e-mail e ações administrativas auditadas:** a conta exige verificação obrigatória de e-mail no cadastro e permite no máximo **1 sessão ativa simultânea** (novo login encerra a anterior); concessões manuais de cortesia (separadas das métricas financeiras) e suspensões justificadas (abuso recorrente, fraude ou violação dos Termos de Uso) exigem motivo e registro em auditoria (`prd.md`, RF01, RF10 e RNF03; `PRD_DECISOES_V1.md`, `DEC-14` e `DEC-21`).
+- **RN12 — Privacidade, coleta mínima e exclusão automatizada (LGPD):** a plataforma coleta apenas os dados necessários, disponibiliza Política de Privacidade, Termos de Uso, aviso de independência da banca e informações de tratamento de dados, e oferece exclusão de conta com anonimização automática dos dados pessoais preservando de forma anonimizada os registros financeiros exigidos por lei (`prd.md`, RNF06; `PRD_DECISOES_V1.md`, `DEC-20` e `DEC-24`).
 
 ---
 
 ## 11. Requisitos não funcionais de produto
 
-Traduzidos em termos observáveis de produto a partir de `docs/inputs/prd.md` (Cabeçalho, Seção 3.2 e Seção 7 — RNF01 a RNF06), sem impor arquitetura ou tecnologias:
+Descritos estritamente em termos observáveis de produto a partir de `docs/inputs/prd.md` (Seções 3.2 e 7) e `docs/inputs/PRD_DECISOES_V1.md` (`DEC-07`, `DEC-08`, `DEC-21`, `DEC-24` e `DEC-25`), sem impor arquitetura ou tecnologias:
 
-- **Responsividade e experiência móvel (RNF01 e Seção 3.2):** funcionamento adequado em smartphones Android, iPhones, tablets e computadores/notebooks, com navegação intuitiva, linguagem simples, elementos de fácil leitura/toque e poucas etapas até iniciar o estudo. *(A fonte cita "PWA" no cabeçalho sem detalhar requisitos de instalação ou modo offline — ver `AMB-06`.)*
-- **Desempenho percebido (RNF02):** carregamento rápido das páginas, paginação na navegação do banco de questões e carregamento progressivo de conteúdos. *(Metas quantitativas de tempo de resposta ou desempenho em rede móvel: `Não informado nas fontes`; impacto: impede verificação objetiva de desempenho sem definição posterior.)*
-- **Segurança e controle de acesso (RNF03):** proteção adequada de credenciais de acesso, controle de permissões por perfil, proteção da área administrativa, validação confiável de pagamentos, bloqueio efetivo de conteúdo pago a usuários não autorizados e registro (auditoria) de operações administrativas importantes.
-- **Capacidade de crescimento e extensibilidade de negócio (RNF04):** o produto deve suportar a adição contínua de novos concursos, novos cargos, ampliação do volume de questões e usuários, além da futura troca ou adição de provedores de pagamento e capacidades de IA sem reestruturação do negócio.
-- **Disponibilidade e confiabilidade (RNF05):** tratamento adequado de erros nas operações principais, registro de ocorrências, cópias de segurança dos dados, monitoramento de falhas e capacidade de recuperar operações interrompidas (como simulados em andamento). *(Metas de SLA/RPO/RTO: `Não informado nas fontes`; impacto: nível mínimo de disponibilidade e recuperação não está pactuado.)*
-- **Conformidade legal — LGPD (RNF06):** conformidade com a Lei Geral de Proteção de Dados, com documentos legais acessíveis, transparência no tratamento de dados, coleta mínima e mecanismo de solicitação de exclusão de conta. *(Conformidade específica com CDC — direito de arrependimento de 7 dias — `Não informado nas fontes`; ver `LAC-03`.)*
+- **Responsividade, experiência móvel e instalabilidade básica (RNF01, `DEC-07` e `DEC-25`):** operação plena em smartphones Android e iOS (a partir de **360 pixels de largura de tela**, sem quebra de layout ou rolagem horizontal indevida), tablets e computadores, com linguagem simples, botões confortáveis ao toque, poucas etapas até iniciar o estudo e suporte básico à instalação na tela inicial do celular; funcionamento estritamente conectado à internet (sem modo offline no MVP).
+- **Descoberta orgânica e compartilhamento (`DEC-08`):** páginas públicas de concursos e cargos com endereços legíveis, títulos e descrições claros para buscadores e prévia enriquecida (título, resumo e imagem) ao compartilhar links em mensageiros e redes sociais.
+- **Desempenho percebido (RNF02 e `DEC-25`):** carregamento principal rápido em conexão móvel 4G, paginação no acervo de questões e carregamento progressivo de conteúdos. *(Limites numéricos exatos de tempo de resposta por operação: `Não informado nas fontes`; impacto: deverão ser pactuados como orçamentos técnicos verificáveis no Plano Técnico e no Plano de Qualidade.)*
+- **Segurança, controle de acesso e auditoria (RNF03, `DEC-14` e `DEC-21`):** proteção adequada das credenciais, verificação obrigatória de e-mail no cadastro, limite de 1 sessão ativa simultânea por usuário, controle de acesso restrito aos perfis `Candidato` e `Administrador`, proteção da área administrativa, validação confiável de pagamentos/estornos, sigilo rigoroso do gabarito durante simulados, bloqueio efetivo de conteúdo pago a não autorizados e trilha de auditoria para operações administrativas relevantes (cortesias, suspensões, correções/anulações de gabarito e remoções autorais).
+- **Capacidade de crescimento e extensibilidade de negócio (RNF04):** suporte à inclusão contínua de novos concursos, cargos, bancas, questões e usuários, além da futura troca ou adição de provedores de pagamento e capacidades de IA sem redesenhar o negócio.
+- **Disponibilidade, confiabilidade e cópias de segurança (RNF05 e `DEC-25`):** tratamento claro de erros nas operações principais, registro de ocorrências, monitoramento de falhas, **cópia de segurança (backup) automática diária** dos dados e recuperação confiável de simulados interrompidos dentro do prazo. *(Metas formais de disponibilidade contínua e tempo máximo de restauração: `Não informado nas fontes`; impacto: a definir no Plano Técnico de acordo com a hospedagem escolhida.)*
+- **Conformidade legal — LGPD e CDC (RNF06, `DEC-12` e `DEC-24`):** conformidade com a LGPD (documentos legais acessíveis, coleta mínima e exclusão de conta com anonimização automática preservando registros financeiros obrigatórios) e respeito ao direito de arrependimento de 7 dias do Código de Defesa do Consumidor.
 
 ---
 
 ## 12. Indicadores de sucesso
 
-### 12.1. Objetivos iniciais declarados (`docs/inputs/prd.md`, Seção 2.3)
+### 12.1. Objetivos comerciais e de validação (`prd.md`, Seção 2.3; `PRD_DECISOES_V1.md`, `DEC-25`)
 
-| Indicador | Objetivo inicial na fonte | Observação sobre mensuração |
+| Indicador | Objetivo inicial nas fontes | Janela / Observação sobre mensuração |
 |---|---|---|
-| Primeiras vendas | 50 acessos | Prazo-alvo: `Não informado nas fontes` |
-| Validação comercial | 100 compradores | Prazo-alvo: `Não informado nas fontes` |
-| Conversão | Medir visitantes que compram | Meta numérica: `Não informado nas fontes` |
-| Engajamento | Simulados iniciados por comprador | Meta numérica: `Não informado nas fontes` |
-| Retenção | Usuários que retornam para estudar | Meta numérica e janela (ex.: D7/D30): `Não informado nas fontes` |
-| Satisfação | Avaliação dos candidatos | Meta numérica e mecanismo de coleta: `Não informado nas fontes` |
+| Validação de experiência pré-edital | Testes reais com candidatas (ex.: cargo de Professor via cortesia/pré-edital) | Durante a fase pré-edital (`DEC-25`); meta numérica de testadores: `Não informado nas fontes` |
+| Primeiras vendas | 50 acessos pagos | Avaliada após a publicação do edital oficial de Itaberaí – GO (`DEC-25`); prazo fixo em dias: `Não informado nas fontes` |
+| Validação comercial | 100 compradores | Avaliada após a publicação do edital oficial de Itaberaí – GO (`DEC-25`); prazo fixo em dias: `Não informado nas fontes` |
+| Conversão | Medir visitantes que compram | Meta numérica percentual: `Não informado nas fontes` (revisada após o primeiro lançamento) |
+| Engajamento | Simulados iniciados por comprador | Meta numérica: `Não informado nas fontes` (revisada após o primeiro lançamento) |
+| Retenção | Usuários que retornam para estudar | Meta numérica e janela: `Não informado nas fontes` (revisada após o primeiro lançamento) |
+| Satisfação | Nota de avaliação dos candidatos (1 a 5 estrelas) | Meta numérica média: `Não informado nas fontes`; coleta coberta no MVP por `DEC-05` |
 
-*Nota da fonte:* as metas serão revisadas após o primeiro lançamento (`docs/inputs/prd.md`, linha 82).
+*Nota:* conforme `prd.md` (linha 82), as metas numéricas serão calibradas após o primeiro lançamento, e acessos manuais de cortesia (`DEC-14`) permanecem separados dos indicadores de vendas pagas e faturamento.
 
-### 12.2. Indicadores operacionais previstos para o painel administrativo (`docs/inputs/prd.md`, Seção 14)
+### 12.2. Indicadores operacionais no painel administrativo (`prd.md`, Seção 14; `PRD_DECISOES_V1.md`, `DEC-05` e `DEC-14`)
 
-- **Comerciais:** total de usuários cadastrados, total de compradores, quantidade de vendas, faturamento bruto, ticket médio, conversão de visitantes em compradores, vendas por concurso e vendas por cargo.
-- **Utilização:** simulados iniciados, simulados finalizados, questões respondidas, média de acertos, usuários ativos e frequência de utilização.
-- **Qualidade:** questões sinalizadas, questões com gabarito corrigido, avaliações dos usuários, problemas de pagamento e erros identificados na plataforma. *(Inconsistência: não existem requisitos funcionais na fonte para os candidatos sinalizarem questões ou registrarem avaliações — ver `CONF-04`.)*
+- **Comerciais:** total de usuários cadastrados, total de compradores pagos, quantidade de vendas pagas, faturamento bruto, ticket médio, conversão de visitantes em compradores, vendas por concurso, vendas por cargo e (em indicador separado) quantidade de acessos manuais de cortesia/teste.
+- **Utilização:** simulados iniciados, simulados finalizados, questões respondidas (Modo Estudo e Simulados), média de acertos, usuários ativos e frequência de utilização.
+- **Qualidade:** questões reportadas por erro (com fila de tratamento), questões com gabarito corrigido/anulado, avaliações dos usuários (nota média e comentários), problemas de pagamento/estornos/chargebacks e erros identificados na plataforma.
 
 ---
 
 ## 13. Premissas
 
-- **P01:** Existe demanda real entre candidatos de concursos municipais de Goiás — iniciando por Itaberaí – GO — dispostos a pagar R$ 19,90 em pagamento único por um preparatório focado no cargo (`docs/inputs/prd.md`, Seções 1, 2 e 4).
-- **P02:** Os dados oficiais do concurso de Itaberaí – GO (banca organizadora definitiva, edital oficial, cargos, disciplinas, quantidades de questões e pesos) estarão disponíveis antes da publicação comercial do primeiro preparatório (`docs/inputs/prd.md`, Seção 12).
-- **P03:** Será possível montar um banco de questões relevante combinando questões de provas anteriores com uso autorizado e questões autorais/assistidas por IA revisadas antes do lançamento (`docs/inputs/prd.md`, Seções RF05 e 12).
-- **P04:** Uma estrutura organizada por Concursos → Cargos → Preparatórios com banca desacoplada permitirá expandir para outros municípios sem reescrever o produto (`docs/inputs/prd.md`, Seções 5, 12 e 18).
-- **P05:** A divulgação digital e regional será capaz de atrair visitantes qualificados para os preparatórios municipais (`docs/inputs/prd.md`, Seção 2.2).
+- **P01:** Existe demanda real entre candidatos de concursos municipais de Goiás — iniciando por Itaberaí – GO — dispostos a pagar R$ 19,90 em pagamento único (Pix ou Cartão) por um preparatório focado no cargo (`prd.md`, Seções 1, 2 e 4; `PRD_DECISOES_V1.md`, `DEC-09` e `DEC-10`).
+- **P02:** A fase pré-edital permitirá validar usabilidade e qualidade do acervo com testadores reais antes do pico de demanda comercial trazido pela publicação do edital oficial de Itaberaí – GO (`PRD_DECISOES_V1.md`, `DEC-13` e `DEC-25`).
+- **P03:** Será possível compor ao menos o volume mínimo configurável de questões válidas por cargo (referência inicial: 100 questões cobrindo todas as disciplinas) combinando provas anteriores públicas da banca (com explicações próprias) e questões autorais/IA revisadas com destaque para legislação municipal (`prd.md`, RF05 e Seção 12; `PRD_DECISOES_V1.md`, `DEC-20` e `DEC-25`).
+- **P04:** A estrutura de três níveis sobre banco compartilhado e banca desacoplada permitirá expandir para outros municípios de Goiás com baixo custo marginal de adaptação (`prd.md`, Seções 5, 12 e 18; `PRD_DECISOES_V1.md`, `DEC-15`).
+- **P05:** A divulgação digital e regional apoiada por páginas públicas otimizadas para buscadores e compartilhamento em mensageiros atrairá tráfego qualificado (`prd.md`, Seção 2.2; `PRD_DECISOES_V1.md`, `DEC-06` e `DEC-08`).
 
 ---
 
 ## 14. Riscos de negócio e produto
 
-Consolidados diretamente de `docs/inputs/prd.md` (Seção 15) com complementação dos riscos evidenciados pelas lacunas da própria fonte:
+Consolidados de `docs/inputs/prd.md` (Seção 15) e `docs/inputs/PRD_DECISOES_V1.md`:
 
-| Risco | Origem na fonte | Mitigação prevista na fonte / Observação |
+| Risco | Origem | Mitigação definida nas fontes |
 |---|---|---|
-| Mudança na banca organizadora | Seção 15 | Manter banca como atributo independente por concurso. |
-| Atraso na publicação do edital | Seção 15 | Preparar a estrutura antes da publicação do edital *(nota: a fonte não define se haverá operação pré-edital)*. |
-| Poucas questões disponíveis para o cargo | Seção 15 | Produzir questões autorais revisadas para complementar provas anteriores. |
-| Gabaritos incorretos ou desatualizados | Seção 15 | Revisão e validação prévia *(lacuna: não define efeito de correção retroativa no histórico — ver `LAC-05`)*. |
-| Custo elevado de uso de IA | Seção 15 | Limitar chamadas e reutilizar respostas geradas *(depende de definir se IA roda ao vivo ou offline — ver `CONF-01`)*. |
-| Baixa conversão de visitantes | Seção 15 | Testar preço, divulgação e experiência do usuário. |
-| Cópia indevida de conteúdo protegido por direitos autorais | Seção 15 | Verificar direitos de utilização antes de publicar questões oficiais *(lacuna operacional de critério e retirada — ver `LAC-04`)*. |
-| Fraudes ou inconsistências em pagamentos | Seção 15 e RF04 | Confirmar transações exclusivamente por comunicação confiável do provedor (não pelo retorno do navegador). |
-| Baixa adesão comercial ao produto | Seção 15 | Validar demanda em Itaberaí – GO antes de investir em expansão. |
-| Indefinição de escopo do MVP gerar atraso ou retrabalho | Análise das inconsistências (Seções 6, 11 e 16) | Resolver conflitos da Seção 19 antes de avançar para o Plano Técnico. |
+| Mudança na banca organizadora | `prd.md` Seção 15 | Manter banca como atributo independente por concurso e banco de questões compartilhado (`DEC-15`). |
+| Atraso ou retificação do edital (incluindo cancelamento de cargo) | `prd.md` Seção 15; `DEC-13` | Operar em modo Pré-Edital com aviso explícito, atualização gratuita garantida na saída/retificação do edital e troca de cargo ou reembolso integral em caso de cancelamento de cargo. |
+| Adiamento ou suspensão da data da prova | `DEC-11` | Prorrogar automaticamente a validade dos acessos ativos acompanhando a nova data oficial da prova, com piso mínimo de 180 dias. |
+| Poucas questões disponíveis para cargos ou legislação local | `prd.md` Seção 15; `DEC-20` e `DEC-25` | Complementar provas públicas com questões autorais/IA revisadas (destaque em Legislação Municipal) e exigir mínimo configurável de questões (ref. 100) para liberar vendas. |
+| Gabaritos incorretos ou desatualizados | `prd.md` Seção 15; `DEC-05`, `DEC-19` e `DEC-23` | Ciclo editorial (`Em revisão` → `Publicada`), botão de reporte de erro pelo candidato e atualização/anulação preservando histórico congelado com aviso visual. |
+| Custo elevado de uso de IA por aluno | `prd.md` Seção 15; `DEC-04` | Restringir IA no MVP exclusivamente aos bastidores editoriais (zero custo variável por aluno em tempo real). |
+| Contestações de direitos autorais (especialmente obras de terceiros em provas) | `prd.md` Seção 15; `DEC-20` | Priorizar cadernos públicos com crédito oficial e explicações 100% próprias, filtrar charges/tirinhas/textos pagos de terceiros, exibir aviso legal e operar remoção rápida (24h–48h). |
+| Fraudes, estornos ou chargebacks em pagamentos (Pix e Cartão) | `prd.md` Seção 15 e RF04; `DEC-09` e `DEC-12` | Confirmar liberações somente por comunicação confiável do provedor e revogar acesso automaticamente em estorno ou chargeback. |
+| Compartilhamento indevido de logins (rateio em grupos locais) | `DEC-21` | Limitar a 1 sessão ativa simultânea por conta e aplicar suspensão justificada auditada em casos de abuso recorrente. |
+| Baixa conversão ou baixa adesão comercial | `prd.md` Seção 15; `DEC-06` e `DEC-25` | Oferecer catálogo público + 5 questões gratuitas sem login, validar experiência com testadores reais no pré-edital e validar demanda em Itaberaí antes de expandir. |
+| Concentração de escopo na entrega única completa | `DEC-26` (análise de produto) | Mitigar no `DEVELOPMENT_PLAN.md` decompondo a construção interna em incrementos ordenados e verificáveis antes da liberação externa única (ver Seção 22). |
 
 ---
 
 ## 15. Dependências de negócio
 
-Conforme `docs/inputs/prd.md` (Seção 12 — passos 1 a 12, RF04 e RNF06):
+Conforme `docs/inputs/prd.md` (Seção 12, RF04 e RNF06) e `docs/inputs/PRD_DECISOES_V1.md`:
 
-- **D01 — Confirmação da banca e obtenção do edital oficial de Itaberaí – GO:** indispensáveis para mapear cargos, disciplinas, quantidades de questões e pesos reais.
-- **D02 — Levantamento de provas anteriores e verificação de autorização de uso:** necessário para compor o acervo oficial sem risco autoral.
-- **D03 — Produção e revisão humana de questões autorais, gabaritos e explicações:** necessário para cobrir lacunas de provas anteriores e validar qualquer questão assistida por IA.
-- **D04 — Definição da política comercial pendente:** regra exata de validade do acesso (exigida pela Seção 4.3 antes da comercialização), definição de meios de pagamento iniciais e política de reembolso.
-- **D05 — Contratação/habilitação de provedor de pagamento:** necessário para processar compras por Pix (e cartão, caso incluído) e confirmar transações automaticamente.
-- **D06 — Elaboração e publicação dos documentos legais (LGPD):** Política de Privacidade, Termos de Uso e orientações de tratamento/exclusão de dados.
-- **D07 — Estratégia de divulgação digital e regional:** necessária para gerar tráfego inicial para o concurso de Itaberaí – GO.
-- **D08 — Enquadramento fiscal e suporte ao comprador:** `Não informado nas fontes` *(impacto: operação comercial real depende de definição fiscal/recibo e canal de atendimento ao cliente)*.
+- **D01 — Levantamento de referência pré-edital e, posteriormente, confirmação da banca e do edital oficial de Itaberaí – GO:** necessários para configurar cargos, disciplinas, quantidades de questões e pesos (com atualização gratuita pós-edital).
+- **D02 — Levantamento de provas anteriores públicas e produção/revisão editorial do acervo inicial:** montar e aprovar o mínimo configurável de questões por cargo (referência inicial: 100 questões válidas por cargo), com explicações 100% próprias e filtro contra obras protegidas de terceiros, preparando arquivos estruturados (JSON/CSV) para importação no painel.
+- **D03 — Contratação/habilitação de provedor de pagamento com suporte a Pix e Cartão de crédito:** necessário para cobrança, confirmação confiável de pagamentos e notificações de estorno/chargeback.
+- **D04 — Definição contábil/fiscal externa antes da abertura comercial aberta (`DEC-24`):** alinhamento externo com contador sobre enquadramento fiscal (ME/Simples ou equivalente) e eventual rotina externa de emissão de NFS-e (fora do código do MVP).
+- **D05 — Elaboração e publicação dos documentos legais:** Política de Privacidade, Termos de Uso (incluindo regras de pré-edital, validade, reembolso CDC 7 dias, sessão única e aviso legal de independência das bancas).
+- **D06 — Definição dos canais operacionais de suporte e contestação autoral:** número de WhatsApp e endereço de e-mail oficiais para atendimento ao candidato e recebimento de pedidos de reembolso ou remoção rápida (24h–48h).
+- **D07 — Recrutamento de testadores iniciais (pré-edital) e estratégia de divulgação regional (pós-edital):** validação inicial com candidatas reais (ex.: Professor) seguida de divulgação digital/regional em Itaberaí – GO.
 
 ---
 
 ## 16. Entregáveis esperados
 
-Para a primeira entrega comercial (sujeita ao fechamento das pendências de escopo da Seção 19):
+Para a primeira entrega comercial completa (MVP — entrega única, conforme `DEC-26`):
 
-1. **Vitrine de concursos e cargos:** página inicial, catálogo de concursos, listagem de cargos e página de apresentação do preparatório com dados verificados do edital e preço.
-2. **Gestão de contas de candidatos:** cadastro, login, logout, recuperação de senha, edição básica de dados e histórico de compras.
-3. **Fluxo de compra e liberação automática por cargo:** pagamento integrado com confirmação confiável, registro de transação, liberação restrita ao cargo comprado e controle de validade do acesso.
-4. **Ambiente de questões e simulados:** banco de questões organizado por disciplina/assunto com origem identificada e gabarito validado, simulados cronometrados com salvamento durante a execução, correção automática, gabarito comentado e histórico persistente.
-5. **Painel básico de desempenho:** resumo de resultados, aproveitamento e histórico de simulados do candidato.
-6. **Painel administrativo:** módulos de gestão de concursos, cargos, disciplinas/assuntos, questões (incluindo importação e aprovação), simulados, vendas, usuários e acompanhamento de indicadores.
-7. **Conformidade legal e conteúdo inicial de Itaberaí – GO:** documentos LGPD publicados e primeiros preparatórios de Itaberaí configurados, revisados e testados ponta a ponta.
+1. **Vitrine pública e demonstração sem login:** página inicial, catálogo de concursos/cargos com disciplinas, pesos, preço e eventual aviso pré-edital, páginas otimizadas para busca/compartilhamento social e demonstração interativa de 5 questões gratuitas por cargo.
+2. **Gestão de contas, segurança e LGPD:** cadastro com verificação obrigatória de e-mail, login com 1 sessão ativa simultânea, recuperação de senha, edição de dados básicos, histórico/recibos de compras e exclusão de conta com anonimização automática.
+3. **Fluxo comercial Pix + Cartão e ciclo de vida de acesso:** checkout com confirmação confiável do provedor, liberação automática restrita ao cargo, bloqueio de recompra ativa, validade automática (30 dias após prova / piso 180 dias + prorrogação por adiamento) e revogação automática em estorno/chargeback.
+4. **Ambiente completo de estudo, simulados e revisão:** banco compartilhado de questões (4/5 alternativas, Certo/Errado, formatação básica, imagem no enunciado e texto-base compartilhado), Modo Estudo livre, Simulado Completo (nota ponderada), Simulado Personalizado e cadernos publicados (gabarito sigiloso, cronômetro contínuo, auto-finalização e limite de 1 simulado ativo por cargo) e Revisão completa (favoritas, Caderno de Erradas e listas pessoais).
+5. **Painel de desempenho e feedback de qualidade:** métricas individuais, evolução, histórico imutável com selos de correção/anulação, recomendações de revisão por regras, botão de reportar erro em questão e avaliação de 1 a 5 estrelas.
+6. **Painel administrativo e curadoria editorial:** módulos de concursos, cargos (com pesos e trava de mínimo de questões), disciplinas/assuntos, questões (manual, importação em lote JSON/CSV, ciclo editorial `Em revisão` → `Publicada`/`Rejeitada`/`Anulada` e remoção rápida), simulados, vendas/estornos, concessão manual de acesso cortesia/teste (separado do faturamento), suspensão justificada auditada e indicadores comerciais, de uso e de qualidade.
+7. **Conformidade legal, suporte e conteúdo inicial de Itaberaí – GO:** documentos legais publicados, links de WhatsApp/e-mail de suporte ativos, backup automático diário configurado e primeiros preparatórios de Itaberaí – GO (incluindo cargo de validação pré-edital) populados, revisados e testados ponta a ponta.
 
 ---
 
 ## 17. Priorização incremental
 
-Diferenciando claramente a **primeira entrega declarada na fonte** (`docs/inputs/prd.md`, Seção 11) de um **fatiamento incremental recomendado** *(sugestão de produto sujeita à validação humana — não aprovada ainda)*:
+Diferenciando claramente a **primeira entrega aprovada pelo dono do produto** (`DEC-26`), a **recomendação de sequenciamento interno de construção** e as **fases futuras** (`prd.md`, Seções 11 e 13):
 
-- **Primeira entrega declarada (MVP da fonte — Seção 11):** contempla vitrine, cadastro/login, pagamento com liberação automática, banco de questões, simulados cronometrados, correção, gabarito comentado, histórico, painel básico de desempenho, controle de acesso por cargo e painel administrativo completo.
-- **Fatiamento sugerido para reduzir risco *(recomendação pendente de validação)*:**
-  - **Fatia 1 — Núcleo de estudo e curadoria administrativa:** cadastro/login, catálogo de concursos/cargos, painel administrativo básico (concursos, cargos, disciplinas, questões com origem/validação), prática de questões e simulado cronometrado básico + painel básico de desempenho.
-  - **Fatia 2 — Comercialização e operação (completa o MVP comercial):** integração de pagamento com confirmação confiável, liberação automática e validade de acesso, demonstração gratuita (se aprovada), gestão de vendas/reembolsos, páginas LGPD e indicadores administrativos.
-- **Evoluções futuras previstas na fonte (`docs/inputs/prd.md`, Seções 11 e 13):**
-  - **Fase 2 — Expansão regional e aprofundamento:** novos municípios de Goiás, novas bancas, melhoria do painel de desempenho, recursos de revisão/recomendações personalizadas e análise avançada do perfil da banca.
-  - **Fase 3 — Consolidação:** concursos estaduais e federais, professor com IA, plano de estudos automático, ranking, gamificação, notificações e eventual aplicativo nativo.
+- **Primeira entrega comercial aprovada (MVP — entrega única externa, `DEC-26`):** entrega integral de todos os 8 blocos da Seção 7 antes da liberação aos primeiros testadores.
+- **Sequenciamento interno recomendado para a etapa de Roadmap (`DEVELOPMENT_PLAN.md`, sem alterar o lançamento único decidido):** embora a liberação aos usuários ocorra apenas com o MVP completo, recomenda-se organizar a construção interna em incrementos testáveis para reduzir risco de integração:
+  1. Fundações de conta (verificação de e-mail, sessão única, LGPD), catálogo público e painel administrativo de cadastros/acervo (importação JSON/CSV + ciclo editorial).
+  2. Experiência de estudo (demonstração gratuita, Modo Estudo livre, Simulados Completo/Personalizado com pesos/cronômetro contínuo, Revisão completa RF08, desempenho e reporte/avaliação).
+  3. Fluxo financeiro e operação (Pix + Cartão, confirmação confiável, validade/adiamentos, bloqueio de recompra, revogação em estorno/chargeback, cortesia manual, indicadores e backups).
+- **Evoluções futuras (`prd.md`, Seções 11 e 13; `PRD_DECISOES_V1.md`):**
+  - **Fase 2 — Expansão regional e produtividade operacional:** novos municípios de Goiás, novas bancas, upload direto de PDF no painel admin com extração assistida, perfis administrativos intermediários (`Editor/Revisor`, `Suporte`), imagens nas alternativas, recomendações personalizadas avançadas e análise avançada do perfil da banca.
+  - **Fase 3 — Consolidação:** concursos estaduais e federais, Professor com IA, plano de estudos automático, ranking de candidatos, gamificação, notificações e eventual aplicativo nativo.
 
 ---
 
 ## 18. Critérios gerais de aceite e homologação
 
-Consolidados a partir de `docs/inputs/prd.md` (Seção 16) e reescritos de forma observável e verificável sem adicionar regras externas à fonte:
+Critérios observáveis e verificáveis consolidados de `docs/inputs/prd.md` (Seção 16) e `docs/inputs/PRD_DECISOES_V1.md` (`DEC-01` a `DEC-26`):
 
-1. **Cadastro e autenticação:** um candidato consegue criar conta (nome, e-mail e senha), entrar, sair, recuperar a senha e editar seus dados básicos.
-2. **Navegação de catálogo e preparatório:** um usuário consegue visualizar concursos cadastrados, listar os cargos de um concurso e consultar as informações e o preço do preparatório selecionado.
-3. **Compra e liberação confiável:** um candidato consegue concluir a compra de um preparatório; o acesso ao cargo correspondente é liberado automaticamente **somente** após confirmação confiável do provedor de pagamento (nunca apenas pelo retorno à tela de pagamento) e a compra passa a constar em seu histórico.
-4. **Proteção de acesso por cargo e validade:** um usuário sem compra confirmada (ou com acesso expirado/suspenso) é impedido de acessar o conteúdo protegido do preparatório; a compra de um cargo libera exclusivamente aquele cargo, permitindo comprar cargos adicionais na mesma conta.
-5. **Resolução de questões e simulado cronometrado:** um candidato com acesso ativo consegue responder questões, iniciar e finalizar um simulado cronometrado (com salvamento das respostas durante a execução), visualizar a pontuação calculada corretamente, acertos, erros, gabarito e explicações.
-6. **Persistência de histórico e desempenho:** após sair da conta e autenticar-se novamente, o candidato continua visualizando seu histórico de simulados sem sobrescrita de tentativas anteriores e seu painel de desempenho exibe totais e percentuais coerentes com as respostas registradas.
-7. **Operação administrativa e integridade editorial:** um administrador autenticado consegue cadastrar, editar e ativar/desativar concursos, cargos, disciplinas/assuntos, questões e simulados, consultar vendas/acessos e suspender acessos; usuários comuns não conseguem acessar a área administrativa; toda questão publicada exibe origem identificada e possui gabarito validado.
-8. **Uso em dispositivos móveis e tratamento de falhas:** as telas principais (catálogo, compra, questões, simulado e desempenho) operam sem quebra de layout ou perda de funcionalidade em smartphones Android/iOS e desktops, apresentando mensagens claras em falhas nas operações principais.
-9. **Conformidade LGPD básica:** Política de Privacidade, Termos de Uso, informações de tratamento de dados e mecanismo para solicitação de exclusão de conta estão acessíveis na plataforma.
-
-*(Nota: critérios adicionais ligados à demonstração gratuita, revisão/favoritas, pesos na pontuação, IA, reembolso e sinalização de erros dependem das definições humanas da Seção 19.)*
+1. **Catálogo público, descoberta e demonstração sem login:** um visitante sem conta consegue navegar por concursos, cargos, disciplinas, pesos, preço e eventual aviso de modo Pré-Edital, e consegue responder a **5 questões gratuitas de demonstração** por cargo visualizando gabarito e explicação imediatamente; as páginas públicas exibem títulos, descrições e prévia válida para compartilhamento em mensageiros/redes sociais.
+2. **Cadastro verificado, sessão única e exclusão LGPD:** um candidato consegue criar conta (nome, e-mail e senha), só acessa a área autenticada/compra após **confirmar o e-mail**, consegue entrar, sair, recuperar senha e editar dados básicos; ao fazer login em um segundo dispositivo, a sessão anterior é desconectada automaticamente; ao acionar a exclusão de conta (LGPD), o acesso é encerrado e os dados pessoais são anonimizados preservando de forma anonimizada eventuais registros financeiros.
+3. **Compra (Pix e Cartão), liberação confiável e bloqueio de recompra:** um candidato verificado consegue comprar um preparatório via **Pix ou Cartão de crédito**; o acesso ao cargo é liberado automaticamente **somente** após confirmação confiável do provedor de pagamento (nunca pelo mero retorno do navegador), constando com recibo em "Minhas Compras" e por e-mail; tentativas de recomprar um cargo com acesso ativo são bloqueadas com redirecionamento ao preparatório.
+4. **Validade, adiamento, reembolso e revogação automática:** o acesso liberado calcula corretamente a expiração (**30 dias após a data da prova com piso mínimo de 180 dias da compra**); ao alterar a data da prova para mais tarde (adiamento), a validade dos acessos ativos acompanha automaticamente; usuários sem acesso ativo ou com acesso expirado/suspenso ficam bloqueados de acessar o conteúdo pago; a confirmação de **estorno ou chargeback** pelo provedor revoga automaticamente o acesso mantendo o registro financeiro intacto.
+5. **Acervo, formatos, origem e ciclo editorial:** questões suportam múltipla escolha (4 ou 5 alternativas), Certo/Errado, formatação básica, imagem no enunciado e texto-base compartilhado, podendo ser reutilizadas entre cargos/concursos; questões importadas em lote (JSON/CSV) entram em estado **`Em revisão`** e permanecem invisíveis aos candidatos até aprovação do administrador; toda questão publicada exibe origem identificada (`oficial` com referência da prova, `autoral` ou `IA validada`), gabarito validado e explicação própria; cargos abaixo do volume mínimo configurável de questões válidas (ref. 100) não são liberados para venda sem atender ao critério.
+6. **Modo Estudo livre e Revisão completa (RF08):** um candidato com acesso ativo consegue responder questões avulsas por disciplina/assunto com correção e explicação imediatas, marcar/desmarcar favoritas, consultar e refazer questões no Caderno de Erradas e criar/gerenciar listas pessoais de revisão, tudo persistido entre sessões.
+7. **Simulados cronometrados, sigilo, pesos e histórico congelado:** um candidato com acesso ativo consegue iniciar **Simulado Completo** (com nota ponderada pelos pesos das disciplinas), **Simulado Personalizado** (com filtros) ou caderno publicado pelo admin; durante a execução o gabarito e explicações permanecem 100% inacessíveis, as respostas são salvas continuamente, não é permitido abrir um segundo simulado simultâneo no mesmo cargo, o cronômetro corre continuamente ao fechar/reabrir a tela e o simulado finaliza automaticamente quando o tempo zera; ao corrigir gabarito ou anular questão já respondida, tentativas anteriores mantêm a pontuação original congelada com selo/aviso claro e novas tentativas usam o gabarito atualizado (excluindo anuladas).
+8. **Desempenho, recomendações por regras e qualidade:** após sair e entrar novamente, o candidato visualiza histórico de simulados e painel de desempenho coerentes (totais, percentuais por disciplina/assunto, evolução e indicação das disciplinas/assuntos com menor aproveitamento), consegue **reportar erro em questão** e **avaliar o preparatório (1 a 5 estrelas)**, refletindo ambos no painel administrativo.
+9. **Painel administrativo, cortesia auditada e permissões:** usuários comuns são bloqueados de acessar a área administrativa; o administrador consegue gerenciar concursos, cargos, disciplinas/pesos, questões (manual, importação JSON/CSV, aprovação, correção/anulação e remoção rápida), simulados, vendas/estornos, **conceder acesso manual de cortesia/teste** (registrado em auditoria e excluído do faturamento comercial) e suspender acessos com justificativa auditada.
+10. **Experiência móvel, confiabilidade, suporte e conformidade legal:** todas as jornadas principais operam sem quebra de layout ou rolagem horizontal indevida em smartphones a partir de **360 pixels de largura** e em desktops, oferecem instalação básica na tela inicial, apresentam mensagens claras em falhas nas operações principais, contam com **backup automático diário** e monitoramento de erros, e exibem de forma acessível Política de Privacidade, Termos de Uso, aviso de independência das bancas e canais de suporte (WhatsApp e e-mail).
 
 ---
 
 ## 19. Pontos para validação humana
 
-Esta seção registra de forma transparente as **inconsistências internas**, **ambiguidades**, **lacunas** e **hipóteses** presentes em `docs/inputs/prd.md` (v1.0), que precisam ser decididas pelo dono do produto.
+Esta seção consolida o estado atual de ambiguidades, lacunas, hipóteses e perguntas abertas após a incorporação de `docs/inputs/PRD_DECISOES_V1.md` (v1.0). Todos os conflitos internos (`CONF-01`–`CONF-06`), ambiguidades estruturais (`AMB-01`–`AMB-07`) e lacunas bloqueantes (`LAC-01`–`LAC-12`) levantados na versão 2.0 foram resolvidos pelas decisões `DEC-01` a `DEC-26`.
 
-### 19.1. Conflitos e inconsistências internas identificados na fonte
-- **CONF-01 — Papel da IA e de recomendações de revisão na primeira entrega:** a Seção 1.3 (Proposta de valor), Seção 4.3 (Acesso pago: *"Recomendações de revisão"*), RF09 (explicação de questões, análise de desempenho, perfil da banca e geração de questões) e Seção 10 (passo 15: *"Recebe recomendações de revisão"*) tratam IA e recomendações como parte do fluxo principal; porém a Seção 11 (MVP) move *"Professor com IA"*, *"Recomendações personalizadas"* e *"Análise avançada do perfil da banca"* para **Funcionalidades posteriores**, sem esclarecer se explicações geradas por IA, geração de questões no admin ou recomendações simples entram no MVP.
-- **CONF-02 — Revisão de questões (RF08) ausente do recorte do MVP:** RF08 especifica favoritas, questões respondidas incorretamente, refazer questões e lista pessoal de revisão (e a Seção 9 prevê `favorites`), mas a Seção 11 não inclui RF08 nem em *"Funcionalidades obrigatórias"* nem em *"Funcionalidades posteriores"*.
-- **CONF-03 — Demonstração gratuita de questões sem cobertura funcional nem de aceite:** a Seção 4.3 inclui *"Visualização de uma demonstração de questões"* no acesso gratuito, mas RF02, RF03, o Fluxo principal (Seção 10), o MVP (Seção 11) e os Critérios de aceite (Seção 16) não mencionam nem definem como essa demonstração funciona (quantas questões, com ou sem login, se mostra gabarito/explicação).
-- **CONF-04 — Indicadores de "questões sinalizadas" e "avaliações dos usuários" sem requisito funcional correspondente:** as Seções 2.3 e 14 exigem acompanhar avaliações dos candidatos e questões sinalizadas no painel administrativo, mas nenhum requisito funcional (RF01–RF10) prevê formulários ou ações para o candidato reportar erro em questão ou avaliar o preparatório.
-- **CONF-05 — Pesos de disciplinas citados no lançamento, mas ausentes no modelo de cargo e simulado:** a Seção 12 (passo 5) exige levantar *"quantidade de questões e os pesos"* do edital de Itaberaí, mas RF03 não lista pesos na exibição do cargo e RF06 não especifica se a pontuação do simulado é simples ou ponderada por pesos.
-- **CONF-06 — Resolução de questões avulsas vs. apenas simulados:** a Seção 10 (passo 12: *"Realiza questões e simulados"*) e a Seção 16 (item 7: *"responder questões"* separado do item 8: *"finalizar um simulado"*) sugerem um modo de responder questões fora de simulado (treino livre), mas RF05 descreve apenas organização do banco e RF06 detalha apenas simulados (sem especificar um modo de treino com gabarito imediato).
+### 19.1. Ambiguidades
+- **Nenhuma ambiguidade estrutural bloqueante pendente** nas fontes verificadas (`prd.md` v1.0 + `PRD_DECISOES_V1.md` v1.0). Todas as ambiguidades anteriores (`AMB-01`–`AMB-07`) e conflitos de fronteira do MVP (`CONF-01`–`CONF-06`) foram formalmente resolvidos em `PRD_DECISOES_V1.md`.
+- *Atenção residual de escopo (não bloqueante):* a escolha por **entrega única completa** (`DEC-26`) somada à ampliação do MVP (Modo Estudo, Simulados Completo/Personalizado com pesos, RF08 completo, Pix + Cartão, reporte/avaliação, importação JSON/CSV com ciclo editorial, cortesia manual e anonimização LGPD) torna a primeira entrega densa — recomenda-se acompanhar o tamanho no Roadmap (`DEVELOPMENT_PLAN.md`) para evitar atraso em relação ao edital de Itaberaí – GO.
 
-### 19.2. Ambiguidades
-- **AMB-01 — Acesso ao catálogo antes do login:** a Seção 4.3 agrupa *"Cadastro e autenticação"* com *"Visualização dos concursos/cargos"* no acesso gratuito, enquanto o Fluxo principal (Seção 10) permite navegar por concursos, cargos e detalhes do preparatório antes de criar conta (passo 7). Precisa confirmar se o catálogo e a demonstração são públicos sem login.
-- **AMB-02 — Quais formatos de simulado entram no MVP:** RF06 lista 6 formatos (completo, disciplina, assunto, personalizado, aleatório e provas anteriores) + 5 filtros configuráveis, enquanto a Seção 11 resume o MVP em *"Simulados cronometrados"*. Precisa confirmar quais formatos são obrigatórios na primeira entrega.
-- **AMB-03 — Preço fixo de R$ 19,90 ou variável por cargo:** a fonte alterna entre *"a partir de R$ 19,90"* / *"preço inicial de R$ 19,90"* / admin *"Definir preço"* (Cabeçalho, Seções 2.2, 4.1, RF10) e menções diretas a *"R$ 19,90"* (Seções 10 e 18). Precisa confirmar se todos os cargos de Itaberaí terão o mesmo preço no lançamento.
-- **AMB-04 — Meios de pagamento na primeira entrega:** RF04 exige Pix e menciona *"Pagamento por cartão, se disponibilizado pelo provedor"*. Precisa confirmar se cartão entra obrigatoriamente na primeira entrega ou se o lançamento iniciará apenas com Pix.
-- **AMB-05 — Exibição de gabarito durante o simulado e tempo expirado:** RF06 determina apresentar gabarito e explicações *"Ao finalizar"*, mas não explicita a regra de sigilo durante a execução nem o comportamento exato quando o tempo cronometrado expira (finalização automática com respostas salvas ou bloqueio).
-- **AMB-06 — Escopo do termo "PWA" no cabeçalho:** o cabeçalho cita *"Plataforma web responsiva (PWA)"*, mas RNF01 trata apenas de responsividade em diferentes dispositivos. Não está claro se exige instalabilidade no celular e/ou modo offline no MVP.
-- **AMB-07 — Reutilização de questões entre concursos/cargos:** RF05 organiza questões por *"Concurso, Cargo, Banca, Disciplina, Assunto..."*, enquanto a Seção 9 afirma que uma mesma questão deve poder ser reutilizada em diferentes simulados compatíveis. Falta definir se uma questão pertence a um único concurso/cargo ou pode ser compartilhada entre múltiplos cargos e municípios.
+### 19.2. Lacunas (`Não informado nas fontes`)
+As lacunas abaixo **não bloqueiam o Plano Técnico**, mas precisam de preenchimento operacional antes da abertura comercial aberta:
 
-### 19.3. Lacunas (`Não informado nas fontes`)
-- **LAC-01 — Regra de validade do acesso (exigência explícita da própria fonte):** `Não informado nas fontes` (a Seção 4.3 declara que *"deverá ser definida antes da comercialização"*), incluindo comportamento em caso de **adiamento ou suspensão da prova**. *Impacto:* bloqueia desenho comercial, comunicação ao comprador e controle de expiração.
-- **LAC-02 — Regra para tentativa de recompra de cargo já ativo:** `Não informado nas fontes`. *Impacto:* risco de cobrança duplicada e pedidos de estorno.
-- **LAC-03 — Política de reembolso (CDC Art. 49) e revogação de acesso em estornos/chargebacks:** `Não informado nas fontes` (RF10 cita apenas *"Consultar pedidos pendentes e reembolsos"*). *Impacto:* alto risco jurídico e operacional na abertura comercial.
-- **LAC-04 — Critério prático de direitos autorais para provas anteriores e obras de terceiros:** `Não informado nas fontes` como será obtida/comprovada a autorização de uso de provas anteriores citada em RF05, como tratar textos/charges de terceiros em questões de interpretação e qual o processo de retirada se houver contestação. *Impacto:* risco jurídico e possível travamento na montagem do banco de Itaberaí.
-- **LAC-05 — Impacto da correção de gabarito ou anulação de questão sobre tentativas já concluídas:** `Não informado nas fontes`. *Impacto:* conflito potencial entre RF10 (*"Corrigir gabaritos"*) e Seção 9 (*"sem sobrescrever resultados anteriores"*), afetando a confiabilidade do painel de desempenho.
-- **LAC-06 — Formatos e recursos multimídia das questões:** `Não informado nas fontes` se as questões terão 4 ou 5 alternativas, suporte a Certo/Errado, imagens no enunciado/alternativas, textos-base compartilhados ou formatação rica. *Impacto:* risco de incompatibilidade com provas reais (ex.: gráficos, tabelas, tirinhas, interpretação de texto).
-- **LAC-07 — Controle contra compartilhamento de contas:** `Não informado nas fontes` se há limite de dispositivos/sessões simultâneas ou critério objetivo para a suspensão justificada prevista em RF10. *Impacto:* vulnerabilidade comercial a rateio de logins em grupos locais.
-- **LAC-08 — Perfis administrativos além de `Administrador`:** `Não informado nas fontes` se existe perfil separado para revisor/editor de conteúdo. *Impacto:* influencia controle de permissões (RNF03).
-- **LAC-09 — Metas quantitativas de KPIs, prazos e volume mínimo de questões por cargo:** `Não informado nas fontes` o horizonte temporal das metas de 50/100 vendas, metas numéricas de conversão/engajamento/retenção/satisfação e a quantidade mínima de questões necessária para lançar cada cargo de Itaberaí. *Impacto:* dificulta medir sucesso e definir prontidão de lançamento.
-- **LAC-10 — Enquadramento fiscal, suporte pós-venda e fluxo operacional de exclusão LGPD:** `Não informado nas fontes` (canal/SLA de suporte, emissão de comprovante/NFS-e e tratamento de dados transacionais/respostas ao excluir a conta). *Impacto:* pendências obrigatórias antes da operação comercial aberta.
-- **LAC-11 — Descoberta orgânica e compartilhamento (SEO / Open Graph):** `Não informado nas fontes` se páginas públicas de concursos/cargos precisam ser otimizadas para busca orgânica e compartilhamento em mensageiros/redes sociais. *Impacto:* afeta diretamente a estratégia de aquisição regional prevista na Seção 2.2.
-- **LAC-12 — Critérios de importação em lote no painel administrativo:** `Não informado nas fontes` o formato esperado para *"Importar questões"* (RF10) e se há fluxo formal de revisão/status editorial antes de publicar. *Impacto:* afeta a meta de *"automatizar o máximo possível da administração dos conteúdos"* (Seção 2.1).
+- **LAC-OP-01 — Parâmetros numéricos de metas pós-edital e janela temporal (`prd.md`, Seção 2.3; `DEC-25`):** `Não informado nas fontes` o prazo fixo (em dias/meses pós-edital) para alcançar 50 acessos e 100 compradores, bem como metas numéricas de conversão, engajamento, retenção, satisfação e quantidade de testadores no pré-edital. *Impacto:* impede julgar sucesso quantitativo além do volume bruto de vendas até que sejam calibrados após o lançamento inicial.
+- **LAC-OP-02 — Limites quantitativos de desempenho e disponibilidade (`prd.md`, RNF02 e RNF05; `DEC-25`):** `Não informado nas fontes` o tempo máximo numérico de carregamento por tela em 4G e as metas formais de disponibilidade contínua e tempo máximo de restauração de backups. *Impacto:* deverão ser traduzidos em orçamentos objetivos no Plano Técnico (`P-03`) e no Plano de Qualidade (`P-05`).
+- **LAC-OP-03 — Enquadramento contábil/fiscal externo e rotina de emissão de nota fiscal (`DEC-24`):** `Não informado nas fontes` (decidido explicitamente como pendência externa fora do código do MVP). *Impacto:* obrigatório resolver com contador antes de abrir vendas comerciais amplas.
+- **LAC-OP-04 — Dados oficiais finais do concurso de Itaberaí – GO e canais definitivos de atendimento (`prd.md`, Seção 12; `DEC-24`):** `Não informado nas fontes` a banca definitiva, o edital oficial, a lista final de cargos/pesos, o número oficial de WhatsApp e o e-mail de suporte/contestação. *Impacto:* dependências operacionais para configurar o preparatório final e os textos legais.
 
-### 19.4. Hipóteses
-- **HIP-01:** Candidatos a concursos municipais de Goiás aceitam pagar R$ 19,90 em pagamento único por um preparatório focado no cargo.
-- **HIP-02:** O concurso da Prefeitura de Itaberaí – GO terá demanda suficiente para validar comercialmente a plataforma (50 acessos iniciais / 100 compradores).
-- **HIP-03:** A combinação de questões de provas anteriores autorizadas e questões autorais/revisadas será percebida como suficientemente valiosa para converter e reter candidatos estudando pelo celular.
-- **HIP-04:** O mesmo modelo de preparatórios individuais por cargo escalará para outros municípios de Goiás com baixo custo marginal de adaptação.
+### 19.3. Hipóteses
+- **HIP-01:** Candidatos a concursos municipais de Goiás aceitam pagar R$ 19,90 em pagamento único (Pix ou Cartão) por um preparatório focado no cargo.
+- **HIP-02:** A demonstração gratuita de 5 questões sem login aumentará a confiança e a conversão do tráfego regional (buscadores, WhatsApp e redes sociais).
+- **HIP-03:** A validação prática no modo Pré-Edital com testadores reais (ex.: candidatas ao cargo de Professor) permitirá refinar a experiência antes do pico de demanda pós-edital em Itaberaí – GO.
+- **HIP-04:** A combinação de maioria de questões de provas anteriores públicas (com explicações próprias) + questões autorais/IA com foco em Legislação Municipal será percebida como diferencial forte frente a plataformas genéricas.
+- **HIP-05:** O banco compartilhado e a arquitetura desacoplada por banca permitirão escalar para novos municípios de Goiás com baixo custo marginal.
 
-### 19.5. Perguntas abertas para decisão humana (antes de avançar ao Plano Técnico)
-1. **Regra de validade do acesso (`LAC-01`):** qual será a validade padrão do preparatório (ex.: dias após a data da prova, prazo mínimo fixo ou ambos) e o que acontece se a prova de Itaberaí for adiada?
-2. **Modos de estudo e simulados no MVP (`CONF-06` e `AMB-02`):** o MVP deve ter um **Modo Estudo** (questões avulsas com feedback imediato) separado do **Modo Simulado**, e quais dos 6 formatos de simulado do RF06 entram na primeira entrega?
-3. **Revisão de questões e sinais de qualidade no MVP (`CONF-02` e `CONF-04`):** favoritas/erros/lista pessoal (RF08), botão de sinalizar/reportar erro em questão e avaliação do preparatório entram no MVP ou ficam para uma etapa posterior?
-4. **Papel da IA na primeira entrega (`CONF-01`):** na primeira entrega, a IA será usada apenas internamente na preparação/revisão de explicações e questões (sem custo por aluno) ou também haverá recurso de IA voltado diretamente ao candidato?
-5. **Demonstração gratuita e acesso público (`CONF-03` e `AMB-01`):** o catálogo de concursos/cargos e a demonstração de questões serão acessíveis sem cadastro? Quantas questões de demonstração devem ser liberadas?
-6. **Meios de pagamento, preço e reembolso (`AMB-03`, `AMB-04`, `LAC-02`, `LAC-03`):** o lançamento terá preço único de R$ 19,90 para todos os cargos, começará só com Pix ou Pix + cartão, bloqueará compra duplicada de cargo ativo e revogará automaticamente o acesso em reembolso (CDC 7 dias)?
-7. **Conteúdo, direitos autorais e diferenciação (`CONF-05`, `LAC-04`, `LAC-05`, `LAC-06`, `AMB-07`):**
-   - As questões precisam suportar imagens, textos-base compartilhados e 4/5 alternativas (ou Certo/Errado)?
-   - A pontuação dos simulados precisa considerar pesos por disciplina do edital?
-   - Como será tratado o risco autoral de provas anteriores e textos de terceiros (e você deseja incluir diferencial explícito de Legislação Municipal / Conhecimentos Locais)?
-   - O que deve ocorrer com notas anteriores quando um gabarito é corrigido ou uma questão é anulada?
-8. **PWA, compartilhamento de conta e fatiamento (`AMB-06`, `LAC-07`, Seção 17):** "PWA" significa apenas site responsivo/instalável ou exige modo offline? Deseja controle contra compartilhamento de contas? Aprova fatiar o MVP conforme a Seção 17 ou manter entrega única?
-9. **Preferências técnicas da fonte (`docs/inputs/prd.md`, Seção 8):** a própria fonte afirma que *"A escolha definitiva das tecnologias deverá ocorrer durante o planejamento técnico"*; confirma que as tecnologias sugeridas na Seção 8 são apenas referência revisável no `pda:architecture`?
+### 19.4. Perguntas abertas (para etapas operacionais e de lançamento — não bloqueiam a arquitetura)
+1. **Calibração pós-lançamento (`LAC-OP-01`):** após os primeiros testes com usuárias de pré-edital e a publicação do edital de Itaberaí – GO, quais serão as metas numéricas de conversão, retenção e nota média de satisfação?
+2. **Operação comercial externa (`LAC-OP-03` e `LAC-OP-04`):** qual será o enquadramento fiscal definitivo com contador, o provedor de pagamento contratado (com suporte a Pix + Cartão) e os canais oficiais (WhatsApp e e-mail) a publicar no rodapé e nos Termos de Uso?
+3. **Validação jurídica adicional (`DEC-20`):** caso alguma banca futura adote restrição contratual expressa em seus cadernos públicos, qual será o protocolo de revisão jurídica antes de importar provas dessa banca específica?
 
 ---
 
@@ -385,37 +368,44 @@ Esta seção registra de forma transparente as **inconsistências internas**, **
 
 | ID | Decisão | Status | Origem |
 |---|---|---|---|
-| **DEC-PROD-01** | Reemitir o PRD canônico a partir de `docs/inputs/prd.md` v1.0 (`dd28a45`), substituindo a versão canônica anterior (`v1.0` de 2026-12-22 baseada em `prd.md` v3.0 e briefing verbal) para revisar todas as evoluções conscientemente passo a passo. | Confirmada na sessão | Instrução explícita do dono do produto (2026-12-26) |
-| **DEC-PROD-02** | Adotar o concurso da **Prefeitura de Itaberaí – GO** como primeiro preparatório de validação do modelo de negócio em concursos municipais de Goiás. | Confirmada na fonte | `docs/inputs/prd.md` (Cabeçalho, Seções 1.1, 2.1 e 12) |
-| **DEC-PROD-03** | Comercializar acessos individuais por cargo sob modelo freemium com pagamento único (preço inicial R$ 19,90), sem mensalidade obrigatória, permitindo múltiplos preparatórios na mesma conta. | Confirmada na fonte | `docs/inputs/prd.md` (Seções 2.2, 4.1, 4.2 e 4.3) |
-| **DEC-PROD-04** | Estruturar o produto em três níveis (**Concursos → Cargos → Preparatórios**) com banca organizadora desacoplada por concurso, permitindo expansão para outros municípios e bancas sem reestruturação do sistema. | Confirmada na fonte | `docs/inputs/prd.md` (Seções 5, 12 e 18) |
-| **DEC-PROD-05** | Exigir confirmação confiável do provedor de pagamento para liberar acesso (proibindo liberação apenas pelo retorno do navegador à página pós-pagamento). | Confirmada na fonte | `docs/inputs/prd.md` (RF04) |
-| **DEC-PROD-06** | Exigir identificação clara da origem de cada questão publicada (`oficial` autorizada, `autoral` ou `IA validada`), proibindo apresentar questões autorais ou geradas por IA como oficiais, e exigir validação prévia de questões geradas por IA. | Confirmada na fonte | `docs/inputs/prd.md` (RF05, RF09 e Seção 16 item 15) |
-| **DEC-PROD-07** | Manter fora da primeira entrega: professor com IA, recomendações personalizadas, análise avançada do perfil da banca, ranking, gamificação, plano de estudos automático, notificações, aplicativo nativo e expansão geográfica imediata. | Confirmada na fonte | `docs/inputs/prd.md` (Seção 11 e Seção 13) |
-| **DEC-PROD-08** | Segregar as sugestões de stack, modelo físico de banco e detalhes técnicos presentes em `docs/inputs/prd.md` (Seções 8, 9 e trechos de RF04/RNF02-03/17) para deliberação exclusiva no Plano Técnico (`P-03`). | Decisão metodológica PDA | Contrato PDA P-01 e `docs/inputs/prd.md` (Seção 8, linha 538) |
-
-*Nota sobre decisões substituídas:* as decisões `DEC-PROD-01` a `DEC-PROD-08` da versão canônica anterior (`v1.0`, de 2026-12-22 — que fixavam regras exclusivas da v3.0 como Pix único sem cartão, 5 questões sem login, validade de 30 dias + mínimo 180 dias, versionamento em 3 níveis, 6 critérios de IA, Notice & Takedown 24h e modo pré-edital) foram **substituídas** pela decisão `DEC-PROD-01` acima e somente retornarão ao PRD se forem explicitamente reaprovadas pelo dono do produto durante a validação da Seção 19.
+| **DEC-PROD-01** | Reemitir o PRD canônico a partir de `docs/inputs/prd.md` v1.0 (`dd28a45`), consolidando posteriormente as decisões aprovadas passo a passo em `docs/inputs/PRD_DECISOES_V1.md` (v1.0). | Aprovada | Dono do produto (2026-12-26 e 2026-12-29); `PRD_DECISOES_V1.md` |
+| **DEC-PROD-02** | Adotar o concurso da **Prefeitura de Itaberaí – GO** como primeiro produto de validação (pré-edital focado em validação de experiência com testadores reais e metas de 50 acessos / 100 compradores avaliadas pós-edital). | Aprovada | `prd.md` (Seções 1.1, 2.1, 2.3 e 12); `PRD_DECISOES_V1.md` (`DEC-13`, `DEC-25`) |
+| **DEC-PROD-03** | Comercializar acessos individuais por cargo em pagamento único via **Pix e Cartão de crédito**, preço configurável por cargo (padrão inicial R$ 19,90 em Itaberaí), sem mensalidade obrigatória, com múltiplos preparatórios na mesma conta e bloqueio de recompra de cargo ativo. | Aprovada | `prd.md` (Seções 2.2, 4.1 e 4.2); `PRD_DECISOES_V1.md` (`DEC-09`, `DEC-10`, `DEC-12`) |
+| **DEC-PROD-04** | Disponibilizar catálogo público e demonstração gratuita de **5 questões por cargo sem login**, com páginas públicas otimizadas para busca e compartilhamento social; exigir confirmação confiável do provedor para liberar acesso pago e revogar automaticamente em estorno/chargeback (CDC 7 dias via suporte/admin). | Aprovada | `prd.md` (Seção 4.3, RF04); `PRD_DECISOES_V1.md` (`DEC-06`, `DEC-08`, `DEC-12`) |
+| **DEC-PROD-05** | Fixar validade padrão do acesso em **30 dias após a data da prova com piso mínimo de 180 dias da compra** (acompanhando automaticamente adiamentos da prova) e permitir modo **Pré-Edital** com aviso explícito, atualização gratuita e troca/reembolso se o cargo for cancelado no edital definitivo. | Aprovada | `prd.md` (Seção 4.3); `PRD_DECISOES_V1.md` (`DEC-11`, `DEC-13`) |
+| **DEC-PROD-06** | Definir a fronteira oficial do MVP com: **Modo Estudo livre**, **Simulado Completo** (nota ponderada pelos pesos do edital) + **Simulado Personalizado** + cadernos publicados pelo admin, **Revisão completa (RF08)**, **recomendações por regras**, **reporte de erro em questão** e **avaliação do preparatório (1–5 estrelas)**; restringir **IA aos bastidores editoriais** no MVP. | Aprovada | `prd.md` (Seção 11, RF06–RF09); `PRD_DECISOES_V1.md` (`DEC-01` a `DEC-05`, `DEC-17`) |
+| **DEC-PROD-07** | Estruturar o acervo de forma **desacoplada e compartilhável** entre cargos/concursos e bancas, suportando 4/5 alternativas, Certo/Errado, formatação básica, imagem no enunciado e texto-base compartilhado (sem imagem nas alternativas no MVP), com importação em lote **JSON/CSV** e **ciclo editorial explícito** (`Em revisão` → `Publicada`/`Rejeitada`/`Anulada`). | Aprovada | `prd.md` (Seções 5, 9, RF05 e RF10); `PRD_DECISOES_V1.md` (`DEC-15`, `DEC-16`, `DEC-23`) |
+| **DEC-PROD-08** | Adotar maioria de questões de provas anteriores públicas da banca (com crédito oficial e **explicações 100% próprias**) + questões autorais/IA revisadas com destaque para **Legislação Municipal e Conhecimentos Locais**, filtro contra obras protegidas de terceiros, aviso legal e **remoção rápida em 24h–48h**. | Aprovada | `prd.md` (RF05, RF09); `PRD_DECISOES_V1.md` (`DEC-20`) |
+| **DEC-PROD-09** | Definir execução de simulado com **gabarito 100% sigiloso**, **cronômetro contínuo**, **auto-finalização ao zerar o tempo** e limite de **1 simulado ativo por cargo**; preservar **histórico de tentativas congelado** exibindo selo de aviso quando um gabarito é corrigido ou questão é anulada. | Aprovada | `prd.md` (RF06, Seção 9); `PRD_DECISOES_V1.md` (`DEC-18`, `DEC-19`) |
+| **DEC-PROD-10** | Definir plataforma web responsiva mobile-first (a partir de **360 pixels**) com instalação básica na tela inicial (**sem modo offline** no MVP), **verificação obrigatória de e-mail**, **1 sessão ativa simultânea**, apenas perfis `Candidato` e `Administrador`, **concessão manual de cortesia auditada** (separada do faturamento), volume mínimo configurável por cargo (ref. 100 questões) e **backup automático diário**. | Aprovada | `prd.md` (RF01, RF10, RNF01, RNF03, RNF05); `PRD_DECISOES_V1.md` (`DEC-07`, `DEC-14`, `DEC-21`, `DEC-22`, `DEC-25`) |
+| **DEC-PROD-11** | Adotar operação enxuta no MVP: suporte por **WhatsApp e e-mail** (sem sistema de tickets), recibo na conta/e-mail **sem integração de NFS-e no código** (enquadramento fiscal externo) e **exclusão de conta LGPD com anonimização automática** preservando registros financeiros obrigatórios. | Aprovada | `prd.md` (RNF06); `PRD_DECISOES_V1.md` (`DEC-24`) |
+| **DEC-PROD-12** | Construir o MVP em **entrega única completa** antes da liberação aos primeiros testadores e manter fora do MVP: IA ao vivo (Professor com IA, recomendações/análise avançadas), modo offline, imagens nas alternativas, upload direto de PDF no admin, perfis intermediários, ranking, gamificação, plano automático, notificações e app nativo. | Aprovada | `prd.md` (Seções 11 e 13); `PRD_DECISOES_V1.md` (`DEC-04`, `DEC-07`, `DEC-16`, `DEC-22`, `DEC-23`, `DEC-26`) |
+| **DEC-PROD-13** | Segregar todas as sugestões técnicas de stack, modelo físico de dados e mecanismos de implementação de `docs/inputs/prd.md` (Seções 8, 9 e trechos de RF04/RNF02-03/17) exclusivamente como referência revisável na etapa de Plano Técnico (`P-03`). | Aprovada | Contrato PDA P-01; `prd.md` (Seção 8, linha 538); `PRD_DECISOES_V1.md` (`DEC-26`) |
 
 ---
 
 ## 21. Glossário
 
-- **Banca organizadora:** instituição responsável por elaborar, aplicar e corrigir as provas de um concurso público; atributo independente de cada concurso na plataforma.
-- **Cargo:** função pública prevista no edital de um concurso, com requisitos próprios de escolaridade, disciplinas e conteúdo programático.
+- **Acesso de cortesia/teste:** liberação manual e auditada de um preparatório concedida pelo administrador a um usuário cadastrado (com motivo e validade), contabilizada separadamente das vendas pagas e do faturamento.
+- **Banca organizadora:** instituição responsável por elaborar, aplicar e corrigir as provas de um concurso público; atributo independente de cada concurso.
+- **Caderno de Erradas:** visualização dentro do módulo de revisão que reúne questões respondidas incorretamente pelo candidato para consulta de explicações e nova resolução.
+- **Cargo:** função pública prevista no edital de um concurso, com requisitos, disciplinas, pesos e conteúdo programático próprios.
+- **Ciclo editorial:** sequência de estados de governança de uma questão (`Em revisão` → `Publicada`, `Rejeitada` ou `Anulada`), garantindo validação humana antes da exibição aos candidatos.
 - **Concurso:** processo seletivo ou concurso público promovido por um órgão (ex.: prefeitura municipal) que agrupa um ou mais cargos.
-- **Modelo freemium:** oferta na qual o usuário acessa gratuitamente recursos básicos (catálogo, informações gerais e demonstração) e paga para desbloquear o preparatório completo de cada cargo.
-- **Preparatório:** ambiente de estudos vinculado a um cargo específico, reunindo disciplinas, assuntos, questões, simulados, provas anteriores, estatísticas e revisões.
-- **Questão autoral:** questão inédita elaborada especificamente para o preparatório, claramente identificada como não oficial.
-- **Questão oficial:** questão proveniente de prova anterior de concurso público, publicada somente quando verificados os direitos/autorização de uso e referenciada à prova de origem.
-- **Simulado:** sessão cronometrada de resolução de questões com salvamento contínuo de respostas, correção automática, cálculo de pontuação e gabarito comentado ao final.
+- **Modo Estudo livre:** prática de questões avulsas filtradas por disciplina e assunto com exibição imediata de gabarito e explicação.
+- **Modo Pré-Edital:** oferta antecipada de um preparatório baseada no último edital ou referência oficial anterior, com aviso explícito e garantia de atualização gratuita após o edital oficial ou retificações.
+- **Preparatório:** ambiente de estudos vinculado a um cargo específico, reunindo disciplinas, pesos, questões, simulados, revisões e desempenho individual.
+- **Questão autoral:** questão inédita elaborada especificamente para a plataforma (incluindo Legislação Municipal e Conhecimentos Locais), claramente identificada como não oficial.
+- **Questão oficial:** questão proveniente de prova anterior divulgada publicamente pela banca organizadora, acompanhada de referência à prova de origem e explicação 100% própria.
+- **Simulado:** sessão cronometrada de resolução de questões com gabarito sigiloso durante a prova, cronômetro contínuo, salvamento contínuo de respostas, finalização automática ao zerar o tempo e histórico imutável.
 
 ---
 
 ## 22. Observação crítica sobre o escopo
 
-A fonte `docs/inputs/prd.md` (v1.0) tem como virtude a clareza de visão, a simplicidade comercial (pagamento único de R$ 19,90 por cargo, foco em Itaberaí – GO) e a abertura para decidir a arquitetura na etapa técnica. No entanto, **como documento de entrada para o Plano Técnico, a v1.0 apresenta dois riscos principais de escopo e definição**:
+Com a incorporação das decisões de `docs/inputs/PRD_DECISOES_V1.md`, o PRD atingiu **maturidade completa para orientar responsavelmente o Plano Técnico (`P-03`)**: não há conflitos internos abertos, a fronteira entre MVP e Fases 2/3 é inequívoca e todas as regras críticas de negócio (comercial, validade, estornos, acervo compartilhado, formatos, pesos, simulados, segurança e LGPD) estão fechadas e verificáveis.
 
-1. **Inconsistências internas de fronteira do MVP:** o documento descreve requisitos ricos em RF01–RF10 (6 tipos de simulado, favoritas e lista pessoal de revisão, 4 capacidades de IA, demonstração gratuita, avaliação de usuários e sinalização de questões), mas a lista de MVP na Seção 11 é resumida e omite o destino de vários desses itens — deixando ambíguo o tamanho real da primeira entrega.
-2. **Lacunas de regras de negócio críticas para comercialização e arquitetura:** antes de desenhar o sistema ou lançar vendas, é indispensável fechar regras hoje ausentes na v1.0 — especialmente **validade do acesso e adiamento de prova (`LAC-01`)**, **política de reembolso/revogação (`LAC-03`)**, **recompra duplicada (`LAC-02`)**, **critério prático de direitos autorais (`LAC-04`)**, **formatos de questão/mídia (`LAC-06`)**, **separação entre treino avulso e simulado (`CONF-06`)** e **uso exato de IA na primeira entrega (`CONF-01`)**.
+Ainda assim, sob a ótica de gestão de produto, há **dois pontos de atenção importantes para o planejamento técnico e de entregas**:
 
-**Recomendação:** utilizar o relatório de revisão crítica (`P-02`) e as perguntas da Seção 19.5 como roteiro objetivo para o dono do produto decidir, ponto a ponto, o que permanece enxuto da v1.0 e o que será incorporado ou clarificado nesta nova versão do PRD antes de atualizar o Plano Técnico e os documentos subsequentes.
+1. **Densidade do MVP em entrega única (`DEC-26`):** a combinação de Modo Estudo livre, Simulado Completo ponderado + Personalizado, Revisão completa (RF08 com listas pessoais), Pix + Cartão com estorno/chargeback, demonstração sem login, reporte de erro/avaliação, painel admin completo com importação JSON/CSV + ciclo editorial + cortesia auditada e anonimização LGPD constitui um **MVP funcionalmente robusto**, não minimalista. Como o dono do produto definiu liberação externa única (`DEC-26`), o `DEVELOPMENT_PLAN.md` deverá sequenciar rigorosamente os incrementos internos de construção e validação para preservar qualidade e prazo frente ao calendário do concurso de Itaberaí – GO.
+2. **Alinhamento dos artefatos técnicos existentes:** os documentos gerados anteriormente no repositório (`TECHNICAL_PLAN.md`, `DEVELOPMENT_PLAN.md`, `QUALITY_PLAN.md` e `TASK_BREAKDOWN.md`) refletiam a versão anterior do PRD (baseada em `prd.md` v3.0) e precisarão ser revisados ou reemitidos após a aprovação desta versão (`v3.0`) na revisão crítica (`P-02`).
