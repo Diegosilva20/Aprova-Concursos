@@ -3,58 +3,61 @@
 ## Cabeçalho do documento
 
 - **Produto:** Aprova Concursos
-- **Modo de repositório:** `single-repo` (`.pda-workspace.yaml` — `project_id: aprova-concursos`, `pda: "."`, `app: "."`)
-- **Status:** Planejado (aguardando início do codebase em `INC-000` para substituição de `comando a definir` por comandos reais comprovados)
-- **Versão:** 1.0
-- **Data:** 2026-12-23
+- **Modo de repositório:** `single-repo` (`.pda-workspace.yaml` — `project_id: aprova-concursos`, `repositories.pda.path: "."`, `repositories.app.path: "."`)
+- **Status:** Planejado e alinhado ao Roadmap v2.0 (aguardando criação do codebase no `INC-000` para substituir `comando a definir` pelos comandos reais comprovados)
+- **Versão:** 2.0 (reemissão integral sobre `PRD.md` v3.0, `TECHNICAL_PLAN.md` v2.1 `aprovado` e `DEVELOPMENT_PLAN.md` v2.0)
+- **Data:** 2026-12-29
+- **Histórico de atualização deste artefato:**
+  - `v1.0` (2026-12-23): produzida sobre o PRD/Roadmap antigos (Pix isolado, sem Cartão, sem RF08 completo, sem Certo/Errado, sem verificação obrigatória de e-mail e com rate limiting em memória).
+  - `v2.0` (2026-12-29): reemissão completa sobre o PRD v3.0, Plano Técnico v2.1 (`aprovado`) e Development Plan v2.0 (`INC-000`–`INC-004`, 10 features verticais), incorporando todos os cenários de segurança, domínio, privacidade, financeiro e performance (`PRD-RVW-011`–`014` e `TP-RVW-001`–`017`).
 - **Fontes obrigatórias e complementares lidas:**
-  - `docs/product/PRD.md` (v1.0, 2026-12-22) — requisitos funcionais, regras de negócio (`RN01`–`RN13`), `RNF01`–`RNF06` e critérios de aceite.
-  - `docs/architecture/TECHNICAL_PLAN.md` (v1.0, 2026-12-23) — arquitetura modular Next.js + PostgreSQL + Drizzle + Better Auth, portas plugáveis e estratégia de testes.
-  - `docs/planning/DEVELOPMENT_PLAN.md` (v1.0, 2026-12-23) — incrementos `INC-000` a `INC-003`, fundações `FND-001`–`FND-003` e features `FEAT-001`–`FEAT-010`.
-  - `docs/product/PRD_REVIEW.md` e `docs/architecture/TECHNICAL_PLAN_REVIEW.md` — ressalvas `PRD-RVW-001`–`009` e `TP-RVW-001`–`008` incorporadas nos riscos e critérios.
-- **Estado atual do projeto:** `pre-codebase` (nenhum manifest `package.json`, código-fonte, pipeline ou `PROJECT_STATE.md` criado ainda).
-- **Nível de confiança:** Alto para priorização de riscos, cobertura proporcional por feature e critérios de homologação; comandos automatizados permanecem integralmente marcados como `comando a definir` até a execução do Incremento 0.
+  1. `docs/product/PRD.md` (v3.0, 2026-12-29) — requisitos (`RF01`–`RF10`), regras (`RN01`–`RN12`), RNFs (`RNF01`–`RNF06`), `DEC-01`–`DEC-26` e 10 critérios de aceite da Seção 18.
+  2. `docs/architecture/TECHNICAL_PLAN.md` (v2.1, 2026-12-29) — arquitetura confirmada (`ADR-001`, `ADR-002`, `ADR-003`, `ADR-005`), modelo relacional, máquinas de estado, orçamentos 4G/99,5%/RPO/RTO e estratégia de testes.
+  3. `docs/planning/DEVELOPMENT_PLAN.md` (v2.0, 2026-12-29) — incrementos `INC-000` a `INC-004`, fundações `FND-001`–`FND-003` e 10 features (`FEAT-001`–`FEAT-005`, `FEAT-007`–`FEAT-011`).
+  4. `docs/product/PRD_REVIEW.md` e `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (2026-12-29, `aprovado`) — ressalvas `PRD-RVW-010`–`014` e lembretes `TP-RVW-016`–`017`.
+  5. `.pda-workspace.yaml` (`single-repo`, `project_id: aprova-concursos`).
+- **Estado atual do projeto:** `pre-codebase` (nenhum `package.json`, código-fonte, pipeline ou `PROJECT_STATE.md` existente; ambiente local verificado com `Node.js v24.19.0` e `Docker v29.9.3`).
+- **Nível de confiança:** **Alto** para mapa de riscos, estratégia proporcional por camada/feature e critérios verificáveis de homologação (`QHML-001`–`QHML-012`); todos os comandos (`QCMD-001`–`QCMD-009`) permanecem marcados como `comando a definir` até o `INC-000`.
 
 ---
 
 ## 1. Sumário executivo
 
-Este Quality Plan define uma estratégia de qualidade **enxuta e orientada a riscos reais** para o **Aprova Concursos**, concentrando testes automatizados nas áreas onde uma falha quebra a confiança do produto ou gera dano financeiro/segurança:
+Este Quality Plan define uma estratégia de validação **proporcional aos riscos reais** do **Aprova Concursos**, concentrando automação obrigatória onde defeitos causam impacto financeiro, vazamento de gabarito, violação LGPD/PCI ou quebra da experiência móvel:
 
-1. **Sigilo do gabarito (`RN08`) e proteção de acesso (`ABAC`/`RBAC`)** — impedir vazamento de respostas antes do envio e bloquear acesso a cargos sem `access_grant` ativo.
-2. **Integridade do motor de questões e simulados (`RN09`, `RN10`, `TP-RVW-002`)** — vínculo em 2 camadas, retomada de simulados via `attempt_questions`, pontuação simples/ponderada e sanitização contra XSS.
-3. **Segurança de mídia local (`TP-RVW-001`) e sessões (`RN07`, `TP-RVW-003`)** — bloqueio de Path Traversal em `/api/media/[...key]` e encerramento controlado de sessões simultâneas.
-4. **Confiabilidade financeira Pix (`RN02`–`RN05`, `TP-RVW-004`)** — validação HMAC, idempotência de webhooks, prevenção de corrida na geração do Pix, reconciliação e revogação automática por estorno.
-5. **Prontidão de produção (`INC-003`)** — backup/restauração comprovados, HTTPS, monitoramento e desempenho mobile em 4G (`RNF02`).
+1. **Sigilo de gabarito (`RN09`) e controle de acesso (`RBAC`/`ABAC`):** impedir qualquer vazamento de respostas antes do envio/finalização e bloquear acesso indevido a cargos ou ao painel `/admin`.
+2. **Identidade segura no Better Auth (`DEC-21`, `DEC-24`, `TP-RVW-011`):** `session.cookieCache` desabilitado, verificação obrigatória de e-mail, troca de e-mail confirmada, 1 sessão simultânea com aviso (`__Secure-` + HMAC), `role` bloqueado em signup e anonimização LGPD sem PII residual.
+3. **Acervo compartilhado, importação JSON/CSV e simulados (`ADR-003`, `DEC-02`, `DEC-18`, `DEC-19`):** fórmula única de elegibilidade (`accept_other_boards`), ciclo editorial (`in_review`), *takedown* 24h–48h, `reconcileExpiredAttempts`, nota ponderada, histórico congelado com selos e Revisão completa (`RF08`).
+4. **Ciclo financeiro Mercado Pago Pix + Cartão SAQ-A (`ADR-005`, `TP-RVW-009`, `TP-RVW-016`):** troca de método na mesma `order`, `pg_advisory_xact_lock`, webhooks HMAC idempotentes sem PII, estorno automático de duplicata fora da transação SQL, validade dinâmica Pré-Edital/adiamento, revogação automática em estorno/chargeback e separação contábil de cortesia.
+5. **Proteção anti-abuso, 4G e operação produtiva (`INC-003`–`INC-004`):** `PostgresRateLimiter`, layout `360px` + Lighthouse 4G (`LCP <= 2,5s`, `INP <= 200ms`, `CLS <= 0,1`), `platform_error_events` e ensaio real de backup/restauração (`RPO <= 24h`, `RTO <= 4h`).
 
-Como o projeto ainda não possui código iniciado, **nenhum comando foi inventado**: todos os `QCMD-###` constam como `comando a definir` e deverão ser atualizados com evidência real após o `INC-000`.
+Como o repositório ainda não possui codebase iniciado, **nenhum comando foi inventado**: todos os `QCMD-###` constam como `comando a definir`.
 
 ---
 
 ## 2. Objetivos, princípios e escopo
 
 ### Objetivos
-- Estabelecer critérios verificáveis (`QHML-###`) e gates proporcionais para `INC-000` (Fundação), `INC-001` (Bloco 1A — Estudo/Cortesia), `INC-002` (Bloco 1B — Vitrine/Pix) e `INC-003` (Bloco 1C — Produção).
-- Garantir rastreabilidade direta entre riscos (`QRSK-###`), features (`FEAT-001`–`FEAT-010`) e evidências exigidas no `$pda-validate` (P-16).
+- Prover critérios observáveis (`QHML-001`–`QHML-012`) e quality gates objetivos para `INC-000` a `INC-004`, sustentando a liberação única externa do MVP (`DEC-26`).
+- Conectar diretamente cada risco (`QRSK-001`–`QRSK-011`) às features (`FEAT-001`–`FEAT-005`, `FEAT-007`–`FEAT-011`) e às validações independentes do `$pda-validate` (P-16).
 
 ### Princípios
-- **Proporcionalidade ao estágio MVP:** automação obrigatória apenas em regras críticas de negócio, segurança, dados e fluxos E2E centrais; validação manual/exploratória para ajustes visuais e revisão editorial.
-- **Zero metas artificiais:** não impor metas arbitrárias de percentual de cobertura de código; exigir cobertura comprovada dos cenários de risco listados em `QRSK-###`.
-- **Alinhamento estrito à arquitetura aprovada:** validar apenas tecnologias previstas no `TECHNICAL_PLAN.md` (sem cenários para OAuth, SSO, cartão de crédito, combos, Redis ou modo offline no escopo atual).
+- **Orientação a risco real:** automação obrigatória nas regras de segurança, dinheiro, dados, sigilo e fluxos E2E centrais; validação manual/exploratória para usabilidade móvel real, revisão editorial e conformidade textual.
+- **Sem metas artificiais de cobertura:** nenhuma meta percentual arbitrária de linhas; o critério é a comprovação automatizada dos cenários críticos de `QRSK-###`.
+- **Fidelidade à arquitetura aprovada (`TECHNICAL_PLAN.md` v2.1):** testar exclusivamente tecnologias e recursos aprovados (Better Auth e-mail/senha, PostgreSQL 16, Drizzle, Mercado Pago Pix + Cartão SAQ-A, `PostgresRateLimiter`, Cloudflare R2, Resend).
 
 ### Escopo coberto e excluído
-- **Coberto:** `INC-000` (`FND-001`–`FND-003`) e `INC-001` a `INC-003` (`FEAT-001`–`FEAT-010`).
-- **Excluído (`não aplicável` nesta fase):** testes de cartão de crédito, combos/cupons, Google OAuth, Service Worker/offline e tutoria IA em tempo real (todos fora da primeira entrega no `PRD.md` Seção 8).
+- **Coberto:** `INC-000` (`FND-001`–`FND-003`) e `INC-001` a `INC-004` (`FEAT-001`–`FEAT-005`, `FEAT-007`–`FEAT-011`).
+- **Excluído (`não aplicável` no MVP):** OAuth/SSO/API key, modo offline/Service Worker de cache, IA ao vivo para aluno, imagens em alternativas, upload direto de PDF no painel, perfis `Editor`/`Suporte`, tickets internos, emissão automática de NFS-e, combos, cupons, ranking, gamificação e testes de carga distribuída (`futuro`).
 
 ---
 
 ## 3. Fontes e premissas confirmadas
 
-- **Arquitetura de código (`TECHNICAL_PLAN.md`):** monólito modular Next.js (App Router) + TypeScript + Tailwind/shadcn + PostgreSQL + Drizzle ORM + Zod + Better Auth (sessões em banco com e-mail/senha, papéis `student` e `admin` — `reviewer` futuro) + portas `StorageProvider`, `EmailProvider` e `PaymentProvider`.
-- **Inspeção de codebase:** raiz do repositório verificada em modo somente leitura; **não existe** `package.json`, código-fonte, testes nem workflow de CI criados até o momento (`codebases_inspecionadas: não aplicável`).
-- **Premissas de ambiente e domínio:**
-  - `INC-000` e `INC-001` executam 100% localmente (PostgreSQL local + disco local + console e-mail); hospedagem de produção está adiada para `FEAT-010` (`INC-003`).
-  - Defaults de domínio considerados até eventual alteração formal: estado `pre_edital` suportado, questão em branco no simulado = 0 ponto, questão anulada excluída do denominador, *"somente que errei"* pela última resposta e escolaridade exata + override manual.
+- **Stack e arquitetura confirmadas (`TECHNICAL_PLAN.md` v2.1):** Next.js 15+ (App Router + Manifest PWA) + TypeScript strict + Tailwind/shadcn + PostgreSQL 16 (Docker `v29.9.3` e `Node.js v24.19.0` verificados localmente) + Drizzle ORM + Zod + Better Auth (sem `cookieCache`, papéis `candidate`/`admin`) + Mercado Pago (Pix + Cartão SAQ-A) + `PostgresRateLimiter` + `platform_error_events` + portas `PaymentProvider`, `StorageProvider` e `EmailProvider`.
+- **Inspeção de codebase:** raiz do repositório verificada em modo somente leitura; **não existem** `package.json`, `drizzle.config.ts`, `src/`, testes nem `.github/workflows/` (`codebases_inspecionadas: não aplicável`).
+- **Orçamentos não funcionais confirmados (`LAC-OP-02`):** 4G mobile (`LCP <= 2,5s`, `INP <= 200ms`, `CLS <= 0,1`, `TTFB <= 800ms`), servidor `p95 <= 500ms`, disponibilidade alvo `>= 99,5%`, backup diário `RPO <= 24h` e restauração `RTO <= 4h`.
+- **Regras de borda confirmadas (`PRD-RVW-012`, `ADR-003`):** Pré-Edital sem `exam_date` inicia em 180d e recalcula ao cadastrar/adiar prova; trava de 100 questões bloqueia apenas ativação de venda pública (cortesia livre; queda pós-takedown gera alerta sem pausar vendas); elegibilidade geral exige mesma banca + `board_id = null` (salvo `accept_other_boards`), escolaridade exata e `position_topics` vazio = todos os assuntos.
 
 ---
 
@@ -62,171 +65,171 @@ Como o projeto ainda não possui código iniciado, **nenhum comando foi inventad
 
 | ID | Risco e fonte relacionada | Prob. / Impacto | Camada / Incremento / Alvo | Prevenção, tipo de teste e evidência esperada | Risco residual e dependências |
 |---|---|---|---|---|---|
-| **`QRSK-001`** | **Vazamento de gabarito ou explicações no cliente antes da resposta/finalização** (`PRD` `RN08`, `RF05`, `RF06`; `TP` Seção 4/9) | Média / Crítico | Domínio + API/DTOs / `INC-001` / `FEAT-004`, `FEAT-005`, `FEAT-007` | Projeção explícita (`QuestionForSolving`) excluindo `is_correct` e explicações; **teste de integração (`obrigatório`)** inspecionando payload JSON/retorno das actions antes da resposta e durante simulado `in_progress`. | Baixo se DTOs tipados e teste de regressão permanecerem no gate. Depende de `FEAT-004`. |
-| **`QRSK-002`** | **Bypass de controle de acesso pago/cortesia ou escalação para `/admin`** (`PRD` `RF01`, `RF08`, `RNF03`; `TP` Seção 7) | Média / Crítico | Auth + Serviços / `INC-000`, `INC-001` / `FND-003`, `FEAT-003`, `FEAT-004`, `FEAT-005` | Guards server-side (`requireAdmin`, `requireActivePositionAccess`); **teste de integração (`obrigatório`)** cobrindo anônimo, `student` em `/admin`, acesso ausente, expirado, revogado e usuário suspenso. | Baixo com guard centralizado. Risco residual em novas rotas criadas sem o guard (mitigado por revisão). |
-| **`QRSK-003`** | **Path Traversal ou leitura indevida em `GET /api/media/[...key]` e upload malicioso** (`TP-RVW-001`; `TP` Seções 8.1 e 9) | Média / Alto | Storage + Route Handler / `INC-000`, `INC-001` / `FND-002`, `FEAT-002` | Regex/whitelist de `key`, `path.resolve` contido no diretório base sem symlinks, MIME/tamanho validados, `X-Content-Type-Options: nosniff`; **teste de integração de segurança (`obrigatório`)** com payloads `../`, `%2e%2e`, symlinks e MIME inválido. | Baixo em local; revalidar política de bucket/ACL ao migrar para S3/R2 em `FEAT-010`. |
-| **`QRSK-004`** | **Perda de questões/ordem ao retomar Simulado Rápido ou erro no cálculo ponderado/anulação** (`PRD` `RF06`, `PRD-RVW-002`; `TP-RVW-002`) | Alta / Alto | Domínio + Persistência / `INC-001` / `FEAT-005` | Tabela snapshot `attempt_questions` + funções puras de pontuação; **testes unitários (`obrigatório`)** para pesos, questões em branco (= 0) e anuladas + **integração (`obrigatório`)** simulando fechamento/retomada e expiração do cronômetro. | Baixo após snapshot congelado. Depende de confirmação final de `AMB-01` na Feature Spec. |
-| **`QRSK-005`** | **Erro no vínculo de questões em 2 camadas, duplicidade de alternativa correta ou XSS em enunciados** (`PRD` `RN09`, `RN10`, `RF04`; `TP-RVW-002`, `TP-RVW-008`) | Média / Alto | Domínio + Banco + UI / `INC-001` / `FEAT-002` | Índice único parcial `alternatives (question_id) WHERE is_correct = true`, `position_sample_questions`, `rehype-sanitize`; **unitário + integração (`obrigatório`)** validando seleção geral/municipal/cargo/overrides, schema JSON, constraint de 1 correta e bloqueio de `<script>`/handlers XSS. | Baixo para estrutura; qualidade jurídica/pedagógica das questões permanece dependente de revisão humana (`RN11`). |
-| **`QRSK-006`** | **Fraude, duplicidade, corrida (race condition) ou perda de confirmação em pagamentos Pix** (`PRD` `RN02`–`RN05`; `TP-RVW-004`) | Média / Crítico | Billing + Webhooks / `INC-002` / `FEAT-008` | Validação HMAC, tabela idempotente `webhook_events`, consulta dupla na API do Mercado Pago, índice único parcial/lock para Pix pendente (30 min), reconciliação manual e revogação automática em estorno; **integração + contrato (`obrigatório`)** com payloads simulados/Sandbox. | Médio até homologação real em `FEAT-010`. Depende de credenciais Sandbox e verificação de campos `payer` no Mercado Pago. |
-| **`QRSK-007`** | **Falha no limite de sessões simultâneas sem aviso amigável ou abuso/scraping** (`PRD` `RN07`, `RNF03`; `TP-RVW-003`) | Média / Médio | Auth + Security / `INC-002` / `FEAT-009` | Persistência temporária do motivo de revogação da sessão + rate limiting em login/checkout/questões; **teste de integração (`obrigatório`)** validando 2º login derrubando 1º com mensagem específica e retorno `429` sob rajada. | Rate limit em memória não compartilha estado entre múltiplas instâncias (aceito para nó único no MVP). |
-| **`QRSK-008`** | **Quebra de layout mobile (360px), falha de SEO/Open Graph ou lentidão em 4G** (`PRD` `RNF01`, `RNF02`, `RNF05`; `TP-RVW-006`) | Média / Médio | UI + SSR / `INC-001`–`INC-003` / `FEAT-004`, `FEAT-005`, `FEAT-007`, `FEAT-010` | Layout mobile-first + SSR/Open Graph; **E2E Playwright em 360px (`obrigatório` em 1A/1B)** + **auditoria Lighthouse 4G (`obrigatório` em `FEAT-010`)**. | Médio em dispositivos reais de baixa potência (mitigado por validação manual em smartphone real antes da venda aberta). |
-| **`QRSK-009`** | **Quebra de build no CI sem banco conectado ou perda de dados em produção sem restore testado** (`PRD` `RNF04`; `TP-RVW-006`) | Média / Alto | CI + Infra / `INC-000`, `INC-003` / `FND-001`, `FEAT-007`, `FEAT-010` | Rotas DB marcadas `force-dynamic` para build seguro + service container Postgres no CI para integração + **teste real de backup e restauração (`obrigatório` em `FEAT-010`)**. | Bloqueado para produção até fechamento da `ADR-004` em `INC-003`. |
-| **`QRSK-010`** | **Não conformidade LGPD (exclusão de conta) ou demora em Notice & Takedown** (`PRD` `RN12`, `RNF06`; `PRD-RVW-009`) | Baixa / Alto | Auth + Admin / `INC-002` / `FEAT-007`, `FEAT-009` | Anonimização transacional de PII preservando `orders`/`payments` + ação rápida de arquivamento auditada; **teste de integração (`obrigatório`)** + checagem manual das páginas legais antes da compra. | Depende de publicação dos textos jurídicos finais (`D05`). |
+| **`QRSK-001`** | **Vazamento de gabarito ou explicações antes da resposta/finalização** (`PRD` `RN09`, `DEC-18`; `TP` Seções 4 e 9) | Média / Crítico | Domínio + DTOs + Server Actions / `INC-001`, `INC-002` / `FEAT-007`, `FEAT-004`, `FEAT-005` | Projeção explícita Drizzle (`QuestionForSolvingDTO`) excluindo `is_correct` e explicações; **teste de integração (`obrigatório`)** inspecionando payloads de demo, Modo Estudo pré-envio e Simulado `in_progress`. | Baixo se mantido no gate de regressão. |
+| **`QRSK-002`** | **Bypass de controle de acesso, escalação para `admin` ou sessão revogada ainda válida por cache** (`PRD` `RN03`, `RN11`, `DEC-21`, `DEC-22`; `TP-RVW-011`) | Média / Crítico | Auth + Guards / `INC-000`, `INC-001`, `INC-002` / `FND-003`, `FEAT-003`, `FEAT-004`, `FEAT-005`, `FEAT-011` | `session.cookieCache` desabilitado, `role`/`status` `input: false`, `requireEmailVerification: true`, `requireAdmin` + `requireActivePositionAccess`; **integração (`obrigatório`)** cobrindo anônimo, conta não verificada, injeção de `role`, `candidate` em `/admin`, acesso ausente/expirado/revogado e usuário suspenso. | Baixo com verificação real no PostgreSQL a cada requisição. |
+| **`QRSK-003`** | **Path Traversal em `GET /api/media/[...key]` ou upload malicioso de imagem** (`TP-RVW-001`; `TP` Seções 6.2 e 9) | Média / Alto | Storage + Route Handler / `INC-000`, `INC-001` / `FND-002`, `FEAT-002` | Regex estrita de `key`, `path.resolve` contido na base sem symlinks, *magic bytes* (`jpeg`/`png`/`webp`), limite `2 MB`, chaves UUIDv4, `nosniff` + `CSP`; **teste de integração de segurança (`obrigatório`)** com `../`, `%2e%2e`, symlinks e MIME falsificado. | Baixo em local; validar bucket/CORS R2 em `FEAT-010`. |
+| **`QRSK-004`** | **Falha na retomada/auto-finalização de simulados, erro de peso ou mutação indevida de histórico congelado** (`PRD` `DEC-02`, `DEC-17`–`DEC-19`; `TP-RVW-002`, `TP-RVW-012`) | Alta / Alto | Domínio + Persistência / `INC-002` / `FEAT-005`, `FEAT-011` | `attempt_questions`, índice único parcial `in_progress`, `reconcileExpiredAttempts` nos 3 gatilhos, congelamento de `is_correct_frozen`; **unitário + integração (`obrigatório`)** testando nota ponderada vs simples, retomada, auto-finalização liberando novo simulado, selos "Gabarito atualizado"/"Questão anulada" e RF08. | Baixo após cobertura determinística. |
+| **`QRSK-005`** | **Erro de elegibilidade do banco compartilhado, gabarito duplicado, importação CSV/JSON inválida, XSS ou falha em takedown** (`PRD` `DEC-15`, `DEC-16`, `DEC-20`, `DEC-23`, `DEC-25`; `TP-RVW-008`, `TP-RVW-013`, `TP-RVW-015`) | Média / Alto | Domínio + Banco + UI / `INC-001` / `FEAT-001`, `FEAT-002` | Serviço único `getEligibleQuestionsQuery` (`ADR-003`), índice único parcial `is_correct = true`, parser JSON/CSV forçando `in_review`, `rehype-sanitize`, alertas `< 100` e `< 5` pós-takedown; **unitário + integração (`obrigatório`)**. | Qualidade pedagógica/jurídica das questões permanece dependente de curadoria humana (`RN08`). |
+| **`QRSK-006`** | **Fraude, exposição PCI, corrida em troca Pix↔Cartão, pagamento duplicado tardio ou falha na validade/revogação** (`PRD` `RN01`–`RN06`, `DEC-09`–`DEC-13`, `PRD-RVW-012`/`014`; `TP-RVW-009`, `TP-RVW-016`) | Média / Crítico | Billing + Webhooks / `INC-003` / `FEAT-008` | Mercado Pago SAQ-A (sem PAN/CVV), `pg_advisory_xact_lock` em checkout e webhook, múltiplas tentativas em `payments`, HMAC + `webhook_events` + `fetchPaymentStatus`, `refundPayment` **fora da transação SQL**, recálculo Pré-Edital/adiamento e troca de cargo Pré-Edital; **unitário + integração + contrato (`obrigatório`)**. | Médio até homologação real em Sandbox/Produção (`FEAT-010`). Depende de `D03`/`D04`. |
+| **`QRSK-007`** | **Falha na sessão única (cookie `__Secure-`), abuso/força bruta sem rate limit efetivo ou acúmulo em tabelas efêmeras** (`PRD` `RN11`, `RNF03`; `TP-RVW-010`, `TP-RVW-011`, `TP-RVW-017`) | Média / Alto | Auth + Security / `INC-001`, `INC-003` / `FEAT-003`, `FEAT-009` | Validação HMAC de cookie assinado (dev e `__Secure-`) em `revoked_session_notices`, `PostgresRateLimiter` em `rate_limit_buckets` (compatível com serverless/VPS) e *pruning* lazy; **integração (`obrigatório`)** validando 2º login derrubando 1º com aviso, `429` sob rajada e limpeza de expirados. | Baixo com estado compartilhado no PostgreSQL. |
+| **`QRSK-008`** | **Quebra de layout mobile (`360px`), falha de SEO/Open Graph ou lentidão em 4G** (`PRD` `RNF01`, `RNF02`, `DEC-07`, `DEC-08`, `DEC-25`; `PRD-RVW-011`/`014`) | Média / Médio | UI + SSR / `INC-001`–`INC-004` / `FEAT-007`, `FEAT-004`, `FEAT-005`, `FEAT-011`, `FEAT-008`, `FEAT-010` | Mobile-first com tokens Paper/`apple-design`, Manifest PWA, SSR/OG e imagens WebP UUIDv4 CDN; **E2E Playwright `360×800` (`obrigatório`)** + **auditoria Lighthouse 4G (`obrigatório` em `FEAT-010`)**. | Médio em celulares antigos reais (mitigado por validação exploratória em smartphone físico). |
+| **`QRSK-009`** | **Quebra de build no CI sem banco, indisponibilidade ou perda de dados sem restore testado** (`PRD` `RNF05`, `DEC-25`; `TP-RVW-006`, `LAC-OP-02`) | Média / Alto | CI + Infra / `INC-000`, `INC-001`, `INC-004` / `FND-001`, `FEAT-007`, `FEAT-010` | `force-dynamic` em rotas DB, CI com `postgres:16` + `next build` sem banco, backup automático diário e **ensaio real de restauração (`RTO <= 4h`) (`obrigatório` em `FEAT-010`)**. | Bloqueado para produção até fechamento de `ADR-004` em `INC-004`. |
+| **`QRSK-010`** | **Vazamento de PII pós-anonimização LGPD (em `webhook_events`/`audit_logs`), falha na troca de e-mail ou descumprimento CDC/takedown** (`PRD` `RN12`, `RNF06`, `DEC-20`, `DEC-24`; `TP-RVW-014`) | Baixa / Alto | Auth + Billing + Admin / `INC-001`, `INC-003` / `FEAT-002`, `FEAT-003`, `FEAT-007`, `FEAT-008` | Anonimização transacional de `users`/comentários preservando registros fiscais, *allowlist* técnica anti-PII em `webhook_events`/`audit_logs`, troca de e-mail verificada e takedown 24h–48h; **integração (`obrigatório`)** + revisão manual dos textos legais (`D05`). | Depende de publicação dos documentos legais definitivos (`D05`). |
+| **`QRSK-011`** | **Distorção de KPIs comerciais (misturar cortesia com faturamento), duplicação de `public_page_views_daily` ou perda de visibilidade de erros** (`PRD` Seção 12.2, `DEC-14`; `TP-RVW-014`, `TP-RVW-015`) | Baixa / Médio | Admin + Observabilidade / `INC-000`, `INC-001`, `INC-003` / `FND-002`, `FEAT-007`, `FEAT-009` | Separação estrita `grant_type = 'courtesy'` vs `paid`, `UNIQUE NULLS NOT DISTINCT` em `public_page_views_daily` e tabela `platform_error_events` (30d); **integração (`obrigatório`)**. | Baixo. |
 
 ---
 
 ## 5. Estratégia por camada e tipos de teste
 
-Estratégia definida exclusivamente para as camadas aprovadas no `TECHNICAL_PLAN.md`:
+Estratégia estritamente alinhada às camadas do `TECHNICAL_PLAN.md` v2.1:
 
 | Camada | Tipo de teste / validação | Classificação | Foco principal |
 |---|---|---|---|
-| **Domínio puro** (`src/modules/*` regras e cálculos) | Testes unitários (Vitest) | `obrigatório` | Pontuação simples/ponderada, anulação/em branco, vínculo em 2 camadas, cálculo de validade (`max(exam_date + 30d, 180d)`), schemas Zod (importação JSON e gate editorial). |
-| **Persistência e Serviços** (Drizzle + PostgreSQL de teste) | Testes de integração (Vitest + Postgres) | `obrigatório` | Guards RBAC/ABAC (`access_grants`), sigilo de gabarito, retomada de simulado (`attempt_questions`), índice único de alternativa correta, versionamento, filtro de erros, anonimização LGPD, sessões simultâneas. |
-| **Contratos e Webhooks** (`/api/*`, `StorageProvider`, `PaymentProvider`, CLI) | Testes de contrato / integração | `obrigatório` (nas rotas críticas) | `/api/health`, segurança anti-Path Traversal em `/api/media`, assinatura HMAC + idempotência + race condition de Pix, contrato `QuestionBatchImportSchema` compartilhado com `scripts/content-cli`. |
-| **Fluxos críticos ponta a ponta (UI + Servidor)** | Testes E2E (Playwright, viewport 360px) | `obrigatório` (somente 3–4 fluxos críticos) | (1) Aluno cortesia: login → Modo Estudo → Simulado (fechar/retomar/finalizar) → Desempenho; (2) Admin: importar JSON → aprovar → conceder cortesia → resolver reporte; (3) Visitante: degustação 5 questões sem login → início de checkout Pix simulado. |
-| **UI, Responsividade e Curadoria** | Validação exploratória/manual em celular real | `recomendado` (obrigatório antes de abrir vendas) | Leitura de enunciados longos, imagens e texto-base em smartphone Android/iOS real; conferência manual dos 6 critérios em questões assistidas por IA. |
-| **Carga / Stress distribuído** | Testes de carga (k6/Artillery) | `futuro` | `Não aplicável` ao MVP (tráfego inicial municipal coberto por índices SQL e nó único); reavaliar na Fase 2/3 se houver picos estaduais. |
+| **Domínio puro** (`src/modules/*` regras, cálculos, schemas Zod) | Testes unitários (Vitest) | `obrigatório` | Elegibilidade `getEligibleQuestionsQuery` (`ADR-003`), nota ponderada vs simples, validade Pré-Edital/adiamento, parser JSON/CSV + Zod, recomendações por regras, sanitização Markdown XSS, *allowlist* anti-PII. |
+| **Persistência e Serviços** (Drizzle + PostgreSQL 16 real) | Testes de integração (Vitest + `postgres:16`) | `obrigatório` | Better Auth (sem `cookieCache`, `email_verified`, `role` travado, sessão única dev/`__Secure-`, troca de e-mail, LGPD anti-PII), ABAC `access_grants`, sigilo de gabarito, índice único de gabarito, `reconcileExpiredAttempts`, histórico congelado com selos, RF08 completo, `PostgresRateLimiter` + pruning, KPIs com cortesia isolada e `UNIQUE NULLS NOT DISTINCT`. |
+| **Contratos e Integrações** (`/api/*`, `StorageProvider`, `PaymentProvider`) | Testes de contrato / integração | `obrigatório` (nas fronteiras críticas) | `/api/health`, segurança anti-Path Traversal e *magic bytes* em `/api/media`, webhook Mercado Pago (HMAC, idempotência, `pg_advisory_xact_lock`, troca Pix↔Cartão, estorno de duplicata fora da transação SQL, revogação estorno/chargeback). |
+| **Fluxos críticos ponta a ponta (UI + Servidor)** | Testes E2E (Playwright, `360×800` e desktop) | `obrigatório` (4 fluxos críticos enxutos) | (1) Visitante: catálogo/Pré-Edital/pesos → 5 questões grátis sem login → SEO/OG; (2) Candidato: cadastro verificado → checkout Pix/Cartão mock → Modo Estudo → Simulado Completo (retomar/auto-finalizar) → Revisão RF08 → Desempenho/reporte/avaliação 1–5 → troca e-mail → exclusão LGPD; (3) Admin: importar CSV/JSON → aprovar em lote → trava 100 → cortesia → adiamento → takedown (alertas `< 5`/`< 100`) → KPIs/erros; (4) Sessão única derrubando 1º navegador com aviso. |
+| **Usabilidade móvel, curadoria e homologação real** | Validação exploratória / manual | `obrigatório` (antes do lançamento em `INC-004`) | Teste em smartphone físico (Android/iOS), prévia real de links no WhatsApp/Instagram, revisão editorial do acervo inicial de Itaberaí – GO, Sandbox/Produção Mercado Pago e ensaio de restauração de backup. |
+| **Carga / Stress distribuído** | Testes de carga (k6/Artillery) | `futuro` | `Não aplicável` ao MVP (escala municipal atendida por PostgreSQL 16 indexado); reavaliar na Fase 3. |
 
 ---
 
 ## 6. Segurança, autenticação, dados e logs
 
-Alinhado estritamente ao `TECHNICAL_PLAN.md` Seções 7, 9 e 10 (**Better Auth com e-mail/senha + sessões em PostgreSQL + cookies HTTP-only + RBAC `student`/`admin` + ABAC `access_grants`** — sem cenários de OAuth, SSO ou API key):
+Aderente estritamente ao `TECHNICAL_PLAN.md` v2.1 Seções 7, 9 e 10 (**Better Auth e-mail/senha + sessões em PostgreSQL sem `cookieCache` + cookies `HttpOnly`/`Secure`/`SameSite=Lax` + RBAC `candidate`/`admin` + ABAC `access_grants` + Mercado Pago SAQ-A + `PostgresRateLimiter`** — sem cenários de OAuth, SSO ou API key):
 
 ### Cenários mínimos obrigatórios de identidade e autorização
-1. **Acesso sem credencial:** rotas `/estudar/*`, `/simulados/*`, `/conta`, `/admin/*` e Server Actions protegidas recusam requisições sem sessão (`401` ou redirecionamento seguro sem vazar dados).
-2. **Credencial inválida:** login com senha incorreta ou e-mail inexistente retorna erro genérico (sem enumeração de contas) e não cria sessão.
-3. **Usuário sem permissão:**
-   - `student` tentando acessar `/admin/*` ou invocar Server Actions administrativas recebe `403`.
-   - `student` autenticado sem `access_grant` ativo (ausente, `expired`, `revoked` ou `user.status = suspended`) recebe `403` ao tentar ler questões pagas, enviar resposta ou iniciar simulado daquele cargo.
-   - Visitante anônimo tentando acessar qualquer questão fora das 5 cadastradas em `position_sample_questions` recebe `401/403`.
-4. **Usuário autorizado:** `student` com `access_grant` ativo (`paid` ou `courtesy`) acessa apenas os cargos liberados; `admin` acessa painel administrativo com registro em `audit_logs`.
-5. **Sessões simultâneas (`FEAT-009`):** login adicional acima de `MAX_CONCURRENT_SESSIONS` encerra sessão mais antiga e exibe aviso específico ao dispositivo desconectado.
+1. **Acesso sem credencial:** rotas `/estudar/*`, `/simulados/*`, `/revisao/*`, `/desempenho/*`, `/conta`, `/minhas-compras`, `/checkout/*`, `/admin/*` e Server Actions protegidas recusam acesso anônimo (`401` ou redirecionamento seguro sem vazar dados).
+2. **Credencial inválida / e-mail não verificado:** senha incorreta ou e-mail inexistente retornam mensagem genérica (sem enumeração); conta com `email_verified = false` não obtém sessão nem inicia checkout.
+3. **Proteção de escalação e usuário sem permissão:**
+   - payload de cadastro tentando enviar `role: "admin"` ou `status` é rejeitado/ignorado (`input: false`);
+   - `candidate` acessando `/admin/*` ou Server Actions administrativas recebe `403`;
+   - `candidate` sem `access_grant` ativo (ausente, `expired`, `revoked` ou `users.status = 'suspended'`) recebe `403` em Modo Estudo, Simulados, Revisão RF08, Desempenho, reporte e avaliação;
+   - visitante anônimo tentando ler questão fora de `position_sample_questions` (`status = 'published'`) recebe `401/403`.
+4. **Usuário autorizado:** `candidate` verificado com `access_grant` ativo (`paid`, `courtesy` ou `pre_edital_exchange`) acessa exclusivamente os cargos liberados; `admin` autenticado opera backoffice com registro em `audit_logs`.
+5. **Sessão única, troca de e-mail, suspensão e LGPD:** 2º login revoga imediatamente a 1ª sessão (sem atraso de cache) e exibe aviso amigável em dev e `__Secure-`; troca de e-mail exige confirmação no novo endereço; suspensão/LGPD encerram sessão na requisição seguinte.
 
-### Dados, sigilo e logs
-- **Sigilo de gabarito:** teste automatizado garante ausência das propriedades `is_correct` e campos de explicação nos payloads de leitura durante resolução (`QuestionForSolving`).
-- **Higiene de logs (`obrigatório`):** verificação de código e testes garantindo que senhas, tokens de sessão, `BETTER_AUTH_SECRET`, `DATABASE_URL`, segredos HMAC e payloads integrais sensíveis nunca sejam escritos no logger estruturado.
-- **Integridade de banco:** validação via teste de integração da constraint de alternativa correta única (`TP-RVW-008`) e da unicidade em `webhook_events` e Pix pendente (`TP-RVW-004`).
+### Proteção de dados sensíveis, PCI e logs
+- **Sigilo de gabarito (`obrigatório`):** teste automatizado verifica ausência de `is_correct` e explicações em `QuestionForSolvingDTO`.
+- **PCI SAQ-A (`obrigatório`):** revisão de código e testes garantem que nenhum endpoint/action recebe ou persiste PAN/CVV de cartão e que CPF eventualmente exigido pelo Mercado Pago não é persistido em `users`.
+- **Higiene de logs e JSONB (`obrigatório`):** testes verificam que logger JSON, `platform_error_events`, `webhook_events.payload_json` (allowlist técnica) e `audit_logs.diff_json` nunca gravam senhas, tokens, `BETTER_AUTH_SECRET`, `DATABASE_URL`, segredos HMAC ou PII bruta (e-mail/nome/telefone/CPF).
 
 ---
 
 ## 7. Uploads, UI e acessibilidade
 
-Aplicável ao projeto (há upload de imagens de capa/enunciado/texto-base e interface web mobile-first):
+Aplicável ao projeto (upload de imagens de capas/enunciados/textos-base e interface web responsiva mobile-first com Design System Paper/`apple-design`):
 
-- **Validação de upload e entrega de arquivos (`obrigatório` em `FND-002` e `FEAT-002`):**
-  - Aceitar apenas MIME types de imagem permitidos (`image/jpeg`, `image/png`, `image/webp`) com validação de tamanho máximo (ex.: 2 MB) e geração de chave UUID não previsível.
-  - Testar explicitamente rejeição de arquivos não-imagem, arquivos acima do limite e tentativas de Path Traversal (`../`, barras invertidas, caminhos absolutos) em `GET /api/media/[...key]`.
-- **Responsividade mobile (`obrigatório` em `FEAT-004`, `FEAT-005`, `FEAT-007`):**
-  - Verificação automatizada (Playwright) e visual em viewport **360×800** garantindo ausência de rolagem horizontal indesejada em enunciados, textos-base compartilhados, imagens e botões de alternativa.
-- **Estados de interface (`recomendado` / verificado nas telas críticas):**
-  - Toda tela de listagem, estudo, simulado e checkout deve apresentar explicitamente os 4 estados: *carregando (loading)*, *vazio (empty state útil)*, *erro amigável com recuperação* e *sucesso*.
-- **Acessibilidade básica (`recomendado`):**
-  - Uso dos primitivos acessíveis do shadcn/ui (Radix), navegação por teclado em formulários/alternativas, `alt` descritivo em imagens de enunciado, contraste legível e áreas de toque confortáveis no celular.
+- **Validação de uploads e entrega de arquivos (`obrigatório` em `FND-002` e `FEAT-002`):**
+  - Aceitar exclusivamente `image/jpeg`, `image/png` e `image/webp` validados por ***magic bytes***, limite máximo `2 MB`, nomes UUIDv4 gerados no servidor;
+  - Testar rejeição de arquivos não-imagem, arquivos `> 2 MB` e ataques Path Traversal (`../`, `\`, `%2e%2e`, symlinks) em `GET /api/media/[...key]`, validando cabeçalhos `X-Content-Type-Options: nosniff` e `Content-Security-Policy: default-src 'none'`.
+- **Responsividade mobile e instalabilidade (`obrigatório` em `FEAT-007`, `FEAT-004`, `FEAT-005`, `FEAT-011`, `FEAT-008`):**
+  - Viewport **`360×800`** (Playwright) e desktop sem rolagem horizontal indevida em enunciados, tabelas Markdown simples, textos-base compartilhados, imagens e controles de alternativa;
+  - Conferência do `manifest.webmanifest` (`/manifest.webmanifest`) válido para instalação na tela inicial sem registrar cache offline de provas (`DEC-07`).
+- **Estados de interface (`recomendado` / checado nas telas críticas):** todas as telas principais devem tratar explicitamente os estados *carregando (loading)*, *vazio (empty state útil)*, *erro amigável com ação de recuperação* e *sucesso*.
+- **Acessibilidade (`recomendado`, alinhado à skill `apple-design`):** contraste mínimo WCAG `>= 4.5:1` em texto normal (`>= 3:1` em texto grande/negrito), áreas de toque mínimas de `44×44px` no mobile, nunca comunicar acerto/erro apenas por cor (sempre ícone + rótulo), navegação por teclado em desktop e `alt` descritivo em imagens de enunciado.
 
 ---
 
 ## 8. Ambientes, dados de teste e evidências
 
 - **Ambientes previstos:**
-  1. **Local de desenvolvimento (`INC-000`+):** Next.js local + PostgreSQL local (Docker Compose ou nativo) + `LocalDiskStorageProvider` + `ConsoleEmailProvider`.
-  2. **Banco isolado de testes (Vitest/Playwright):** schema/database PostgreSQL dedicado de teste (`DATABASE_URL_TEST`) limpo por suite/transação para nunca contaminar dados locais.
-  3. **Homologação Pix (`INC-002`):** credenciais Sandbox do Mercado Pago + `MockPaymentAdapter` para testes determinísticos em CI.
-  4. **Produção (`INC-003` — `bloqueado` até `ADR-004`):** ambiente final com HTTPS, storage cloud, e-mail real e backup/restore validados.
-- **Dados de teste (fixtures/seed determinístico):**
-  - Massa sintética mínima (sem PII real): 1 banca, 1 concurso `pre_edital` (Itaberaí – GO), 2 cargos de escolaridades distintas, 3 disciplinas com pesos, 15+ questões publicadas (incluindo 1 texto-base compartilhado, 1 imagem, 1 anulada e 5 amostras em `position_sample_questions`), 1 usuário `admin`, 1 `student` com cortesia e 1 `student` sem acesso.
-- **Evidências exigidas no `$pda-validate` (P-16):** saída real dos comandos executados (sem logs forjados), relatório de testes passando, checagem de `git diff` no escopo da task e, para tarefas de UI/produção, validação em 360px / evidência de restore/Lighthouse quando aplicável.
+  1. **Desenvolvimento Local (`INC-000`–`INC-003`):** Next.js local (`Node.js v24.19.0`) + PostgreSQL 16 via `docker-compose.yml` (`Docker v29.9.3`) + `LocalDiskStorageProvider` + `ConsoleEmailAdapter` + `MockPaymentAdapter` + `PostgresRateLimiter`.
+  2. **Banco Isolado de Testes (Local e CI GitHub Actions):** service container `postgres:16` / database dedicado `DATABASE_URL_TEST` com migrations Drizzle reais aplicadas a cada execução e limpeza isolada entre suítes.
+  3. **Homologação (`INC-003`/`INC-004`):** ambiente isolado com **Sandbox oficial do Mercado Pago** (Pix + Cartão de teste + webhooks/estorno) e ensaio de backup/restore.
+  4. **Produção (`INC-004` — `bloqueado` até `ADR-004`):** hospedagem comercial, HTTPS, domínio + SPF/DKIM/DMARC, Cloudflare R2, Resend, backup automático diário e monitor `/api/health`.
+- **Massa sintética determinística (sem PII real):** 1 banca, 1 concurso Pré-Edital (Itaberaí – GO, `exam_date = null` e cenário com data), 2 cargos de escolaridades distintas com pesos configurados, 3+ disciplinas, questões `published` cobrindo múltipla escolha 4/5, Certo/Errado, tabela Markdown, imagem, texto-base, 1 questão `in_review`, 1 `annulled`, 1 `removed` e 5 amostras em `position_sample_questions`, 1 `admin`, 1 `candidate` com acesso pago/cortesia, 1 `candidate` sem acesso e 1 conta com `email_verified = false`.
+- **Evidências obrigatórias no `$pda-validate` (P-16):** saída real e integral dos comandos executados, relatório de testes verdes, conferência de `git diff` no escopo da task, evidência de viewport `360px` para tarefas de UI e evidências de Lighthouse 4G / ensaio de restore / Sandbox-Prod Mercado Pago em `INC-004`.
 
 ---
 
 ## 9. Estratégia do Incremento 0 (`INC-000`)
 
-Validação mínima e objetiva para encerrar `INC-000` (`FND-001`, `FND-002`, `FND-003`) sem burocracia:
-
-- **`FND-001` (`obrigatório`):** `lint`, `typecheck`, teste smoke unitário Vitest e `next build` passando sem `DATABASE_URL` configurada; workflow de CI verde no GitHub Actions.
-- **`FND-002` (`obrigatório`):** migration inicial aplicada em PostgreSQL local limpo; `GET /api/health` retornando `200 OK` (e `503` se desconectado); teste de upload/leitura local + bloqueio de Path Traversal em `GET /api/media/[...key]`.
-- **`FND-003` (`obrigatório`):** testes de integração de cadastro, login, credencial inválida, link de recuperação logado no `ConsoleEmailProvider`, bloqueio de `student`/anônimo em rota `/admin` e permissão para `admin`.
+Validação objetiva e enxuta para encerrar `INC-000` (`FND-001`–`FND-003`):
+- **`FND-001` (`obrigatório`):** `lint`, `typecheck`, smoke test Vitest e `next build` passando **sem `DATABASE_URL`**, manifest válido, layout base sem overflow em `360px` e CI GitHub Actions verde com service container `postgres:16`.
+- **`FND-002` (`obrigatório`):** `docker compose up -d` + migrations Drizzle limpas, `GET /api/health` retornando `200 OK` (e `503` sem DB), gravação sanitizada em `platform_error_events`, upload/leitura local validando *magic bytes*/2 MB e bloqueio `400/403` para Path Traversal em `GET /api/media/[...key]`.
+- **`FND-003` (`obrigatório`):** Better Auth com `session.cookieCache` desabilitado, bloqueio de login com `email_verified = false`, rejeição de `role` em signup (`input: false`), criação do primeiro admin via `scripts/seed-admin.ts` e RBAC bloqueando anônimo/`candidate` em `/admin/*`.
 
 ---
 
 ## 10. Estratégia dos incrementos futuros e regressão
 
-- **Suíte de regressão contínua (executada a cada PR / encerramento de feature):**
-  - *Após `INC-000`:* auth/RBAC + anti-Path Traversal + `lint`/`typecheck`/`build`.
-  - *Após `INC-001`:* soma-se regressão automática de `requireActivePositionAccess`, sigilo de gabarito, vínculo em 2 camadas, pontuação/pesos/retomada de simulado e E2E mobile de estudo/simulado.
-  - *Após `INC-002`:* soma-se regressão de isolamento da degustação, webhook Pix (HMAC/idempotência/corrida/estorno), limite de sessões simultâneas e anonimização LGPD.
-- **Gate de promoção entre incrementos:**
-  - `INC-001` → uso real por testadores cortesia: exige todos os gates de `FEAT-001`–`FEAT-005` verdes + validação manual em celular real com lote inicial revisado.
-  - `INC-002` → `INC-003`: exige aprovação de `FEAT-007`–`FEAT-009` + fechamento de `ADR-004`.
-  - `INC-003` → abertura comercial pública: exige teste real de restore de backup, HTTPS, monitoramento `/api/health`, Lighthouse 4G e ciclo Pix real (compra + estorno/revogação).
+- **Regressão cumulativa executada a cada PR e fechamento de feature:**
+  - *Após `INC-000`:* `lint` + `typecheck` + `next build` sem banco + auth/RBAC + anti-Path Traversal.
+  - *Após `INC-001`:* soma regressão de elegibilidade `ADR-003`, índice único de gabarito, JSON/CSV `in_review`, XSS, takedown + alertas, sessão única (dev/`__Secure-`), troca de e-mail, LGPD anti-PII, ABAC cortesia/suspensão e isolamento da demo 5 questões.
+  - *Após `INC-002`:* soma regressão de sigilo de gabarito, reporte/avaliação 1–5, 3 formatos de simulado, `reconcileExpiredAttempts`, histórico congelado com selos e RF08 completo (favoritas, erradas, listas pessoais).
+  - *Após `INC-003`:* soma regressão do ciclo Mercado Pago Pix+Cartão (troca na mesma `order`, `pg_advisory_xact_lock`, HMAC, idempotência, estorno de duplicata fora da transação, validade Pré-Edital/adiamento, revogação estorno/chargeback, troca Pré-Edital), `PostgresRateLimiter` e precisão de KPIs/erros.
+- **Gate da entrega única externa (`INC-004` / `DEC-26`):** exige 100% da regressão de `INC-000`–`INC-003` verde + `ADR-004` concluída + `D01`–`D06` fechadas + ensaio de restore de backup (`RTO <= 4h`) + Lighthouse Mobile 4G aprovado + homologação real Mercado Pago (Pix + Cartão + estorno) + validação manual em smartphone real.
 
 ---
 
 ## 11. Matriz de qualidade por `FEAT-###`
 
-| Feature | Incremento | Unitário | Integração / Contrato | E2E (360px) | Manual / Exploratório | Riscos cobertos |
+| Feature | Incremento | Unitário | Integração / Contrato | E2E (`360×800`) | Manual / Exploratório | Riscos cobertos |
 |---|---|---|---|---|---|---|
-| `FEAT-001` (Catálogo/Matriz) | `INC-001` | `recomendado` | `obrigatório` (CRUD, slugs, RBAC) | `não aplicável` | `recomendado` | `QRSK-002` |
-| `FEAT-002` (Questões/Importador/Curadoria) | `INC-001` | `obrigatório` (2 camadas, Zod, XSS) | `obrigatório` (import, índice único, upload, versionamento) | `recomendado` | `obrigatório` (revisão 6 critérios) | `QRSK-003`, `QRSK-005` |
-| `FEAT-003` (Usuários/Cortesia/ABAC) | `INC-001` | `recomendado` | `obrigatório` (`requireActivePositionAccess`, auditoria) | `não aplicável` | `recomendado` | `QRSK-002` |
-| `FEAT-004` (Modo Estudo/Reportes/Desempenho) | `INC-001` | `obrigatório` (estatísticas, 3 fracos) | `obrigatório` (sigilo gabarito, filtro erros, reportes) | `obrigatório` | `obrigatório` (celular real) | `QRSK-001`, `QRSK-002`, `QRSK-008` |
-| `FEAT-005` (Modo Simulado 2 formatos) | `INC-001` | `obrigatório` (pesos, em branco, anulada) | `obrigatório` (retomada `attempt_questions`, timer, sigilo) | `obrigatório` | `obrigatório` (celular real) | `QRSK-001`, `QRSK-004`, `QRSK-008` |
-| `FEAT-006` (Script CLI IA offline) | `INC-001` | `obrigatório` (output válido no schema, mock LLM) | `não aplicável` | `não aplicável` | `obrigatório` (revisão humana do JSON gerado) | `QRSK-005` |
-| `FEAT-007` (Vitrine SEO/Degustação/Legais) | `INC-002` | `não aplicável` | `obrigatório` (isolamento 5 amostras, build sem DB) | `obrigatório` | `obrigatório` (preview WhatsApp/OG, textos legais) | `QRSK-001`, `QRSK-008`, `QRSK-009`, `QRSK-010` |
-| `FEAT-008` (Checkout Pix/Webhooks/Prorrogação) | `INC-002` | `obrigatório` (validade 180d/30d, prorrogação) | `obrigatório` (HMAC, idempotência, corrida Pix, estorno, reconciliação) | `obrigatório` (checkout mock/sandbox) | `obrigatório` (Sandbox MP) | `QRSK-002`, `QRSK-006` |
-| `FEAT-009` (Sessões/Rate Limit/LGPD/Takedown) | `INC-002` | `recomendado` | `obrigatório` (sessão+aviso, 429, LGPD, takedown) | `recomendado` | `recomendado` | `QRSK-007`, `QRSK-010` |
-| `FEAT-010` (Infra/Deploy Produção) | `INC-003` | `não aplicável` | `obrigatório` (adaptadores S3/Resend, `/api/health`) | `recomendado` (smoke prod) | `obrigatório` (restore DB, Lighthouse 4G, Pix real) | `QRSK-003`, `QRSK-006`, `QRSK-008`, `QRSK-009` |
+| `FEAT-001` (Catálogo/Pré-Edital/Pesos/Elegibilidade) | `INC-001` | `obrigatório` (`ADR-003`, trava 100) | `obrigatório` (CRUD, alertas queda/`< 5`, RBAC) | `não aplicável` | `recomendado` | `QRSK-002`, `QRSK-005` |
+| `FEAT-002` (Acervo/JSON+CSV/Editorial/Takedown) | `INC-001` | `obrigatório` (JSON/CSV, Zod, XSS) | `obrigatório` (índice gabarito, `in_review`, upload, revisões, takedown) | `recomendado` | `obrigatório` (revisão editorial) | `QRSK-003`, `QRSK-005`, `QRSK-010` |
+| `FEAT-003` (Sessão Única/Troca E-mail/LGPD/Cortesia) | `INC-001` | `recomendado` | `obrigatório` (sessão dev/`__Secure-`, pruning, LGPD anti-PII, ABAC, cortesia/suspensão) | `obrigatório` (sessão única + LGPD) | `recomendado` | `QRSK-002`, `QRSK-007`, `QRSK-010` |
+| `FEAT-007` (Vitrine SEO/OG/Legais/Demo 5 Grátis) | `INC-001` | `não aplicável` | `obrigatório` (isolamento 5 amostras, sigilo, `NULLS NOT DISTINCT`, build sem DB) | `obrigatório` (`360px`, SEO/OG) | `obrigatório` (preview WhatsApp, textos `D05`) | `QRSK-001`, `QRSK-008`, `QRSK-009`, `QRSK-010`, `QRSK-011` |
+| `FEAT-004` (Modo Estudo/Desempenho/Reporte/Avaliação) | `INC-002` | `obrigatório` (estatísticas, evolução, regras) | `obrigatório` (sigilo, ABAC, 4/5 + C/E, reporte, avaliação 1–5) | `obrigatório` (`360px`) | `obrigatório` (smartphone real) | `QRSK-001`, `QRSK-002`, `QRSK-008` |
+| `FEAT-005` (Simulados 3 Formatos + Histórico Congelado) | `INC-002` | `obrigatório` (pesos, nota simples, branco) | `obrigatório` (sigilo, 1 ativo, retomada, `reconcileExpiredAttempts`, selos congelados) | `obrigatório` (`360px`) | `obrigatório` (smartphone real) | `QRSK-001`, `QRSK-004`, `QRSK-008` |
+| `FEAT-011` (Revisão Completa RF08) | `INC-002` | `não aplicável` | `obrigatório` (favoritas, Caderno Erradas, listas pessoais, persistência, ABAC) | `obrigatório` (`360px`) | `recomendado` | `QRSK-002`, `QRSK-004`, `QRSK-008` |
+| `FEAT-008` (Mercado Pago Pix+Cartão/Webhooks/Validade) | `INC-003` | `obrigatório` (validade 180d/30d, adiamento, allowlist anti-PII) | `obrigatório` (lock, troca Pix↔Cartão, HMAC, idempotência, estorno duplicata fora TX, revogação, troca Pré-Edital) | `obrigatório` (checkout mock) | `obrigatório` (Sandbox MP) | `QRSK-002`, `QRSK-006`, `QRSK-010` |
+| `FEAT-009` (`PostgresRateLimiter` + KPIs/Erros Admin) | `INC-003` | `recomendado` | `obrigatório` (`429` Postgres, pruning, cortesia isolada, KPIs, `platform_error_events`) | `recomendado` | `recomendado` | `QRSK-007`, `QRSK-011` |
+| `FEAT-010` (Produção `ADR-004` + Homologação Única) | `INC-004` | `não aplicável` | `obrigatório` (adaptadores R2/Resend, `/api/health`) | `recomendado` (smoke prod) | `obrigatório` (restore `<= 4h`, Lighthouse 4G, MP real Pix+Cartão+estorno) | `QRSK-003`, `QRSK-006`, `QRSK-008`, `QRSK-009` |
 
 ---
 
 ## 12. Comandos reais (`QCMD-###`) e quality gates
 
-> **Estado atual:** codebase ainda não iniciado (`pre-codebase`). Conforme o contrato PDA P-08, **nenhum comando real foi inventado** — todos constam abaixo como `comando a definir` até que `INC-000` crie `package.json`, `drizzle.config.ts` e `.github/workflows/`.
+> **Estado atual:** codebase não iniciado (`pre-codebase`). Seguindo estritamente o contrato PDA P-08, **nenhum comando foi inventado** — todos permanecem como `comando a definir` até que `INC-000` crie `package.json`, `drizzle.config.ts`, `playwright.config.*` e `.github/workflows/ci.yml`.
 
-| ID | Comando e diretório | Finalidade e risco coberto | Evidência atual | Status | Classificação |
+| ID | Comando e diretório | Finalidade e risco coberto | Fonte da evidência | Status | Classificação |
 |---|---|---|---|---|---|
 | `QCMD-001` | `comando a definir` (raiz `.`) | Lint de código/estilo (`FND-001`) | `package.json` inexistente | `comando a definir` | `obrigatório` |
-| `QCMD-002` | `comando a definir` (raiz `.`) | Verificação estrita TypeScript (`FND-001`, DTOs seguros `QRSK-001`) | `package.json` / `tsconfig.json` inexistentes | `comando a definir` | `obrigatório` |
-| `QCMD-003` | `comando a definir` (raiz `.`) | Suíte de testes unitários Vitest (`QRSK-004`, `QRSK-005`, `QRSK-006`) | `package.json` inexistente | `comando a definir` | `obrigatório` |
-| `QCMD-004` | `comando a definir` (raiz `.`) | Suíte de testes de integração Vitest + PostgreSQL de teste (`QRSK-001`–`QRSK-007`, `QRSK-010`) | `package.json` inexistente | `comando a definir` | `obrigatório` |
-| `QCMD-005` | `comando a definir` (raiz `.`) | Build de produção Next.js seguro sem `DATABASE_URL` (`QRSK-009`) | `package.json` inexistente | `comando a definir` | `obrigatório` |
-| `QCMD-006` | `comando a definir` (raiz `.`) | Aplicação de migrations Drizzle em banco limpo (`FND-002`, `QRSK-005`) | `drizzle.config.ts` inexistente | `comando a definir` | `obrigatório` |
-| `QCMD-007` | `comando a definir` (raiz `.`) | Suíte E2E Playwright em viewport mobile 360px (`QRSK-008`) | `playwright.config.*` inexistente | `comando a definir` | `obrigatório` (a partir de `FEAT-004`) |
-| `QCMD-008` | `comando a definir` (ambiente prod) | Auditoria Lighthouse mobile 4G em páginas públicas/estudo (`QRSK-008`) | `INC-003` não iniciado | `comando a definir` | `bloqueado` *(desbloqueado em `FEAT-010`)* |
+| `QCMD-002` | `comando a definir` (raiz `.`) | Type-check estrito TypeScript (`FND-001`, DTOs `QRSK-001`) | `tsconfig.json` inexistente | `comando a definir` | `obrigatório` |
+| `QCMD-003` | `comando a definir` (raiz `.`) | Suíte unitária Vitest (`QRSK-004`, `QRSK-005`, `QRSK-006`) | `package.json` inexistente | `comando a definir` | `obrigatório` |
+| `QCMD-004` | `comando a definir` (raiz `.`) | Suíte de integração Vitest contra `postgres:16` (`QRSK-001`–`QRSK-011`) | `package.json` inexistente | `comando a definir` | `obrigatório` |
+| `QCMD-005` | `comando a definir` (raiz `.`) | Build de produção Next.js sem `DATABASE_URL` (`QRSK-009`) | `package.json` inexistente | `comando a definir` | `obrigatório` |
+| `QCMD-006` | `comando a definir` (raiz `.`) | Aplicação de migrations Drizzle em PostgreSQL 16 limpo (`FND-002`, `QRSK-005`) | `drizzle.config.ts` inexistente | `comando a definir` | `obrigatório` |
+| `QCMD-007` | `comando a definir` (raiz `.`) | Suíte E2E Playwright mobile `360×800` e desktop (`QRSK-008`) | `playwright.config.*` inexistente | `comando a definir` | `obrigatório` (a partir de `FEAT-007`) |
+| `QCMD-008` | `comando a definir` (raiz `.`) | Auditoria de contraste WCAG da skill `apple-design` nos tokens/telas (`QRSK-008`) | Tokens ainda não gerados no Paper/`FND-001` | `comando a definir` | `recomendado` |
+| `QCMD-009` | `comando a definir` (homologação/prod) | Auditoria Lighthouse Mobile Slow 4G (`QRSK-008`, `LAC-OP-02`) | `INC-004` não iniciado | `comando a definir` | `bloqueado` *(desbloqueado em `FEAT-010`)* |
 
 ### Quality Gates definidos
-- **Gate de Task (`$pda-validate`):** `QCMD-001` (lint) + `QCMD-002` (typecheck) + testes unitários/integração afetados (`QCMD-003`/`QCMD-004`) verdes.
-- **Gate de Feature (`FEAT-###`):** Gate de Task + `QCMD-005` (build) + `QCMD-006` (migrations em banco limpo, se houver alteração de schema) + `QCMD-007` (E2E quando obrigatório na Seção 11).
-- **Gate de Produção (`INC-003`):** todos os gates anteriores + `QCMD-008` (Lighthouse 4G) + evidência de backup/restore + homologação real de Pix/estorno.
+- **Gate de Task (`$pda-validate`):** `QCMD-001` (lint) + `QCMD-002` (typecheck) + `QCMD-003`/`QCMD-004` (unitários e integração afetados) verdes.
+- **Gate de Feature (`FEAT-###`):** Gate de Task + `QCMD-005` (build sem DB) + `QCMD-006` (migrations limpas se houve alteração de schema) + `QCMD-007` (E2E `360px` quando `obrigatório` na Seção 11).
+- **Gate de Liberação Única (`INC-004`):** todos os gates anteriores + `QCMD-009` (Lighthouse 4G) + evidência real de restauração de backup (`RTO <= 4h`) + homologação real Mercado Pago (Pix + Cartão + estorno).
 
 ---
 
 ## 13. Critérios de validação/homologação (`QHML-###`)
 
-- **`QHML-001` (Fundação e saúde local — `INC-000`):** em ambiente local limpo, banco sobe, migrations aplicam sem erro, `GET /api/health` responde `200 OK`, `lint`/`typecheck`/`test`/`build` passam sem banco no build e tentativas de Path Traversal em `GET /api/media/[...key]` retornam `400/403`.
-- **`QHML-002` (Autenticação e controle de acesso — `FND-003`, `FEAT-003`):** rotas `/admin/*` retornam `401/403` para anônimo e `student`; acesso a questões/simulados de um cargo é negado (`403`) sem `access_grant` ativo (ou quando expirado/revogado/usuário suspenso) e liberado quando `active` (`paid` ou `courtesy`), com registro em `audit_logs`.
-- **`QHML-003` (Sigilo de gabarito — `FEAT-004`, `FEAT-005`, `FEAT-007`):** respostas HTTP/Server Actions que retornam questões para resolução (degustação, Modo Estudo antes do envio e Modo Simulado `in_progress`) não contêm `is_correct` nem explicações no payload; explicações só aparecem após resposta/finalização.
-- **`QHML-004` (Curadoria, vínculo e integridade de questões — `FEAT-002`, `FEAT-006`):** importação de lote JSON (incluindo saída do CLI) bloqueia itens inválidos indicando erro por linha e salva itens válidos como `draft`; publicação exige preenchimento dos 6 critérios com `reviewed_by`/`reviewed_at`; banco rejeita 2 alternativas `is_correct = true` na mesma questão; sanitização neutraliza `<script>`/`onerror` em Markdown; vínculo em 2 camadas retorna apenas questões elegíveis + overrides.
-- **`QHML-005` (Estudo, Simulado retomável e Pontuação — `FEAT-004`, `FEAT-005`):** no Modo Estudo, filtro *"somente que errei"* exibe questões cuja última resposta foi errada e as remove após acerto; painel exibe aproveitamento geral/disciplina/assunto e 3 pontos mais fracos; nos Simulados Oficial e Rápido, fechar e reabrir o navegador restaura exatamente as mesmas questões (`attempt_questions`) e tempo restante; pontuação final calcula corretamente pesos, questões em branco (= 0) e anuladas (excluídas do denominador).
-- **`QHML-006` (Vitrine pública, pré-edital e degustação — `FEAT-007`):** páginas de concurso/cargo exibem contagem real de questões por disciplina, aviso explícito quando `status = pre_edital`, preço R$ 19,90, regra de validade e tags Open Graph (título, descrição, imagem); visitante sem login conclui exatamente as 5 questões de `position_sample_questions` e recebe `401/403` para qualquer questão fora da amostra.
-- **`QHML-007` (Ciclo financeiro Pix, validade e revogação — `FEAT-008`):** 2 requisições simultâneas de checkout Pix para o mesmo cargo geram no máximo 1 cobrança `pending` (reaproveitada por 30 min); webhook com HMAC inválido é rejeitado (`401`); webhook válido repetido é idempotente; pagamento aprovado libera `access_grant` com validade `max(exam_date + 30d, 180d)` (inclusive sem `exam_date`); botão de reconciliação confirma pedido pendente pago; reembolso/chargeback revoga o acesso imediatamente com `audit_logs`; atualização de `exam_date` prorroga acessos vinculados em lote.
-- **`QHML-008` (Sessões simultâneas, proteção anti-abuso e LGPD/Takedown — `FEAT-009`):** novo login acima de `MAX_CONCURRENT_SESSIONS` invalida sessão anterior e exibe aviso específico ao dispositivo desconectado; excesso de chamadas em login/checkout/questões retorna `429`; exclusão LGPD anonimiza PII preservando registros fiscais; Takedown despublica questão imediatamente com auditoria.
-- **`QHML-009` (Experiência mobile 360px — `FEAT-004`, `FEAT-005`, `FEAT-007`):** fluxos principais (degustação, Modo Estudo com imagem/texto-base, Simulado e checkout Pix) executam em viewport `360×800` sem rolagem horizontal e sem sobreposição de elementos clicáveis.
-- **`QHML-010` (Homologação de produção — `FEAT-010` / `INC-003`):** deploy publicado em HTTPS, `/api/health` monitorado externamente, backup do PostgreSQL restaurado com sucesso em teste documentado, Lighthouse mobile 4G atendendo `LCP < 2,5s` e `INP < 200ms`, e transação Pix real de teste aprovada, liberada e estornada com revogação automática verificada.
+- **`QHML-001` (Fundação local e segurança de mídia — `INC-000`):** em ambiente limpo (`docker compose up -d`), migrations aplicam sem erro, `GET /api/health` responde `200 OK` (`503` sem DB), `lint`/`typecheck`/`vitest`/`next build` (sem DB) passam, `platform_error_events` registra falhas sanitizadas e ataques Path Traversal (`../`, `%2e%2e`, symlinks) ou MIME inválido em `GET /api/media/[...key]` retornam `400/403`.
+- **`QHML-002` (Identidade Better Auth, sessão única e RBAC/ABAC — `FND-003`, `FEAT-003`):** cadastro exige `email_verified = true` antes de autenticar/comprar; envio de `role` no signup é ignorado; `scripts/seed-admin.ts` cria admin verificado; 2º login derruba imediatamente a 1ª sessão (sem atraso de cache) e exibe aviso amigável em dev e com prefixo `__Secure-`; troca de e-mail só efetiva após confirmação no novo endereço; `/admin/*` retorna `401/403` para anônimo/`candidate`; rotas pagas bloqueiam (`403`) sem `access_grant` ativo ou com conta suspensa.
+- **`QHML-003` (Catálogo, elegibilidade `ADR-003` e trava mínima — `FEAT-001`):** `getEligibleQuestionsQuery` retorna exatamente o mesmo conjunto para contador de prontidão, Modo Estudo e Simulados (respeitando `board_id` nulo em Pré-Edital, mesma banca + autorais/IA, `accept_other_boards`, escolaridade exata, `position_topics` vazio = todos e overrides); `sales_enabled = true` é bloqueado abaixo de `min_questions_for_sale` ou com disciplina vazia, mas cortesia manual continua liberada; queda posterior abaixo do mínimo ou `< 5` amostras válidas exibe alerta no admin sem pausar venda.
+- **`QHML-004` (Acervo, JSON/CSV, ciclo editorial e takedown — `FEAT-002`):** suporta 4/5 alternativas, Certo/Errado, Markdown com tabelas simples (neutralizando XSS), imagem UUIDv4 e texto-base compartilhado; importação JSON e CSV reporta erros por linha e persiste válidas em `in_review` (invisíveis ao candidato); banco impede 2 alternativas `is_correct = true`; aprovação individual/lote exige origem identificada e explicação própria; *takedown* (`removed`) oculta imediatamente a questão com `audit_logs`.
+- **`QHML-005` (Vitrine pública, Pré-Edital, SEO/OG e 5 questões grátis — `FEAT-007`):** visitante sem login navega por concursos/cargos vendo disciplinas, pesos, preço, aviso Pré-Edital e aviso de independência das bancas; responde exatamente as 5 questões `published` em `position_sample_questions` com feedback imediato (sem salvar histórico) e recebe `401/403` para qualquer outra questão; tags SEO/OG, `sitemap.xml`, `robots.txt`, páginas legais e links WhatsApp/e-mail renderizam corretamente; `public_page_views_daily` não duplica linhas com `NULL`.
+- **`QHML-006` (Sigilo de gabarito, Modo Estudo, Desempenho, Reporte e Avaliação — `FEAT-004`):** payloads de resolução antes do envio nunca contêm `is_correct` nem explicação; Modo Estudo filtra por disciplina/assunto/dificuldade/status e persiste em `user_answers`; painel exibe totais, aproveitamento por disciplina/assunto, evolução temporal e recomendações ordenadas pelas maiores dificuldades; reporte de erro aparece na fila admin e avaliação 1–5 estrelas atualiza média admin.
+- **`QHML-007` (Simulados 3 formatos, `reconcileExpiredAttempts` e histórico congelado — `FEAT-005`):** candidato executa Simulado Completo (nota ponderada por pesos), Personalizado (filtros configuráveis, nota simples) e caderno admin; gabarito é 100% inacessível enquanto `in_progress`; 2º simulado simultâneo no cargo é bloqueado; fechar/reabrir retoma `attempt_questions` e cronômetro contínuo; ao expirar, `reconcileExpiredAttempts` finaliza automaticamente (liberando novo simulado e consolidando `user_answers`/KPIs); correção de gabarito ou anulação posterior preserva nota antiga congelada com selo visual claro e atualiza novas tentativas.
+- **`QHML-008` (Revisão completa RF08 — `FEAT-011`):** candidato marca/desmarca favoritas, consulta e refaz questões no Caderno de Erradas (preservando histórico imutável) e cria/edita/exclui/pratica listas pessoais de revisão com persistência total entre sessões.
+- **`QHML-009` (Ciclo Mercado Pago Pix + Cartão SAQ-A, validade e pós-venda — `FEAT-008`):** nenhum dado de cartão transita pelo servidor; compra ativa bloqueia recompra; troca Pix ↔ Cartão e retentativa funcionam na mesma `order` `pending` sob `pg_advisory_xact_lock`; webhook HMAC inválido retorna `401`, duplicado é idempotente e válido confirma via `fetchPaymentStatus` sem gravar PII em `webhook_events.payload_json`; pagamento duplicado tardio aciona `refundPayment` **fora da transação SQL** (marcando `refunded_duplicate` ou `duplicate_refund_pending` + `platform_error_events` `critical`); validade nasce em 180d sem `exam_date` e recalcula para `GREATEST(atual, 180d, prova + 30d)` no cadastro/adiamento; estorno/chargeback revoga acesso mantendo financeiro; troca de cargo Pré-Edital transfere acesso sem duplicar venda; recibo aparece em "Minhas Compras" e e-mail.
+- **`QHML-010` (LGPD, `PostgresRateLimiter` e KPIs/Erros Admin — `FEAT-003`, `FEAT-009`):** exclusão LGPD (com confirmação + senha) encerra sessões, revoga acessos, anonimiza `users`/comentários e não deixa PII bruta em `webhook_events`/`audit_logs` preservando `orders`/`payments`; `PostgresRateLimiter` retorna `429` sob rajada e limpa registros expirados; dashboard admin exibe todos os KPIs da Seção 12.2 com cortesia 100% separada do faturamento e lista `platform_error_events`.
+- **`QHML-011` (Responsividade `360px` e instalabilidade — `INC-001`–`INC-003`):** todas as jornadas principais executam em viewport `360×800` sem overflow horizontal nem sobreposição de elementos clicáveis, com áreas de toque `>= 44×44px` e Web App Manifest válido.
+- **`QHML-012` (Homologação de Produção e Lançamento Único — `FEAT-010` / `INC-004`):** produção em HTTPS com domínio + SPF/DKIM/DMARC, `/api/health` monitorado externamente, imagens via R2 e e-mails reais via Resend, **backup automático diário restaurado com sucesso em `<= 4h`**, Lighthouse Mobile 4G atendendo `LCP <= 2,5s`, `INP <= 200ms` e `CLS <= 0,1`, transações reais de teste no Mercado Pago (Pix + Cartão + estorno com revogação automática) comprovadas e acervo inicial revisado de Itaberaí – GO carregado.
 
 ---
 
 ## 14. Lacunas, bloqueios, riscos residuais e próximas ações
 
 - **Lacunas atuais:**
-  - Comandos `QCMD-001`–`QCMD-008` ainda são `comando a definir` por ausência de codebase; deverão ser atualizados neste documento assim que o `INC-000` criar os scripts reais no `package.json`.
-  - Infraestrutura de produção (`QCMD-008`, `QHML-010`) está intencionalmente `bloqueado` até o fechamento da `ADR-004` em `INC-003`.
+  - Comandos `QCMD-001`–`QCMD-009` permanecem como `comando a definir` por ausência de codebase (`pre-codebase`); deverão ser preenchidos com comandos reais comprovados assim que `INC-000` criar `package.json`, `drizzle.config.ts`, `playwright.config.*` e `.github/workflows/ci.yml`.
+- **Bloqueios intencionais:**
+  - `QCMD-009` e `QHML-012` (`FEAT-010` / `INC-004`) permanecem `bloqueado` até o fechamento de `ADR-004` e das dependências externas `D01`–`D06` (sem travar `INC-000`–`INC-003`).
 - **Riscos residuais aceitos no MVP:**
-  - Qualidade jurídica e pedagógica de questões de Legislação Municipal depende de revisão humana criteriosa (não substituível por testes automatizados).
-  - Rate limit em memória (`FEAT-009`) não sincroniza entre múltiplas instâncias (adequado para instância única inicial).
-  - Decisão sobre recálculo retroativo de gabarito (Nível 2) permanece condicional até `FEAT-009`.
+  - Qualidade jurídica/pedagógica de questões autorais ou de Legislação Municipal depende de revisão humana criteriosa (`RN08`).
+  - Chaves UUIDv4 via CDN para imagens de enunciados aceitam o risco residual de um comprador copiar manualmente a URL avulsa de uma imagem (`ADR-002`).
 - **Próximas ações:**
-  1. Confirmar com o dono do produto a disponibilidade de Docker/PostgreSQL local e aprovar o avanço para o Incremento 0 (`$pda-increment-zero`).
-  2. Após concluir `INC-000`, atualizar a Seção 12 (`QCMD-001`–`QCMD-007`) com os comandos reais comprovados no `package.json` e pipelines.
-  3. Utilizar a Matriz da Seção 11 e os critérios `QHML-###` como referência obrigatória nas execuções de `$pda-prepare`, `$pda-run` e `$pda-validate`.
+  1. Criar o **Design System e telas-chave no Paper (`apple-design`)** em novo chat (alimentando `QCMD-008` e os tokens de `FND-001`).
+  2. Executar **`/pda-increment-zero`** para gerar `docs/planning/TASK_BREAKDOWN.md` (`TASK-INC0-###`) e inicializar `docs/implementation/PROJECT_STATE.md`.
+  3. Ao concluir `INC-000`, atualizar a Seção 12 deste documento (`QCMD-001`–`QCMD-007`) com os comandos reais comprovados no repositório e usar a Seção 11 e os `QHML-###` como gate obrigatório em `/pda-prepare`, `/pda-run` e `/pda-validate`.

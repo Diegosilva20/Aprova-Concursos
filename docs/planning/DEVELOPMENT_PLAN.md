@@ -3,286 +3,297 @@
 ## Cabeçalho do documento
 
 - **Produto:** Aprova Concursos
-- **Modo de repositório:** `single-repo` (`.pda-workspace.yaml` — `project_id: aprova-concursos`, `pda: "."`, `app: "."`)
-- **Status:** Planejado (pronto para `pda:quality` e, após confirmação humana, `pda:increment-zero`)
-- **Versão:** 1.0
-- **Data:** 2026-12-23
+- **Modo de repositório:** `single-repo` (`.pda-workspace.yaml` — `project_id: aprova-concursos`, `repositories.pda.path: "."`, `repositories.app.path: "."`)
+- **Status:** Planejado e alinhado à arquitetura aprovada (pronto para `/pda-quality`, design no Paper e `/pda-increment-zero`)
+- **Versão:** 2.0 (reemissão integral sobre `PRD.md` v3.0, `TECHNICAL_PLAN.md` v2.1 e `TECHNICAL_PLAN_REVIEW.md` `aprovado`)
+- **Data:** 2026-12-29
+- **Histórico e evolução da v1.0 → v2.0:**
+  - `v1.0` (2026-12-23): planejada sobre o PRD descartado (`v1.0` de 2026-12-22) com liberação externa fatiada (`Bloco 1A` cortesia → `Bloco 1B` Pix), sem Cartão, sem RF08 completo, sem Certo/Errado, sem verificação obrigatória de e-mail e com `FEAT-006` (CLI IA) e recálculo retroativo Nível 2.
+  - `v2.0` (2026-12-29): reemissão completa respeitando a **entrega única externa (`DEC-26`)** organizada em **5 incrementos internos de construção (`INC-000` a `INC-004`)**, contendo **3 fundações (`FND-001`–`FND-003`)** e **10 features verticais (`FEAT-001`–`FEAT-005`, `FEAT-007`–`FEAT-011`)**:
+    - *Preservados e atualizados:* `FND-001`–`FND-003`, `FEAT-001` (elegibilidade `accept_other_boards` + trava mínima), `FEAT-002` (Certo/Errado, JSON+CSV, ciclo editorial, takedown 24h–48h), `FEAT-003` (verificação de e-mail, sessão única + notices, troca de e-mail, LGPD, cortesia/suspensão), `FEAT-004` (Modo Estudo, evolução temporal, recomendações por regras, reporte e avaliação 1–5 estrelas), `FEAT-005` (Simulado Completo ponderado + Personalizado + cadernos admin, `reconcileExpiredAttempts` e histórico congelado com selos), `FEAT-007` (antecipada para `INC-001`: vitrine SEO/OG, Pré-Edital, 5 questões grátis sem login, páginas legais e `public_page_views_daily`), `FEAT-008` (ampliada para **Mercado Pago Pix + Cartão SAQ-A**, troca na mesma `order`, webhook tardio com estorno automático fora de transação e troca/reembolso Pré-Edital), `FEAT-009` (reestruturada para `PostgresRateLimiter` + painel admin de indicadores e `platform_error_events`) e `FEAT-010` (movida para `INC-004` como gate de produção e homologação única).
+    - *Incluída:* **`FEAT-011`** (Módulo Completo de Revisão — RF08: favoritas, Caderno de Erradas e listas pessoais, obrigatório por `DEC-03`).
+    - *Removidas do escopo de software do MVP:* antiga `FEAT-006` (Script CLI local de IA — removida porque no PRD v3.0 `DEC-23` o painel importa diretamente arquivos JSON/CSV preparados externamente) e recálculo retroativo Nível 2 (substituído por histórico congelado com selos conforme `DEC-19`).
 - **Fontes lidas:**
-  - `docs/product/PRD.md` (v1.0, 2026-12-22) — requisitos, regras de negócio, jornadas e critérios de aceite.
-  - `docs/architecture/TECHNICAL_PLAN.md` (v1.0, 2026-12-23) — arquitetura modular, stack recomendada, modelo lógico e fatiamento 1A → 1B → 1C.
-  - `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (2026-12-23) — gate P-04 concluído como `aprovado com ressalvas` (`TP-RVW-001` a `TP-RVW-008`, 0 bloqueios).
-  - `docs/product/PRD_REVIEW.md` (2026-12-22) — gate P-02 concluído como `aprovado com ressalvas`.
-- **Estado atual do projeto:** Documentação de produto e arquitetura concluída; nenhum código-fonte ou `PROJECT_STATE.md` criado ainda (`pre-codebase`).
-- **Nível de confiança:** Alto para `INC-000` e `INC-001` (Bloco 1A — escopo local claro e autocontido); médio-alto para `INC-002` (Bloco 1B — depende de credenciais/regras do Mercado Pago); condicionado à decisão humana de topologia (`ADR-004`) para `INC-003` (Bloco 1C — produção).
+  1. `docs/product/PRD.md` (v3.0, 2026-12-29) — requisitos (`RF01`–`RF10`), regras (`RN01`–`RN12`), RNFs (`RNF01`–`RNF06`), `DEC-PROD-01`–`13` e critérios da Seção 18.
+  2. `docs/product/PRD_REVIEW.md` (2026-12-29) — gate P-02 concluído como `aprovado com ressalvas` (`PRD-RVW-010`–`PRD-RVW-014`, 0 bloqueios).
+  3. `docs/architecture/TECHNICAL_PLAN.md` (v2.1, 2026-12-29) — arquitetura, stack confirmada (`ADR-001`, `ADR-002`, `ADR-003`, `ADR-005`), modelo relacional completo, máquinas de estado, orçamentos 4G/RPO/RTO e backlog macro da Seção 17.
+  4. `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (2026-12-29) — gate P-04 concluído como **`aprovado`** (0 críticos/altos/médios; lembretes `TP-RVW-016` e `TP-RVW-017` incorporados abaixo).
+  5. `.pda-workspace.yaml` (`single-repo`, `project_id: aprova-concursos`).
+- **Estado atual do projeto:** `pre-codebase` (PRD v3.0 e Plano Técnico v2.1 aprovados; ambiente local verificado com `Node.js v24.19.0` e `Docker v29.9.3`; nenhum código-fonte ou `PROJECT_STATE.md` criado ainda).
+- **Nível de confiança:** **Alto** para `INC-000`, `INC-001`, `INC-002` e `INC-003` (todas as decisões técnicas pré-`INC0` confirmadas e arquitetura aprovada); **Médio-Alto** para `INC-004` por depender do fechamento da hospedagem comercial (`ADR-004`) e das dependências externas de negócio (`D01`–`D06`).
 
 ---
 
 ## 1. Sumário executivo
 
-Este Development Plan organiza a construção do **Aprova Concursos** em **4 incrementos verticais e validáveis** (`INC-000` a `INC-003`), contendo **3 fundações de planejamento (`FND-001` a `FND-003`)** e **10 features verticais (`FEAT-001` a `FEAT-010`)**, projetados para colocar usuários reais estudando o mais rápido possível sem bloquear o desenvolvimento pela escolha da hospedagem de produção:
+Este Development Plan transforma o escopo do **Aprova Concursos** (`PRD.md` v3.0 + `TECHNICAL_PLAN.md` v2.1) em **5 incrementos internos curtos, ordenados e verificáveis (`INC-000` a `INC-004`)** — contendo **3 fundações de planejamento (`FND-001`–`FND-003`)** e **10 features verticais coesas (`FEAT-001`–`FEAT-005`, `FEAT-007`–`FEAT-011`)** — que convergem para a **entrega única externa do MVP completo** (`DEC-26`) no concurso da **Prefeitura de Itaberaí – GO**:
 
-1. **`INC-000` (Fundação Local):** estrutura mínima Next.js + PostgreSQL local + Drizzle + Better Auth + storage/e-mail locais + testes/CI.
-2. **`INC-001` (Bloco 1A — Estudo, Curadoria e Acesso Cortesia):** menor incremento validável com usuários reais (modo pré-edital, cadastro/importação JSON de questões, acesso cortesia, Modo Estudo, Modo Simulado e Painel de Desempenho).
-3. **`INC-002` (Bloco 1B — Vitrine Pública, Degustação e Vendas Pix):** páginas públicas SEO/Open Graph, 5 questões grátis sem login, pagamento único de R$ 19,90 via Pix (Mercado Pago) com webhooks seguros, limite de sessões simultâneas e conformidade LGPD.
-4. **`INC-003` (Bloco 1C — Infraestrutura e Deploy em Produção):** fechamento da topologia de produção (`ADR-004`), adaptadores cloud, HTTPS, backups/restore testados, monitoramento e homologação comercial ponta a ponta.
+1. **`INC-000` — Fundação do Projeto:** monólito Next.js 15+ + TS strict + Tailwind/shadcn + Manifest PWA, PostgreSQL 16 via Docker local, Drizzle ORM, Better Auth (`cookieCache` desabilitado, `requireEmailVerification`, `role` travado, `scripts/seed-admin.ts`), storage/e-mail locais, `platform_error_events`, `/api/health` e CI com `postgres:16`.
+2. **`INC-001` — Identidade Completa, Catálogo, Acervo Editorial e Vitrine Pública:** conta verificada com sessão única e LGPD, gestão de concursos/cargos/pesos/elegibilidade, banco compartilhado com JSON/CSV + ciclo editorial + takedown 24h–48h, e vitrine pública SEO/OG + 5 questões grátis sem login.
+3. **`INC-002` — Estudo Livre, Simulados Cronometrados, Revisão RF08 e Qualidade:** Modo Estudo, Simulado Completo ponderado + Personalizado + cadernos admin com `reconcileExpiredAttempts` e histórico congelado com selos, Revisão completa (favoritas, erradas e listas pessoais), painel de desempenho + recomendações por regras, reporte de erro e avaliação 1–5 estrelas.
+4. **`INC-003` — Comercialização (Mercado Pago Pix + Cartão), Acessos, Rate Limiting e Indicadores Admin:** checkout Mercado Pago SAQ-A com troca Pix ↔ Cartão e estorno automático de duplicata tardia, validade dinâmica Pré-Edital/adiamento, revogação automática em estorno/chargeback, troca de cargo Pré-Edital, `PostgresRateLimiter` e painel completo de KPIs/erros.
+5. **`INC-004` — Produção (`ADR-004`) e Homologação Única de Lançamento:** fechamento de hospedagem comercial, adaptadores cloud (R2/Resend), HTTPS/domínio, backup diário com ensaio de restauração (`RTO <= 4h`), auditoria Lighthouse 4G, homologação Mercado Pago e carga inicial revisada de Itaberaí – GO.
 
-> **Nota sobre IDs canônicos:** `INC-*` e `FND-*` organizam o roadmap e **nunca** são argumentos executáveis de `$pda-run`. Na decomposição futura (`$pda-increment-zero` e `$pda-prepare`), toda tarefa executável compatível com `$pda-run` (P-15) receberá obrigatoriamente ID no formato `TASK-*` (`TASK-INC0-###` ou `TASK-FEAT###-###`).
+> **Contrato canônico de IDs:** `INC-*` e `FND-*` organizam o roadmap e **nunca** podem ser usados como argumentos de `$pda-run`. Toda tarefa executável futura criada em `$pda-increment-zero` ou `$pda-prepare` usará obrigatoriamente prefixo `TASK-*` (`TASK-INC0-###` ou `TASK-FEAT###-###`).
 
 ---
 
 ## 2. Estratégia geral
 
-- **Entrega vertical orientada a valor real:** cada `FEAT-###` entrega banco/domínio, serviços/ações, interface mobile-first e validação integrada para um fluxo completo — sem criar features separadas apenas por camada técnica (backend vs. frontend).
-- **Validação prática antes de complexidade comercial:** `INC-001` viabiliza uso real imediato com acesso cortesia (validando legibilidade mobile, qualidade das questões e simulados) antes de introduzir integração financeira externa em `INC-002`.
-- **Infraestrutura de produção desacoplada (`INC-003`):** todo o código até `INC-002` usa interfaces plugáveis (`StorageProvider`, `EmailProvider`, `PaymentProvider`) e roda 100% localmente, preservando liberdade total para escolher entre VPS + Neon + R2, 100% VPS ou PaaS gerenciada ao final.
-- **Incorporação preventiva das ressalvas de arquitetura (`P-04`):** `TP-RVW-001` (anti-Path Traversal em mídia), `TP-RVW-002` (`attempt_questions` e `position_sample_questions`), `TP-RVW-003` (aviso de sessão revogada), `TP-RVW-004` (proteção contra corrida no Pix), `TP-RVW-006` (CI seguro sem banco e Lighthouse 4G), `TP-RVW-007` (`INC-000` sem antecipar `PaymentProvider`) e `TP-RVW-008` (índice único parcial de alternativa correta) estão alocados diretamente nas features correspondentes.
+- **Mitigação da densidade da entrega única (`DEC-26` / `PRD-RVW-010`):** embora a liberação aos testadores reais ocorra apenas após concluir todo o MVP (`INC-004`), cada incremento interno (`INC-000` a `INC-003`) entrega fatias verticais completas e demonstráveis localmente (banco + domínio + serviços/ações + UI mobile-first ≥ 360px + testes integrados), impedindo acúmulo de integração para o final.
+- **Alinhamento visual pré-código (Paper + `apple-design`):** antes de executar `INC-000`, os Design Tokens e telas-chave do candidato serão criados no Paper (sobre `PRD.md` v3.0 + `TECHNICAL_PLAN.md` v2.1 + este Roadmap), permitindo que `FND-001` já nasça com paleta, tipografia, contrastes e raios configurados no Tailwind/shadcn e que cada `FEATURE_SPEC.md` de `INC-001`–`INC-003` referencie as telas aprovadas.
+- **Portabilidade integral até `INC-004`:** o código de `INC-000` a `INC-003` roda 100% em ambiente local via Docker + adaptadores locais + `PostgresRateLimiter`, preservando independência total da hospedagem definitiva (`ADR-004`) até a reta final.
+- **Incorporação obrigatória dos achados de revisão (`TP-RVW-001` a `TP-RVW-017`):** cada salvaguarda arquitetural e os 2 lembretes finais (`TP-RVW-016` e `TP-RVW-017`) estão alocados diretamente nas features responsáveis.
 
 ---
 
 ## 3. Princípios e restrições
 
-- **Repositório único (`single-repo`):** papel lógico `app` (`.`) para código e `pda` (`.`) para `docs/`; cada feature armazena seus artefatos exclusivamente em `docs/features/<FEAT-ID>/`.
-- **Escopo estritamente alinhado ao PRD aprovado:** combos, cupons, cartão de crédito, login social, favoritas/listas, filtro dedicado por prova anterior, Certo/Errado, avaliações, modo offline e tutoria de IA ao vivo permanecem fora destes incrementos (`futuro`).
-- **Segurança por padrão:** autorização server-side obrigatória (`requireActivePositionAccess` e guard `admin`), gabarito jamais exposto antes da resposta/finalização (`RN08`) e segredos fora do Git.
-- **Sem sobre-engenharia prematura:** sem microserviços, sem Redis/filas no MVP, apenas 2 perfis ativos inicialmente (`student` e `admin`, extensível a `reviewer`) e IA restrita ao script CLI local offline (`FEAT-006`).
-- **Gate de exposição pública:** nenhuma exposição à internet com pagamentos reais antes da conclusão de `INC-003` (`FEAT-010`).
+- **Repositório único (`single-repo`):** papel lógico `app` (`.`) e `pda` (`.`); todo artefato de feature reside exclusivamente em `docs/features/<FEAT-ID>/`.
+- **Verticalidade obrigatória:** nenhuma feature separa artificialmente backend de frontend; cada `FEAT-###` entrega dados, regra de negócio, interface responsiva (≥ 360px) e testes automatizados do fluxo completo.
+- **Autoridade server-side:** controle de acesso (`requireAdmin` / `requireActivePositionAccess`), sigilo de gabarito, cronômetro/reconciliação de simulados, pesos e validação de webhooks ocorrem exclusivamente no servidor.
+- **Limites explícitos do MVP (`PRD.md` Seção 8):** IA ao vivo, modo offline, imagens nas alternativas, upload direto de PDF no painel, perfis `Editor`/`Suporte`, tickets internos, emissão automática de NFS-e, combos, cupons, ranking, gamificação, notificações e app nativo ficam classificados como `futuro`.
+- **Gate inegociável de lançamento:** nenhuma abertura comercial ou exposição pública de pagamentos reais antes da conclusão e homologação integral de `INC-004` (`FEAT-010`) e das dependências externas `D01`–`D06`.
 
 ---
 
 ## 4. Estado atual
 
-- **Concluído:** `.pda-workspace.yaml`, `docs/inputs/ARCHITECTURE_STANDARDS.md`, `docs/inputs/prd.md`, `docs/product/PRD.md`, `docs/product/PRD_REVIEW.md`, `docs/architecture/TECHNICAL_PLAN.md` e `docs/architecture/TECHNICAL_PLAN_REVIEW.md`.
-- **Pendente no fluxo PDA:** `docs/testing/QUALITY_PLAN.md` (próximo passo imediato P-08), decomposição do Incremento 0 (`$pda-increment-zero`) e inicialização de `docs/implementation/PROJECT_STATE.md`.
-- **Codebase:** ainda não iniciado (nenhum `package.json`, schema ou código-fonte existente).
+- **Concluído e aprovado:** `.pda-workspace.yaml`, `docs/inputs/prd.md`, `docs/inputs/PRD_DECISOES_V1.md`, `docs/product/PRD.md` (v3.0), `docs/product/PRD_REVIEW.md` (`aprovado com ressalvas`), `docs/architecture/TECHNICAL_PLAN.md` (v2.1) e `docs/architecture/TECHNICAL_PLAN_REVIEW.md` (`aprovado`).
+- **Ambiente local verificado:** `Node.js v24.19.0` e `Docker v29.9.3` instalados na máquina de desenvolvimento (sem `psql` nativo).
+- **Pendente imediato:** atualizar `docs/testing/QUALITY_PLAN.md` (`/pda-quality`), criar design/tokens no Paper com `apple-design`, atualizar `docs/planning/TASK_BREAKDOWN.md` (`/pda-increment-zero`) e inicializar `docs/implementation/PROJECT_STATE.md`.
+- **Codebase:** não iniciado (`pre-codebase`).
 
 ---
 
-## 5. Incremento 0 (`INC-000` — Fundação Local)
+## 5. Incremento 0 (`INC-000` — Fundação do Projeto)
 
-Contém **exclusivamente** as fundações indispensáveis para executar `INC-001` localmente (respeitando `TP-RVW-007`: sem `PaymentProvider` nem rate limiter comercial nesta etapa).
+Contém **estritamente** as fundações indispensáveis para iniciar `INC-001` localmente com segurança e CI verde — sem antecipar `PaymentProvider` (`TP-RVW-007`) nem features de negócio.
 
-### `FND-001` — Scaffold da Aplicação, Estrutura Modular e Harness de Qualidade
-- **ID:** `FND-001` | **Tipo:** Fundação de planejamento (não executável diretamente via `$pda-run`; será decomposta em `TASK-INC0-###`) | **Trilha:** `média` | **Incremento:** `INC-000`
-- **Objetivo e justificativa:** inicializar Next.js (App Router) + TypeScript strict + Tailwind CSS + shadcn/ui, estrutura de módulos `src/modules/*` e `src/lib/*`, logger estruturado, scripts de lint/typecheck/build/Vitest e workflow de CI mínimo seguro sem banco (`TP-RVW-006`).
-- **PRD / Arquitetura:** base para `RNF01`–`RNF05`; `TECHNICAL_PLAN.md` Seções 4, 5, 13 e `TP-RVW-006`/`TP-RVW-007`.
-- **Alvo / Módulos afetados:** repositório `app` (`.`) — raiz de configuração, `src/app/`, `src/components/`, `src/lib/logger/`, `.github/workflows/`.
-- **Dependências:** confirmação humana da stack base recomendada (`TECHNICAL_PLAN.md` Seção 19.2, item 1).
-- **Recortes técnicos:** configuração de projeto, UI base mobile-first, harness de testes unitários e CI básico.
-- **Artefatos de feature:** `Feature Spec`: `dispensável`; `IMPLEMENTATION_PLAN`: `dispensável` (decomposto diretamente via `$pda-increment-zero` em `TASK-INC0-###`).
-- **Risco reduzido:** elimina risco de estrutura desorganizada e garante validação automatizada (`lint`, `typecheck`, `test`, `build`) desde o primeiro commit de código.
-- **Menor resultado aceitável / Critérios macro de aceite:** app Next.js inicia localmente, exibe página inicial mínima responsiva (360px+), e `lint`, `typecheck`, `vitest` e `next build` (sem exigir `DATABASE_URL`) passam com sucesso.
-- **Testes esperados / Rollback:** teste smoke unitário Vitest + execução de CI; rollback via reversão de commit.
-- **Riscos, bloqueios e pendências:** depende de confirmação da stack local.
-- **Status:** `planejado` (`necessário`)
+### `FND-001` — Scaffold Next.js 15+, Tokens Visuais, Estrutura Modular e CI Seguro
+- **ID:** `FND-001` | **Tipo:** Fundação de planejamento (não executável diretamente via `$pda-run`; será decomposta em `TASK-INC0-###`) | **Trilha:** `média` | **Incremento:** `INC-000` | **Classificação:** `necessário`
+- **Objetivo e justificativa:** inicializar Next.js 15+ (App Router) + TypeScript strict + Tailwind CSS + shadcn/ui (incorporando Design Tokens definidos no Paper quando disponíveis) + `app/manifest.ts` (instalabilidade móvel básica `DEC-07`), estrutura `src/modules/*` e `src/lib/*`, logger JSON mascarado, Vitest + Playwright e workflow CI no GitHub Actions com `lint`, `typecheck`, testes unitários, service container `postgres:16` e `next build` seguro sem banco (`force-dynamic`).
+- **PRD / Arquitetura:** `RNF01`, `RNF05`, `DEC-07`, `DEC-25`; `TECHNICAL_PLAN.md` Seções 4, 5, 13 (`ADR-001`).
+- **Componentes e módulos afetados:** `app` (`.`) — manifests raiz, `src/app/manifest.ts`, `src/app/layout.tsx`, `src/components/`, `src/lib/logger/`, `tests/`, `.github/workflows/ci.yml`.
+- **Dependências:** nenhuma técnica (opcionalmente receber Design Tokens do Paper para configurar o tema inicial sem retrabalho).
+- **Recortes técnicos:** configuração do projeto e tema mobile-first (≥ 360px), logger JSON, harness Vitest/Playwright e pipeline CI.
+- **Artefatos de feature:** `FEATURE_SPEC.md`: `dispensável`; `IMPLEMENTATION_PLAN.md`: `dispensável` (decomposto em `TASK-INC0-###` via `$pda-increment-zero`).
+- **Risco reduzido:** evita estrutura acoplada e garante validação automatizada (`lint`, `typecheck`, `test`, `build` sem banco) desde o primeiro commit.
+- **Menor resultado aceitável / Critérios macro de aceite:** app Next.js inicia localmente com layout base responsivo sem overflow em 360px, manifest válido para instalação e CI executando `lint`, `typecheck`, smoke test Vitest e `next build` sem exigir `DATABASE_URL`.
+- **Testes esperados / Rollback:** teste smoke unitário Vitest + validação do CI; rollback via reversão de commit.
+- **Riscos, bloqueios e pendências:** nenhum bloqueio técnico.
+- **Status:** `planejado`
 
-### `FND-002` — Banco PostgreSQL Local, Drizzle ORM, Healthcheck e Portas Locais de Mídia/E-mail
-- **ID:** `FND-002` | **Tipo:** Fundação de planejamento | **Trilha:** `média` | **Incremento:** `INC-000`
-- **Objetivo e justificativa:** configurar ambiente PostgreSQL local (`docker-compose.yml` ou conexão nativa configurável via `.env.example`), Drizzle ORM com fluxo de migrations, endpoint `/api/health`, `ConsoleEmailProvider` e `LocalDiskStorageProvider` + `GET /api/media/[...key]` protegido contra Path Traversal (`TP-RVW-001`).
-- **PRD / Arquitetura:** base para persistência, mídia de enunciados e `RNF03`/`RNF04`; `TECHNICAL_PLAN.md` Seções 6, 8, 12 e `TP-RVW-001`/`TP-RVW-006`.
-- **Alvo / Módulos afetados:** repositório `app` (`.`) — `docker-compose.yml`, `drizzle.config.ts`, `src/lib/db/`, `src/lib/storage/`, `src/lib/email/`, `src/app/api/health/`, `src/app/api/media/`.
-- **Dependências:** `FND-001` e verificação de Docker/PostgreSQL na máquina local (`TP-RVW-006`).
-- **Recortes técnicos:** persistência/migrations, contratos `StorageProvider`/`EmailProvider`, Route Handlers `/api/health` e `/api/media`, testes de segurança anti-Path Traversal.
-- **Artefatos de feature:** `Feature Spec`: `dispensável`; `IMPLEMENTATION_PLAN`: `dispensável` (decomposto em `TASK-INC0-###`).
-- **Risco reduzido:** garante portabilidade futura de banco/storage/e-mail e elimina vulnerabilidade de leitura arbitrária de arquivos desde o dia 1.
-- **Menor resultado aceitável / Critérios macro de aceite:** banco local sobe e aplica migration inicial com Drizzle; `/api/health` responde `200 OK` verificando conexão SQL; upload/leitura local funciona e tentativas de Path Traversal (`../`) são rejeitadas com `400/403` em teste automatizado.
-- **Testes esperados / Rollback:** testes de integração de `/api/health` e testes de segurança de `LocalDiskStorageProvider`/`/api/media`; rollback via reversão de migration/commit.
-- **Riscos, bloqueios e pendências:** confirmar disponibilidade de Docker Desktop ou PostgreSQL local no Windows.
-- **Status:** `planejado` (`necessário`)
+### `FND-002` — PostgreSQL 16 (Docker Local), Drizzle ORM, Healthcheck, Erros Locais e Portas de Mídia/E-mail
+- **ID:** `FND-002` | **Tipo:** Fundação de planejamento | **Trilha:** `média` | **Incremento:** `INC-000` | **Classificação:** `necessário`
+- **Objetivo e justificativa:** configurar `docker-compose.yml` (`postgres:16`), Drizzle ORM + `drizzle.config.ts`, tabela `platform_error_events` (`TP-RVW-015`), endpoint `GET /api/health`, interface `EmailProvider` + `ConsoleEmailAdapter` e interface `StorageProvider` + `LocalDiskStorageProvider` + `GET /api/media/[...key]` protegido contra Path Traversal (`TP-RVW-001`) e validação de *magic bytes* / limite 2 MB.
+- **PRD / Arquitetura:** `RNF03`, `RNF04`, `RNF05`, `DEC-16`; `TECHNICAL_PLAN.md` Seções 6, 8.1, 8.2, 9, 10 (`ADR-002`).
+- **Componentes e módulos afetados:** `app` (`.`) — `docker-compose.yml`, `drizzle.config.ts`, `.env.example`, `src/lib/db/`, `src/lib/storage/`, `src/lib/email/`, `src/app/api/health/`, `src/app/api/media/[...key]/`.
+- **Dependências:** `FND-001`.
+- **Recortes técnicos:** persistência/migrations iniciais, adaptadores locais, Route Handlers `/api/health` e `/api/media`, testes de segurança anti-Path Traversal e validação de upload.
+- **Artefatos de feature:** `FEATURE_SPEC.md`: `dispensável`; `IMPLEMENTATION_PLAN.md`: `dispensável` (decomposto em `TASK-INC0-###`).
+- **Risco reduzido:** elimina vulnerabilidade de Path Traversal desde a fundação e assegura portabilidade total de banco, storage e e-mail.
+- **Menor resultado aceitável / Critérios macro de aceite:** `docker compose up -d` sobe PostgreSQL 16, migrations aplicam sem erro, `/api/health` responde `200 OK` (e `503` sem DB), `platform_error_events` grava falhas sanitizadas e tentativas `../` / symlinks / MIME inválido em `/api/media` retornam `400/403` em teste automatizado.
+- **Testes esperados / Rollback:** testes de integração contra PostgreSQL 16 de `/api/health`, `platform_error_events` e segurança de `LocalDiskStorageProvider`/`/api/media`; rollback via migration/commit.
+- **Riscos, bloqueios e pendências:** Docker Desktop já verificado (`v29.9.3`), apenas manter daemon ativo em desenvolvimento.
+- **Status:** `planejado`
 
-### `FND-003` — Autenticação Base (Better Auth), Perfis e Guards de Servidor
-- **ID:** `FND-003` | **Tipo:** Fundação de planejamento | **Trilha:** `média` | **Incremento:** `INC-000`
-- **Objetivo e justificativa:** configurar Better Auth sobre Drizzle/PostgreSQL com cadastro, login, logout, recuperação de senha via `ConsoleEmailProvider`, papéis `student`/`admin` (campo extensível a `reviewer`), tabelas `users`/`sessions`/`accounts`/`verifications`, helpers server-side `requireAuth` e `requireAdmin`, e seed de primeiro administrador local.
-- **PRD / Arquitetura:** `RF01`, `RNF03`; `TECHNICAL_PLAN.md` Seção 7.
-- **Alvo / Módulos afetados:** repositório `app` (`.`) — `src/modules/auth/`, `src/app/(auth)/`, `src/app/api/auth/[...all]/`, `src/lib/db/schema/auth.ts`.
+### `FND-003` — Autenticação Base (Better Auth sem `cookieCache`), Perfis MVP e Bootstrap Admin
+- **ID:** `FND-003` | **Tipo:** Fundação de planejamento | **Trilha:** `média` | **Incremento:** `INC-000` | **Classificação:** `necessário`
+- **Objetivo e justificativa:** configurar Better Auth sobre Drizzle/PostgreSQL com `requireEmailVerification: true`, **`session.cookieCache` explicitamente desabilitado**, `users.role` (`candidate`/`admin`) e `users.status` travados com `input: false` (`TP-RVW-011`), endpoint `ALL /api/auth/[...all]`, script CLI server-side `scripts/seed-admin.ts` e guards `requireAuth` e `requireAdmin`.
+- **PRD / Arquitetura:** `RF01`, `RF10`, `RN11`, `RNF03`, `DEC-21`, `DEC-22`; `TECHNICAL_PLAN.md` Seção 7 (`ADR-001`, `TP-RVW-011`).
+- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/db/schema/auth.ts`, `src/modules/auth/`, `src/app/api/auth/[...all]/`, `src/app/(auth)/`, `scripts/seed-admin.ts`.
 - **Dependências:** `FND-002`.
-- **Recortes técnicos:** schema/migrations auth, configuração Better Auth + guards server-side, telas mobile-first de login/cadastro/recuperação, testes de integração de autenticação e RBAC.
-- **Artefatos de feature:** `Feature Spec`: `dispensável`; `IMPLEMENTATION_PLAN`: `dispensável` (decomposto em `TASK-INC0-###`).
-- **Risco reduzido:** assegura controle real de identidade e proteção das rotas `/admin` no servidor antes de qualquer feature de negócio.
-- **Menor resultado aceitável / Critérios macro de aceite:** usuário cria conta, faz login/logout, recebe link de recuperação no console local e altera senha; rotas `/admin` bloqueiam anônimos e `student` com `401/403` e permitem `admin`.
-- **Testes esperados / Rollback:** testes de integração cobrindo credencial inválida, acesso sem sessão, `student` bloqueado em `/admin` e `admin` autorizado; rollback via migration/commit.
-- **Riscos, bloqueios e pendências:** nenhum bloqueio além da confirmação da stack.
-- **Status:** `planejado` (`necessário`)
+- **Recortes técnicos:** schema/migrations auth, configuração Better Auth com salvaguardas `TP-RVW-011`, guards server-side, telas base mobile-first de login/cadastro/verificação e testes de integração.
+- **Artefatos de feature:** `FEATURE_SPEC.md`: `dispensável`; `IMPLEMENTATION_PLAN.md`: `dispensável` (decomposto em `TASK-INC0-###`).
+- **Risco reduzido:** garante desde o início que nenhuma rota protegida nasça sem verificação real no banco, bloqueia escalação de privilégio no signup e impede contas não verificadas de autenticar.
+- **Menor resultado aceitável / Critérios macro de aceite:** cadastro gera link de verificação no `ConsoleEmailAdapter` e impede login antes de verificar; payload tentando enviar `role: "admin"` é ignorado/rejeitado; `scripts/seed-admin.ts` cria o primeiro admin verificado; `/admin/*` bloqueia anônimos e `candidate` com `401/403` e autoriza `admin`.
+- **Testes esperados / Rollback:** integração cobrindo e-mail não verificado, credencial inválida, tentativa de injeção de `role`, sessão real em banco (sem cache) e RBAC `/admin`; rollback via migration/commit.
+- **Riscos, bloqueios e pendências:** nenhum bloqueio técnico.
+- **Status:** `planejado`
 
 ---
 
 ## 6. Mapa e sequência de incrementos
 
-| Incremento | Bloco / Foco | Conteúdo | Valor validável entregue |
+| Incremento | Foco interno | Itens | Valor validável interno (pré-lançamento único `DEC-26`) |
 |---|---|---|---|
-| **`INC-000`** | Fundação Local | `FND-001`, `FND-002`, `FND-003` | Ambiente local rodando com banco, migrations, storage/e-mail locais, auth/RBAC e testes base. |
-| **`INC-001`** | **Bloco 1A — Estudo, Curadoria e Cortesia** | `FEAT-001`, `FEAT-002`, `FEAT-003`, `FEAT-004`, `FEAT-005`, `FEAT-006` | Primeiros candidatos reais estudando no celular com acesso cortesia (pré-edital Itaberaí), banco populado via JSON/CLI, Modo Estudo, Modo Simulado e painel de desempenho. |
-| **`INC-002`** | **Bloco 1B — Vitrine, Degustação e Pix** | `FEAT-007`, `FEAT-008`, `FEAT-009` | Plataforma comercialmente pronta em ambiente local/homologação: SEO, 5 questões grátis sem login, Pix R$ 19,90 (Mercado Pago) com webhooks seguros, limite de sessões e LGPD. |
-| **`INC-003`** | **Bloco 1C — Infraestrutura e Produção** | `FEAT-010` | Decisão definitiva da hospedagem (`ADR-004`), deploy HTTPS, adaptadores cloud (storage/e-mail), backup/restore testados, monitoramento e homologação comercial com Pix real. |
+| **`INC-000`** | **Fundação do Projeto** | `FND-001`, `FND-002`, `FND-003` | Base local Next.js + Postgres 16 + Drizzle + Better Auth seguro + storage/e-mail locais + CI verde com `postgres:16`. |
+| **`INC-001`** | **Bloco Interno 1 — Identidade, Catálogo, Acervo e Vitrine** | `FEAT-001`, `FEAT-002`, `FEAT-003`, `FEAT-007` | Conta segura completa (sessão única + LGPD + cortesia), backoffice de catálogo/questões (JSON/CSV + ciclo editorial + takedown) e vitrine pública SEO + 5 questões grátis sem login. |
+| **`INC-002`** | **Bloco Interno 2 — Estudo, Simulados, Revisão RF08 e Qualidade** | `FEAT-004`, `FEAT-005`, `FEAT-011` | Experiência completa de estudo no celular: Modo Estudo, Simulados Completo ponderado + Personalizado + cadernos admin com histórico congelado, Revisão completa RF08, desempenho/recomendações, reporte e avaliação 1–5 estrelas. |
+| **`INC-003`** | **Bloco Interno 3 — Mercado Pago (Pix + Cartão), Acessos e Indicadores** | `FEAT-008`, `FEAT-009` | Ciclo comercial completo (Pix + Cartão SAQ-A, troca na mesma ordem, webhooks + estorno automático de duplicata, validade dinâmica/adiamento/troca Pré-Edital), `PostgresRateLimiter` e painel completo de KPIs/erros. |
+| **`INC-004`** | **Bloco Interno 4 — Produção (`ADR-004`) e Homologação Única** | `FEAT-010` | Fechamento de `ADR-004`, deploy HTTPS, adaptadores cloud (R2/Resend), backup diário + ensaio de restauração, Lighthouse 4G, homologação Mercado Pago e carga inicial de Itaberaí – GO para liberação externa única. |
 
 ---
 
 ## 7. Catálogo de features (`FEAT-###`)
 
-### `FEAT-001` — Catálogo Administrativo de Bancas, Concursos (Pré-Edital) e Matriz de Cargos
+### `FEAT-001` — Catálogo Administrativo, Modo Pré-Edital, Pesos e Motor de Elegibilidade
 - **ID:** `FEAT-001` | **Tipo:** Feature de produto | **Trilha:** `média` | **Incremento:** `INC-001` | **Classificação:** `necessário`
-- **Objetivo e justificativa:** permitir ao administrador cadastrar e manter bancas, concursos (com suporte ao estado `pre_edital` e `exam_date` opcional), cargos, disciplinas, assuntos e a matriz do edital (`position_subjects` com nº de questões e pesos; `position_topics`).
-- **Requisitos do PRD atendidos:** `RF02` (dados do concurso), `RF08` (concursos, bancas, cargos e matriz), `RN09`, `CONF-01`/`PRD-RVW-004`.
-- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seção 6.1 (`exam_boards`, `contests`, `positions`, `subjects`, `topics`, `position_subjects`, `position_topics`).
-- **Componentes e módulos afetados:** `app` (`.`) — `src/modules/catalog/`, `src/lib/db/schema/catalog.ts`, `src/app/(admin)/admin/catalog/`.
+- **Objetivo e justificativa:** entregar a gestão administrativa de bancas, concursos (incluindo modo **Pré-Edital**, nota de referência e datas opcionais), cargos (escolaridade, preço configurável padrão R$ 19,90, duração, `min_access_days`, `access_grace_days`, `min_questions_for_sale` padrão 100 e `accept_other_boards`), matriz de disciplinas/pesos (`position_subjects`), recorte opcional de assuntos (`position_topics`), curadoria das 5 questões de demonstração (`position_sample_questions`) e o serviço compartilhado determinístico `getEligibleQuestionsQuery(positionId)`.
+- **Requisitos do PRD atendidos:** `RF02`, `RF03`, `RF10` (concursos, cargos, disciplinas/pesos), `RN06`, `RN07`, `DEC-10`, `DEC-13`, `DEC-15`, `DEC-17`, `DEC-25`.
+- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 1.2 (Borda 2), 6.1 (B) e 6.1.1 (`ADR-003`, `PRD-RVW-012`, `TP-RVW-013`, `TP-RVW-015`).
+- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/db/schema/catalog.ts`, `src/modules/catalog/`, `src/app/(admin)/admin/catalog/`.
 - **Dependências:** `INC-000` (`FND-003`).
-- **Recortes técnicos:** migrations/repositórios `catalog`, Server Actions validadas por Zod, interface administrativa de cadastro/edição da matriz, testes unitários e de integração.
+- **Recortes técnicos:** migrations de catálogo/pesos/amostras, serviço puro/SQL `getEligibleQuestionsQuery(positionId)`, trava de ativação de `sales_enabled` (com alerta de queda sem pausa automática e alerta `< 5` amostras válidas), UI admin responsiva e testes unitários/integração.
 - **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-001/`
-- **`IMPLEMENTATION_PLAN`:** `dispensável`
-- **Critérios macro de aceite:** admin cadastra banca, concurso em modo `pre_edital` (sem data de prova obrigatória), cargos com escolaridade/preço/duração e matriz de disciplinas com quantidade e pesos; todas as operações respeitam guard `admin` e validações de unicidade de slug.
-- **Testes esperados / Rollback:** testes de integração de CRUD/permissão e validação de pesos/slugs; rollback via migration.
-- **Riscos, bloqueios e pendências:** confirmar lista inicial de cargos/disciplinas prováveis de Itaberaí para seed/dados reais (não bloqueia desenvolvimento).
+- **`IMPLEMENTATION_PLAN`:** `recomendado` (motor único de elegibilidade reutilizado por prontidão de venda, estudo e simulados).
+- **Critérios macro de aceite:** admin cadastra concursos (inclusive Pré-Edital com `exam_date` e `board_id` nulos), cargos com pesos configuráveis e assuntos; `getEligibleQuestionsQuery` aplica fielmente `ADR-003` (mesma banca + `board_id = null`, `accept_other_boards`, escolaridade exata, `position_topics` vazio = todos, escopos e overrides); sistema impede ativar `sales_enabled = true` abaixo de `min_questions_for_sale` ou com disciplina sem questão elegível, e exibe alerta sem pausar venda caso caia depois ou se amostras válidas `< 5`.
+- **Testes esperados / Rollback:** testes unitários exaustivos da fórmula de elegibilidade + integração de CRUD, trava de venda, alertas e RBAC admin; rollback via migration/commit.
+- **Riscos, bloqueios e pendências:** nenhum bloqueio técnico (dados finais de Itaberaí – GO `D01` podem entrar em modo Pré-Edital e ser atualizados depois).
 - **Status:** `planejado`
 
-### `FEAT-002` — Acervo de Questões, Importador JSON, Curadoria Editorial e Versionamento Base
+### `FEAT-002` — Banco Compartilhado de Questões, Importador JSON/CSV, Ciclo Editorial e Remoção Rápida
 - **ID:** `FEAT-002` | **Tipo:** Feature de produto | **Trilha:** `completa` | **Incremento:** `INC-001` | **Classificação:** `necessário`
-- **Objetivo e justificativa:** implementar o banco de questões compartilhado (4 ou 5 alternativas, Markdown sanitizado, texto-base compartilhado, imagem via `StorageProvider`), o motor de vínculo em 2 camadas + overrides, a seleção de 5 questões de degustação por cargo (`position_sample_questions`), o importador em lote JSON com pré-visualização de erros como `draft`, o gate humano de 6 critérios e o versionamento base (Nível 1 cosmético + Nível 3 arquivamento/anulação com histórico em `question_revisions`).
-- **Requisitos do PRD atendidos:** `RF04`, `RF08` (gestão/importação/curadoria), `RN09`, `RN10` (Níveis 1 e 3), `RN11`, `RN12`.
-- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 6.1, 8.3 e achados `TP-RVW-001`, `TP-RVW-002` (`position_sample_questions`), `TP-RVW-008` (índice único parcial `is_correct = true`).
-- **Componentes e módulos afetados:** `app` (`.`) — `src/modules/questions/`, `src/lib/db/schema/questions.ts`, `src/lib/security/markdown.ts`, `src/app/(admin)/admin/questions/`.
+- **Objetivo e justificativa:** entregar o acervo compartilhado de questões suportando múltipla escolha (4 ou 5 alternativas), **Certo/Errado**, Markdown sanitizado (negrito, itálico, listas e tabelas simples), imagem no enunciado (via `StorageProvider` em chaves UUIDv4) e texto-base compartilhado; índice único parcial de gabarito (`is_correct = true`); **importação em lote JSON e CSV** com preview de erros linha a linha forçando `status = 'in_review'`; ciclo editorial explícito (`in_review` → `published` / `rejected` / `annulled`, aprovação individual ou em lote); correção de gabarito com registro em `question_revisions` e `answer_key_updated_at`; e **remoção rápida autoral 24h–48h** (`status = 'removed'` + audit + exclusão de mídia).
+- **Requisitos do PRD atendidos:** `RF05`, `RF10` (questões, importação, aprovação, correção/anulação, remoção), `RN07`, `RN08`, `RN10`, `DEC-15`, `DEC-16`, `DEC-19`, `DEC-20`, `DEC-23`.
+- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 5, 6.1 (C), 6.2, 8.3 e 9 (`ADR-002`, `ADR-003`, `TP-RVW-001`, `TP-RVW-008`).
+- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/db/schema/questions.ts`, `src/lib/security/markdown.ts`, `src/modules/questions/`, `src/app/(admin)/admin/questions/`.
 - **Dependências:** `FEAT-001`.
-- **Recortes técnicos:** migrations de questões/passagens/revisões/amostras + índice único de alternativa correta, motor puro de seleção por cargo em 2 camadas, importador JSON Zod, UI admin de edição/importação/aprovação/anulação, testes unitários/integração.
+- **Recortes técnicos:** migrations de `questions`/`alternatives`/`question_passages`/`question_revisions` + índice único parcial de gabarito, parser JSON/CSV + `QuestionBatchImportSchema`, sanitizador Markdown (`remark-gfm` + `rehype-sanitize`), UI admin de edição/preview/importação/fila editorial/takedown, testes unitários e integração.
 - **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-002/`
-- **`IMPLEMENTATION_PLAN`:** `obrigatório` (múltiplas tabelas críticas, vínculo em 2 camadas, versionamento e sanitização/upload).
-- **Critérios macro de aceite:** lote JSON válido é pré-visualizado e importado como `draft` (erros de schema apontados por item); apenas questões aprovadas nos 6 critérios com `reviewed_by`/`reviewed_at` viram `published`; motor de vínculo seleciona corretamente questões gerais + municipais + cargo + overrides; edição cosmética grava `question_revisions`; mudança substancial arquiva e cria nova versão; anulação retira de novos treinos; exatamente 1 alternativa correta garantida no banco.
-- **Testes esperados / Rollback:** testes unitários do vínculo em 2 camadas, sanitização XSS e schema JSON; integração de importação, publicação, versionamento e índice único; rollback via migration.
-- **Riscos, bloqueios e pendências:** confirmação da regra exata vs. hierárquica de escolaridade (default adotado: exata + override manual).
+- **`IMPLEMENTATION_PLAN`:** `obrigatório` (múltiplas tabelas críticas, parser CSV/JSON, ciclo editorial, versionamento e segurança de upload/XSS).
+- **Critérios macro de aceite:** admin cadastra manualmente ou importa lotes JSON e CSV (erros apontados linha a linha; questões válidas entram obrigatoriamente como `in_review`, invisíveis aos candidatos); aprovação individual/em lote exige origem identificada (`official` com créditos completos, `authorial` ou `ai_validated`), gabarito único (garantido também no PostgreSQL) e explicação própria; XSS em Markdown é neutralizado; correção de gabarito e anulação gravam `question_revisions` sem apagar histórico; *takedown* (`removed`) oculta imediatamente a questão e dispara alertas de amostra/trava quando aplicável.
+- **Testes esperados / Rollback:** unitários de parser JSON/CSV, Zod, Markdown anti-XSS e validação de origem; integração de constraint de alternativa única, ciclo editorial, versionamento, takedown e upload; rollback via migration.
+- **Riscos, bloqueios e pendências:** curadoria do lote inicial de Itaberaí – GO (`D02`) corre em paralelo após a feature pronta.
 - **Status:** `planejado`
 
-### `FEAT-003` — Gestão de Usuários e Acesso Cortesia por Cargo
-- **ID:** `FEAT-003` | **Tipo:** Feature de produto | **Trilha:** `média` | **Incremento:** `INC-001` | **Classificação:** `necessário`
-- **Objetivo e justificativa:** disponibilizar o controle de direitos de acesso por cargo (`access_grants`), a gestão administrativa de usuários/concessão/revogação de **acesso cortesia** com trilha em `audit_logs`, a proteção central `requireActivePositionAccess` e a tela do aluno com seus preparatórios ativos e edição básica de perfil.
-- **Requisitos do PRD atendidos:** `RF01` (perfil e consulta de acessos), `RF08` (acesso cortesia e gestão de usuários), `RN06`, `RNF03`, `PRD-RVW-001`.
-- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 6.1 (`access_grants`, `audit_logs`) e 7 (ABAC server-side).
-- **Componentes e módulos afetados:** `app` (`.`) — `src/modules/billing/` (submódulo de `access_grants`), `src/modules/admin/`, `src/app/(admin)/admin/users/`, `src/app/(student)/conta/`.
+### `FEAT-003` — Conta Segura do Candidato, Sessão Única, Exclusão LGPD e Gestão de Acessos/Cortesia
+- **ID:** `FEAT-003` | **Tipo:** Feature de produto / segurança | **Trilha:** `completa` | **Incremento:** `INC-001` | **Classificação:** `necessário`
+- **Objetivo e justificativa:** completar o ciclo de vida da conta e do controle de acesso: **limite estrito de 1 sessão ativa simultânea** gravando `revoked_session_notices` com validação HMAC de cookie assinado (prefixos dev e `__Secure-` + *pruning* lazy `TP-RVW-017`), recuperação de senha, edição de nome/senha e **troca de e-mail exigindo confirmação do novo endereço**, **exclusão de conta LGPD com anonimização automática** (sem PII residual em `audit_logs`), controle central ABAC `requireActivePositionAccess` (`access_grants`), gestão admin de usuários com **concessão manual de acesso cortesia/teste auditada** (com motivo/validade e separada das métricas comerciais) e suspensão imediata justificada.
+- **Requisitos do PRD atendidos:** `RF01`, `RF10` (usuários, cortesia, suspensão), `RN03`, `RN11`, `RN12`, `RNF03`, `RNF06`, `DEC-14`, `DEC-21`, `DEC-22`, `DEC-24`.
+- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 6.1 (A e E), 7 e 9 (`ADR-001`, `TP-RVW-003`, `TP-RVW-011`, `TP-RVW-014`, `TP-RVW-017`).
+- **Componentes e módulos afetados:** `app` (`.`) — `src/modules/auth/`, `src/modules/billing/` (`access_grants`), `src/modules/admin/` (`audit_logs`), `src/app/(candidate)/conta/`, `src/app/(admin)/admin/users/`.
 - **Dependências:** `FEAT-001`.
-- **Recortes técnicos:** migrations `access_grants`/`audit_logs`, helper central `requireActivePositionAccess`, ações admin de cortesia/revogação/suspensão, UI admin e UI "Meus Preparatórios / Conta" do aluno, testes de autorização.
+- **Recortes técnicos:** migrations `revoked_session_notices`, `access_grants` e `audit_logs`, hook pós-login de sessão única + guard com validação HMAC/`__Secure-` + pruning lazy, fluxo `changeEmail` verificado, transação de anonimização LGPD, helper `requireActivePositionAccess`, UI "Minha Conta" + "Meus Preparatórios" e UI admin de usuários/cortesia/suspensão, testes de integração.
 - **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-003/`
-- **`IMPLEMENTATION_PLAN`:** `recomendado` (núcleo de autorização ABAC reutilizado por todas as features pagas).
-- **Critérios macro de aceite:** admin localiza usuário, concede acesso cortesia (livre ou com data de expiração manual) e pode revogar com motivo auditado em `audit_logs`; aluno autenticado vê apenas cargos com `access_grant` ativo; tentativas de acessar cargo sem grant ativo, expirado ou revogado são bloqueadas no servidor (`403`).
-- **Testes esperados / Rollback:** testes de integração de `requireActivePositionAccess` (ativo pago/cortesia, ausente, expirado, revogado, usuário suspenso) e auditoria; rollback via migration.
-- **Riscos, bloqueios e pendências:** regra de interação entre cortesia ativa e compra futura (`PRD-RVW-001`, revisada novamente em `FEAT-008`).
+- **`IMPLEMENTATION_PLAN`:** `obrigatório` (núcleo ABAC reutilizado por todo o sistema, invalidação de sessão Better Auth sem cache, LGPD transacional e auditoria anti-PII).
+- **Critérios macro de aceite:** segundo login revoga imediatamente a sessão anterior e exibe aviso amigável no dispositivo desconectado (dev e `__Secure-`); troca de e-mail mantém endereço antigo até clicar no link enviado ao novo; exclusão LGPD (com confirmação + senha) encerra sessões, revoga acessos, anonimiza `users`, limpa comentários identificáveis e preserva registros financeiros/auditoria sem PII bruta; admin concede cortesia (`grant_type = 'courtesy'`, motivo + validade obrigatórios, mesmo abaixo da trava de 100 questões) e suspende contas derrubando sessões na hora; `requireActivePositionAccess` bloqueia `403` sem acesso ativo/expirado/revogado/suspenso.
+- **Testes esperados / Rollback:** integração cobrindo sessão única (dev + `__Secure-`), pruning, troca de e-mail, anonimização LGPD (verificando `audit_logs`), suspensão imediata, cortesia e ABAC; rollback via migration.
+- **Riscos, bloqueios e pendências:** nenhum bloqueio técnico.
 - **Status:** `planejado`
 
-### `FEAT-004` — Modo Estudo, Reporte de Erros e Painel de Desempenho Individual
-- **ID:** `FEAT-004` | **Tipo:** Feature de produto | **Trilha:** `completa` | **Incremento:** `INC-001` | **Classificação:** `necessário`
-- **Objetivo e justificativa:** entregar o núcleo diário de estudo no celular: resolução de questões avulsas com filtros (disciplina, assunto, *"todas" / "não respondidas" / "somente que errei"*), retorno imediato de gabarito/explicações mantendo sigilo antes do envio (`RN08`), eliminação visual de alternativas, reporte de erro (`question_reports`) + fila simples no Admin e painel de desempenho destacando os 3 assuntos mais fracos.
-- **Requisitos do PRD atendidos:** `RF05`, `RF07`, `RF08` (fila de reportes), `RN08`, `RN13`, `RNF01`, `PRD-RVW-005` (`AMB-03`).
-- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 4 (DTOs `QuestionForSolving` vs. `AnswerFeedbackDTO`), 6.1 (`user_answers`, `question_reports`) e 9.
-- **Componentes e módulos afetados:** `app` (`.`) — `src/modules/study/`, `src/modules/questions/` (reportes), `src/components/study/`, `src/app/(student)/estudar/[positionId]/`, `src/app/(admin)/admin/reports/`.
-- **Dependências:** `FEAT-002`, `FEAT-003`.
-- **Recortes técnicos:** migrations `user_answers`/`question_reports`, serviços de filtro/resposta/desempenho com projeção segura sem gabarito, UI mobile-first (360px+) de resolução/reporte/painel e fila admin de reportes, testes de sigilo e E2E mobile.
-- **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-004/`
-- **`IMPLEMENTATION_PLAN`:** `obrigatório` (sigilo de gabarito, consultas de desempenho e filtro de erros).
-- **Critérios macro de aceite:** antes do envio da resposta, payload não contém `is_correct` nem explicações; após responder, exibe feedback imediato e explicação de cada alternativa; filtro *"somente que errei"* retorna questões cuja última resposta foi incorreta (saindo ao acertar); painel lista aproveitamento geral, por disciplina/assunto e os 3 assuntos mais fracos com link direto para treino; aluno reporta erro e admin visualiza/resolve na fila; layout utilizável sem rolagem horizontal em 360px.
-- **Testes esperados / Rollback:** testes de integração de sigilo de gabarito, filtro de erros e cálculo de estatísticas + Playwright E2E em viewport 360px; rollback via migration.
-- **Riscos, bloqueios e pendências:** default adotado para *"somente que errei"* = última resposta (`AMB-03`).
-- **Status:** `planejado`
-
-### `FEAT-005` — Modo Simulado Cronometrado (Oficial com Pesos e Rápido por Disciplina)
-- **ID:** `FEAT-005` | **Tipo:** Feature de produto | **Trilha:** `completa` | **Incremento:** `INC-001` | **Classificação:** `necessário`
-- **Objetivo e justificativa:** permitir realizar **Simulado Oficial do Cargo** (montado/curado no Admin seguindo pesos e tempo do edital) e **Simulado Rápido por Disciplina** (10/20/30 questões), com cronômetro e snapshot de questões (`attempt_questions`, `TP-RVW-002`) persistidos no servidor para retomada segura, sigilo absoluto do gabarito até a conclusão, cálculo de pontuação simples e ponderada e histórico revisável.
-- **Requisitos do PRD atendidos:** `RF06`, `RF07` (histórico de simulados), `RF08` (simulados oficiais), `RN08`, `RN13`, `PRD-RVW-002`.
-- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seção 6.1 (`mock_exams`, `mock_exam_questions`, `attempts`) + ajuste obrigatório `TP-RVW-002` (`attempt_questions`).
-- **Componentes e módulos afetados:** `app` (`.`) — `src/modules/study/`, `src/app/(student)/simulados/`, `src/app/(admin)/admin/mock-exams/`.
-- **Dependências:** `FEAT-004`.
-- **Recortes técnicos:** migrations `mock_exams`/`mock_exam_questions`/`attempts`/`attempt_questions`, motor de geração/retomada/finalização/cálculo de pesos (em branco = 0; anulada excluída do denominador), UI de execução/mapa de questões/cronômetro/resultado e CRUD admin de simulados oficiais, testes unitários/integração/E2E.
-- **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-005/`
-- **`IMPLEMENTATION_PLAN`:** `obrigatório` (estado distribuído de cronômetro, retomada via snapshot e cálculo ponderado).
-- **Critérios macro de aceite:** aluno inicia Simulado Oficial ou Rápido, responde parcialmente, fecha e reabre o navegador retomando exatamente a mesma lista/ordem e tempo restante; gabarito e explicações ficam inacessíveis até finalizar ou expirar o tempo; pontuação simples e ponderada calcula corretamente questões acertadas, erradas, em branco (= 0) e anuladas (excluídas do denominador); histórico preserva todas as tentativas sem sobrescrever.
-- **Testes esperados / Rollback:** testes unitários exaustivos do motor de pontuação/pesos/anulação; integração de retomada, expiração de tempo e sigilo de gabarito; E2E mobile; rollback via migration.
-- **Riscos, bloqueios e pendências:** confirmar defaults de questão em branco e anulada (`PRD-RVW-002`/`AMB-01`) na Feature Spec.
-- **Status:** `planejado`
-
-### `FEAT-006` — Script CLI Local de Apoio Editorial com IA
-- **ID:** `FEAT-006` | **Tipo:** Feature de suporte editorial (CLI offline) | **Trilha:** `leve` | **Incremento:** `INC-001` | **Classificação:** `recomendado`
-- **Objetivo e justificativa:** prover ferramenta CLI local (`scripts/content-cli/`) fora do bundle web para apoiar o operador na geração de rascunhos de questões autorais (especialmente Legislação Municipal com grounding no texto oficial da lei) e explicações estruturadas, exportando JSON compatível com `QuestionBatchImportSchema` (`FEAT-002`) para revisão humana obrigatória.
-- **Requisitos do PRD atendidos:** `RN11`, `RN12`, `DEC-PROD-05`, `PRD.md` Seção 6.3.
-- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 4, 5 e 11 (Vercel AI SDK offline, custo marginal R$ 0 por aluno).
-- **Componentes e módulos afetados:** `app` (`.`) — `scripts/content-cli/`, reuso de schemas Zod em `src/modules/questions/schemas/`.
-- **Dependências:** `FEAT-002` (schema de importação JSON definido).
-- **Recortes técnicos:** script CLI Node/TS com entrada de texto legal/tópico, chamada estruturada via Vercel AI SDK, validação de saída pelo schema do importador e gravação de arquivo `.json` com `origin = ia_revisada` e `status = draft`.
-- **Feature Spec:** `recomendada` | **Diretório canônico:** `docs/features/FEAT-006/`
-- **`IMPLEMENTATION_PLAN`:** `dispensável`
-- **Critérios macro de aceite:** comando CLI gera arquivo JSON válido que passa sem erros na validação do importador de `FEAT-002`, preenche obrigatoriamente `origin = ia_revisada`, `status = draft` e referência legal citada, sem nenhuma dependência importada pelo bundle web Next.js.
-- **Testes esperados / Rollback:** teste unitário validando conformidade do output (com provider mockado) contra `QuestionBatchImportSchema`; rollback removendo pasta do script.
-- **Riscos, bloqueios e pendências:** requer chave de API de LLM configurada localmente apenas quando o operador rodar o script.
-- **Status:** `planejado`
-
-### `FEAT-007` — Vitrine Pública SEO, Aviso Pré-Edital, Degustação 5 Questões Sem Login e Páginas Legais
-- **ID:** `FEAT-007` | **Tipo:** Feature de produto | **Trilha:** `média` | **Incremento:** `INC-002` | **Classificação:** `necessário`
-- **Objetivo e justificativa:** expor páginas públicas otimizadas para busca e compartilhamento social (`/`, `/concursos/[slug]`, `/concursos/[slug]/[cargo]`) com transparência de contagem real de questões, aviso claro quando em `pre_edital`, experiência interativa de **5 questões grátis sem exigir cadastro** (`position_sample_questions`) e páginas legais (Privacidade, Termos, Reembolso CDC 7 dias e canal Notice & Takedown).
-- **Requisitos do PRD atendidos:** `RF02`, `DEC-PROD-02`, `RNF05`, `RNF06`, `PRD-RVW-004`, `PRD-RVW-009`.
-- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 4, 8, 15 e `TP-RVW-002` (`position_sample_questions`), `TP-RVW-006` (`force-dynamic` seguro no build).
-- **Componentes e módulos afetados:** `app` (`.`) — `src/app/(public)/`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/modules/catalog/`, `src/modules/study/` (degustação).
-- **Dependências:** `FEAT-002`, `FEAT-004`.
-- **Recortes técnicos:** rotas públicas SSR com metadados Open Graph, serviço de degustação anônima restrito exclusivamente às 5 questões de `position_sample_questions` (sem vazar banco pago), páginas legais estáticas, testes de integração e E2E mobile.
+### `FEAT-007` — Vitrine Pública Mobile-First, SEO/Open Graph, Páginas Legais e Demonstração 5 Questões Sem Login
+- **ID:** `FEAT-007` | **Tipo:** Feature de produto | **Trilha:** `média` | **Incremento:** `INC-001` | **Classificação:** `necessário`
+- **Objetivo e justificativa:** entregar toda a experiência pública sem login: página inicial, catálogo de concursos e página do cargo (disciplinas, **pesos**, contagem real de questões, preço, aviso legal de independência das bancas e aviso explícito de **Pré-Edital** quando aplicável), metadados SEO/Open Graph otimizados para buscadores e WhatsApp/redes sociais (`sitemap.xml`, `robots.txt`), contador agregado `public_page_views_daily` (`UNIQUE NULLS NOT DISTINCT`), páginas legais (Privacidade, Termos, CDC 7 dias, canal de contestação autoral) + links de suporte WhatsApp/e-mail, e **demonstração interativa de 5 questões gratuitas por cargo sem login** com correção e explicação imediatas (sem persistência de histórico).
+- **Requisitos do PRD atendidos:** `RF02`, `RF03`, `RN03`, `RN06`, `RN08`, `RN12`, `RNF01`, `RNF02`, `RNF06`, `DEC-06`, `DEC-08`, `DEC-13`, `DEC-20`, `DEC-24`.
+- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 4, 6.1 (B e E), 8.3 e 15 (`TP-RVW-002`, `TP-RVW-006`, `TP-RVW-014`, `TP-RVW-015`).
+- **Componentes e módulos afetados:** `app` (`.`) — `src/app/(public)/`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/modules/catalog/`, `src/modules/study/` (demo anônima).
+- **Dependências:** `FEAT-001`, `FEAT-002`.
+- **Recortes técnicos:** migration `public_page_views_daily` (`UNIQUE NULLS NOT DISTINCT`), rotas públicas SSR (`force-dynamic` seguro no build) + `generateMetadata`/OG, serviço de demonstração isolado a `position_sample_questions` (`status = 'published'`, `QuestionForSolvingDTO` antes da resposta), páginas legais + links configuráveis, testes de integração e E2E mobile `360×800`.
 - **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-007/`
 - **`IMPLEMENTATION_PLAN`:** `dispensável`
-- **Critérios macro de aceite:** visitante anônimo navega por concursos/cargos, vê contagem real de questões por disciplina, aviso de pré-edital (quando aplicável), preço R$ 19,90 e regra de validade; conclui as 5 questões grátis vendo nota e explicações; tentativa anônima de acessar 6ª questão ou questão não-amostra falha com `401/403`; Open Graph, `sitemap.xml`, `robots.txt` e páginas legais renderizam corretamente.
-- **Testes esperados / Rollback:** testes de integração garantindo isolamento da degustação + E2E Playwright em 360px + validação de `next build` sem banco conectado; rollback via commit.
-- **Riscos, bloqueios e pendências:** redação final dos textos legais (Termos/Privacidade/Takedown) antes da abertura comercial (`D05`).
+- **Critérios macro de aceite:** visitante anônimo navega por concursos e cargos vendo disciplinas, pesos, preço, aviso Pré-Edital e aviso de independência das bancas; responde até 5 questões da amostra vendo gabarito e explicação imediatos (sem salvar histórico); tentativa anônima de ler qualquer questão fora de `position_sample_questions` retorna `401/403`; tags SEO/OG, `sitemap.xml`, `robots.txt` e páginas legais renderizam sem overflow em `360px`; `next build` passa sem banco conectado.
+- **Testes esperados / Rollback:** integração de isolamento da amostra, `UNIQUE NULLS NOT DISTINCT` e sigilo antes do envio; E2E Playwright em `360×800`; rollback via commit/migration.
+- **Riscos, bloqueios e pendências:** textos finais de Termos/Privacidade (`D05`) e links finais de WhatsApp/e-mail (`D06`) configuráveis por conteúdo/env antes do lançamento.
 - **Status:** `planejado`
 
-### `FEAT-008` — Checkout Pix (Mercado Pago), Webhooks Dupla Verificação, Reconciliação e Prorrogação em Lote
-- **ID:** `FEAT-008` | **Tipo:** Feature de produto | **Trilha:** `completa` | **Incremento:** `INC-002` | **Classificação:** `necessário`
-- **Objetivo e justificativa:** implementar a camada plugável `PaymentProvider` + `MercadoPagoPixAdapter` (e `MockPaymentAdapter` para testes locais), checkout Pix de R$ 19,90 por cargo com captura passiva de UTMs, prevenção de compra e cobrança duplicadas (janela de 30 min com lock/índice parcial), webhook com validação HMAC + `webhook_events` idempotente + consulta ativa na API, polling de confirmação na tela, e-mail de confirmação, reconciliação manual no Admin, revogação automática em reembolso/chargeback e prorrogação em lote ao alterar `exam_date`.
-- **Requisitos do PRD atendidos:** `RF03`, `RF08` (pedidos, reconciliação, reembolso e prorrogação em lote), `RN01`–`RN05`, `DEC-PROD-01`, `DEC-PROD-03`, `PRD-RVW-009` (validade mínima 180 dias).
-- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 6.1 (`orders`, `payments`, `webhook_events`), 8.1, 8.2, 11 e `TP-RVW-004`.
-- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/payments/`, `src/modules/billing/`, `src/app/api/webhooks/payments/mercadopago/`, `src/app/api/orders/[orderId]/status/`, `src/app/(student)/checkout/`, `src/app/(admin)/admin/orders/`.
+### `FEAT-004` — Modo Estudo Livre, Painel de Desempenho, Recomendações por Regras, Reporte e Avaliação (1–5 Estrelas)
+- **ID:** `FEAT-004` | **Tipo:** Feature de produto | **Trilha:** `completa` | **Incremento:** `INC-002` | **Classificação:** `necessário`
+- **Objetivo e justificativa:** entregar o ambiente diário do candidato com acesso ativo: **Modo Estudo livre** (filtros por disciplina, assunto, dificuldade e status, suporte a múltipla escolha 4/5, Certo/Errado, texto-base e imagem no enunciado, correção e explicação imediatas com sigilo absoluto antes do envio), histórico persistente em `user_answers`, **painel individual de desempenho** (questões respondidas, acertos, erros, aproveitamento geral, por disciplina, por assunto e **evolução no tempo**), **recomendações objetivas de revisão por regras** (disciplinas/assuntos com menor aproveitamento e CTAs diretos), botão **"Reportar erro na questão"** (motivo + observação + fila de resolução no Admin) e **avaliação do preparatório (1 a 5 estrelas + comentário opcional)**.
+- **Requisitos do PRD atendidos:** `RF05`, `RF06` (modo estudo), `RF07`, `RF10` (fila de reportes e avaliações), `RN08`, `RN09`, `RN10`, `RNF01`, `DEC-01`, `DEC-04`, `DEC-05`, `DEC-16`.
+- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 4 (`QuestionForSolvingDTO`), 6.1 (C e D), 8.3 e 9.
+- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/db/schema/study.ts`, `src/modules/study/`, `src/modules/questions/` (`question_reports`, `position_ratings`), `src/components/study/`, `src/app/(candidate)/estudar/`, `src/app/(candidate)/desempenho/`, `src/app/(admin)/admin/quality/`.
+- **Dependências:** `FEAT-002`, `FEAT-003`.
+- **Recortes técnicos:** migrations `user_answers`, `question_reports`, `position_ratings`, projeção estrita sem gabarito, consultas agregadas de desempenho/evolução e motor de recomendações por regras, UI mobile-first (≥ 360px) de estudo/desempenho/reporte/avaliação + fila admin, testes unitários/integração/E2E.
+- **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-004/`
+- **`IMPLEMENTATION_PLAN`:** `obrigatório` (blindagem de DTOs/gabarito, agregações de desempenho/evolução e compatibilidade com todos os formatos de questão).
+- **Critérios macro de aceite:** apenas candidatos com `access_grant` ativo acessam o cargo; antes do envio, payload nunca contém `is_correct` nem explicação; após responder, exibe feedback imediato e origem da questão; painel exibe totais, aproveitamento por disciplina/assunto, evolução temporal e recomendações ordenadas pelas maiores dificuldades; candidato envia reporte de erro (aparece na fila admin) e avalia o preparatório (1–5 estrelas, refletindo na média admin); interface sem overflow em `360px`.
+- **Testes esperados / Rollback:** unitários de recomendações/estatísticas; integração de ABAC, sigilo de gabarito, reporte e avaliação; E2E Playwright `360×800`; rollback via migration.
+- **Riscos, bloqueios e pendências:** nenhum bloqueio técnico.
+- **Status:** `planejado`
+
+### `FEAT-005` — Simulados Cronometrados (Completo Ponderado, Personalizado e Cadernos Admin) e Histórico Congelado
+- **ID:** `FEAT-005` | **Tipo:** Feature de produto | **Trilha:** `completa` | **Incremento:** `INC-002` | **Classificação:** `necessário`
+- **Objetivo e justificativa:** entregar os três formatos de simulado cronometrado: **Simulado Completo** (espelho do edital aplicando pesos de `position_subjects` + nota ponderada + %), **Simulado Personalizado** (filtros de disciplina, assunto, quantidade, dificuldade, incluir/excluir já respondidas e tempo, com nota simples + %) e **cadernos pré-montados / provas anteriores publicados pelo admin** (`mock_exams`); execução uma questão por vez, navegação, marcação para revisão, salvamento contínuo em `attempt_questions`, **gabarito 100% sigiloso durante a prova**, cronômetro contínuo autoritativo no servidor, limite de **1 simulado em andamento por cargo**, serviço idempotente **`reconcileExpiredAttempts`** (`TP-RVW-012`) e **histórico congelado com selos "Gabarito atualizado" / "Questão anulada"** (`DEC-19`).
+- **Requisitos do PRD atendidos:** `RF06`, `RF07` (histórico de simulados), `RF10` (gestão de simulados), `RN09`, `RNF01`, `RNF05`, `DEC-01`, `DEC-02`, `DEC-17`, `DEC-18`, `DEC-19`.
+- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 6.1 (D), 8.3 (item 2 e 5) e 9 (`ADR-003`, `TP-RVW-002`, `TP-RVW-012`).
+- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/db/schema/mock-exams.ts`, `src/modules/study/`, `src/app/(candidate)/simulados/`, `src/app/(admin)/admin/mock-exams/`.
+- **Dependências:** `FEAT-004`.
+- **Recortes técnicos:** migrations `mock_exams`, `mock_exam_questions`, `attempts` (índice único parcial `status = 'in_progress'`) e `attempt_questions`, motor de sorteio sobre `getEligibleQuestionsQuery`, `reconcileExpiredAttempts` nos 3 gatilhos obrigatórios, cálculo de nota ponderada/simples, UI mobile-first de execução/cronômetro/revisão congelada com selos e CRUD admin de cadernos/provas, testes unitários/integração/E2E.
+- **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-005/`
+- **`IMPLEMENTATION_PLAN`:** `obrigatório` (concorrência de 1 simulado ativo, cronômetro autoritativo, `reconcileExpiredAttempts`, snapshot e histórico congelado com detecção de divergência).
+- **Critérios macro de aceite:** candidato cria e executa os 3 tipos de simulado; gabarito e explicações são 100% bloqueados no servidor enquanto `status = 'in_progress'`; tentar iniciar 2º simulado ativo no mesmo cargo é impedido (salvo se o anterior já expirou, quando `reconcileExpiredAttempts` o finaliza automaticamente primeiro); fechar e reabrir dentro do prazo retoma exatamente `attempt_questions` e o tempo contínuo restante; ao zerar o tempo, auto-finaliza computando salvas e deixando não respondidas em branco (= 0); corrigir gabarito ou anular questão depois mantém nota antiga congelada exibindo selo claro na revisão e já atualiza novas tentativas.
+- **Testes esperados / Rollback:** unitários de nota ponderada/simples/branco; integração de sigilo, constraint `in_progress`, retomada, `reconcileExpiredAttempts` e histórico congelado com selos; E2E Playwright `360×800`; rollback via migration.
+- **Riscos, bloqueios e pendências:** nenhum bloqueio técnico.
+- **Status:** `planejado`
+
+### `FEAT-011` — Módulo Completo de Revisão (RF08 — Favoritas, Caderno de Erradas e Listas Pessoais)
+- **ID:** `FEAT-011` | **Tipo:** Feature de produto | **Trilha:** `média` | **Incremento:** `INC-002` | **Classificação:** `necessário`
+- **Objetivo e justificativa:** entregar integralmente o módulo de revisão exigido no MVP por `DEC-03` (RF08): marcar/desmarcar **questões favoritas** (`user_favorites`), consultar explicações e **refazer questões no Caderno de Erradas** (derivado de `user_answers`, mantendo histórico imutável e registrando `source_mode = 'review_retry'`), e criar/renomear/excluir/praticar **listas pessoais de revisão** (`review_lists`, `review_list_items`) por cargo, tudo persistido entre sessões.
+- **Requisitos do PRD atendidos:** `RF08`, `RNF01`, `DEC-03`, `DEC-PROD-06`, Critério 6 da Seção 18.
+- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 4 (`src/modules/review/`), 6.1 (D: `user_favorites`, `review_lists`, `review_list_items`) e 7 (ABAC `requireActivePositionAccess`).
+- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/db/schema/review.ts`, `src/modules/review/`, `src/app/(candidate)/revisao/`, integração de botões de favoritar/adicionar à lista nas telas de `FEAT-004` e `FEAT-005`.
+- **Dependências:** `FEAT-004`, `FEAT-005`.
+- **Recortes técnicos:** migrations `user_favorites`, `review_lists`, `review_list_items`, consultas de Caderno de Erradas respeitando escopo do cargo e ocultando `removed` (com aviso para `annulled`), UI mobile-first (≥ 360px) de Favoritas/Erradas/Listas Pessoais + ação de refazer, testes de integração e E2E.
+- **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-011/`
+- **`IMPLEMENTATION_PLAN`:** `dispensável`
+- **Critérios macro de aceite:** candidato com acesso ativo marca/desmarca favoritas no Modo Estudo e na revisão de Simulados, consulta e refaz questões no Caderno de Erradas (atualizando status de acerto sem sobrescrever respostas antigas), cria/edita/exclui listas pessoais e adiciona/remove questões; tudo persiste após logout/login; questões removidas por *takedown* não são exibidas; usuário sem acesso ao cargo é bloqueado (`403`).
+- **Testes esperados / Rollback:** testes de integração de CRUD de favoritas/listas, Caderno de Erradas, persistência e ABAC; E2E Playwright `360×800`; rollback via migration.
+- **Riscos, bloqueios e pendências:** nenhum bloqueio técnico.
+- **Status:** `planejado`
+
+### `FEAT-008` — Checkout Mercado Pago (Pix + Cartão SAQ-A), Webhooks, Validade Dinâmica e Pós-Venda
+- **ID:** `FEAT-008` | **Tipo:** Feature de produto | **Trilha:** `completa` | **Incremento:** `INC-003` | **Classificação:** `necessário`
+- **Objetivo e justificativa:** implementar o ciclo comercial completo sobre `PaymentProvider` + **`MercadoPagoAdapter`** (e `MockPaymentAdapter` para dev/CI): checkout único por cargo em **Pix e Cartão de crédito (SAQ-A)**, captura de UTMs, **bloqueio de recompra ativa** (`RN02`), lock transacional `pg_advisory_xact_lock(user_id, position_id)` na expiração e no webhook (`TP-RVW-009`, `TP-RVW-016`), **troca Pix ↔ Cartão sob a mesma `order` `pending`**, webhooks HMAC idempotentes com ***allowlist* anti-PII** (`TP-RVW-014`) + consulta ativa na API, **estorno automático de pagamento duplicado tardio fora da transação SQL** (`TP-RVW-009`, `TP-RVW-016`), polling `/api/orders/[orderId]/status`, recibos em "Minhas Compras" + e-mail, reconciliação manual admin, **validade dinâmica (`GREATEST(validade_atual, compra + 180d, prova + 30d)` inclusive com `exam_date` nula em Pré-Edital + prorrogação automática em adiamento)**, **revogação automática em estorno CDC 7 dias ou chargeback**, e **rotina admin de troca de cargo ou reembolso por cancelamento em Pré-Edital** (`DEC-13`, `PRD-RVW-014`).
+- **Requisitos do PRD atendidos:** `RF01` (histórico/recibos de compras), `RF04`, `RF10` (vendas, estornos, adiamentos, troca Pré-Edital), `RN01`–`RN06`, `DEC-09`–`DEC-13`, `DEC-24`, `PRD-RVW-012`, `PRD-RVW-014`.
+- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 1.2 (Borda 1), 6.1 (E), 8.1, 8.2, 8.3 (item 1), 9 e 11 (`ADR-005`, `TP-RVW-004`, `TP-RVW-009`, `TP-RVW-014`, `TP-RVW-016`).
+- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/payments/`, `src/lib/db/schema/billing.ts`, `src/modules/billing/`, `src/app/api/webhooks/payments/[provider]/`, `src/app/api/orders/[orderId]/status/`, `src/app/(candidate)/checkout/`, `src/app/(candidate)/minhas-compras/`, `src/app/(admin)/admin/orders/`.
 - **Dependências:** `FEAT-003`, `FEAT-007`.
-- **Recortes técnicos:** migrations `orders`/`payments`/`webhook_events` + índice único parcial para Pix pendente (`TP-RVW-004`), interface `PaymentProvider` + adaptador Mercado Pago, rotas de webhook/polling, cálculo de validade (`max(exam_date + 30d, now + 180d)`), UI de checkout Pix e gestão/reconciliação/prorrogação no Admin, testes extensivos de pagamento.
+- **Recortes técnicos:** migrations `orders` (índice único parcial `pending`), `payments`, `webhook_events`; `PaymentProvider` + `MercadoPagoAdapter` (Checkout Pro / Payment Bricks SAQ-A) + `MockPaymentAdapter`; máquina de estados com `pg_advisory_xact_lock`, allowlist anti-PII e estorno externo pós-commit; recálculo automático de validade ao alterar `exam_date`; rotina de troca de cargo Pré-Edital; UI mobile-first de checkout/Minhas Compras/recibo e gestão admin de pedidos/estornos; testes unitários/integração/contrato/E2E.
 - **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-008/`
-- **`IMPLEMENTATION_PLAN`:** `obrigatório` (transações financeiras, idempotência, concorrência de Pix, validação HMAC e revogação automática).
-- **Critérios macro de aceite:** geração de Pix reaproveita cobrança válida de 30 min e bloqueia cargo já ativo; duplo clique concorrente não cria 2 cobranças; webhook inválido (HMAC) retorna `401`; webhook válido duplicado é idempotente; confirmação dupla cria `access_grant` com validade correta (inclusive mínimo de 180 dias sem `exam_date`); reconciliação manual libera pedido pendente pago; reembolso/chargeback revoga acesso imediatamente com `audit_logs`; alteração de `exam_date` permite prorrogar acessos vinculados em lote.
-- **Testes esperados / Rollback:** testes unitários de validade/prorrogação + testes de integração de HMAC, idempotência, race condition de Pix, reconciliação e estorno com mock/sandbox Mercado Pago; rollback via feature flag/desativação de checkout e migration.
-- **Riscos, bloqueios e pendências:** checar campos obrigatórios de `payer` (CPF opcional/obrigatório) na documentação do Mercado Pago (`TP-RVW-004`) e obter credenciais Sandbox/Produção (`D04`).
+- **`IMPLEMENTATION_PLAN`:** `obrigatório` (transações financeiras, PCI SAQ-A, concorrência de checkout/webhooks, allowlist LGPD, estorno automático fora de transação e recálculo em lote).
+- **Critérios macro de aceite:** compra só é liberada após webhook HMAC + `fetchPaymentStatus` (jamais pelo redirect do navegador); bloqueio de recompra impede nova cobrança para cargo ativo; troca Pix ↔ Cartão e retentativa após recusa funcionam na mesma `order` sem erro `23505`; pagamento duplicado tardio aciona `refundPayment` fora da transação SQL (marcando `refunded_duplicate` ou `duplicate_refund_pending` + erro crítico em `platform_error_events`); `webhook_events.payload_json` não armazena PII do pagador; estorno/chargeback revoga acesso automaticamente preservando registros financeiros; alteração/adiamento de `exam_date` recalcula validades ativas (piso 180d, sem encurtar); troca de cargo Pré-Edital transfere acesso sem duplicar venda; recibo aparece em "Minhas Compras" e e-mail.
+- **Testes esperados / Rollback:** unitários de validade/adiamento e filtro anti-PII; integração/contrato de lock, troca Pix↔Cartão, HMAC, idempotência, duplicata concorrente + estorno fora de transação, revogação em estorno/chargeback e troca Pré-Edital; E2E mobile com `MockPaymentAdapter` + validação manual em Sandbox Mercado Pago; rollback via desativação de checkout e migration.
+- **Riscos, bloqueios e pendências:** conta Sandbox do Mercado Pago (para homologação) e credenciais comerciais vinculadas ao enquadramento fiscal externo (`D03`/`D04`) antes de produção.
 - **Status:** `planejado`
 
-### `FEAT-009` — Hardening Comercial, Sessões Simultâneas, Fluxo LGPD e Revisão de Gabarito
-- **ID:** `FEAT-009` | **Tipo:** Feature de produto / segurança | **Trilha:** `média` | **Incremento:** `INC-002` | **Classificação:** `necessário` *(com item de recálculo retroativo Nível 2 condicionado à validação humana)*
-- **Objetivo e justificativa:** completar os controles comerciais e regulatórios antes de abrir ao público: limite de sessões simultâneas com preservação do motivo para aviso amigável (`TP-RVW-003`), rate limiting em rotas sensíveis (login, recuperação, checkout e questões), fluxo de exclusão/anonimização LGPD preservando registros fiscais, fluxo rápido de Notice & Takedown em 24h no Admin e (se confirmado) recálculo retroativo de gabarito (Nível 2 de versionamento).
-- **Requisitos do PRD atendidos:** `RF01` (limite de sessões), `RN07`, `RN10` (Nível 2 — condicional), `RN12` (Takedown), `RNF03`, `RNF06`, `PRD-RVW-009`.
-- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 7, 9, 10 e `TP-RVW-003`.
-- **Componentes e módulos afetados:** `app` (`.`) — `src/modules/auth/`, `src/lib/security/rate-limit.ts`, `src/modules/questions/` (takedown/revisão de gabarito), `src/app/(student)/conta/`, `src/app/(admin)/admin/`.
+### `FEAT-009` — Rate Limiting em PostgreSQL e Painel Administrativo de Indicadores e Erros
+- **ID:** `FEAT-009` | **Tipo:** Feature de segurança e operação administrativa | **Trilha:** `média` | **Incremento:** `INC-003` | **Classificação:** `necessário`
+- **Objetivo e justificativa:** entregar a proteção anti-abuso independente de topologia (**`PostgresRateLimiter`** sobre `rate_limit_buckets` com *pruning* lazy `TP-RVW-017` — aplicado a login, cadastro, reenvio/troca de e-mail, recuperação de senha, checkout e leitura de questões/demo) e o **painel administrativo consolidado de indicadores** (`PRD.md` Seção 12.2): **comerciais** (usuários, compradores pagos, vendas pagas, faturamento bruto, ticket médio, conversão via `public_page_views_daily`, vendas por concurso/cargo e, em bloco separado, acessos manuais de cortesia/teste), **de utilização** (simulados iniciados/finalizados com `reconcileExpiredAttempts`, questões respondidas, média de acertos, usuários ativos e frequência) e **de qualidade** (fila de reportes, corrigidas/anuladas, média/comentários de avaliações 1–5 estrelas, estornos/chargebacks/duplicatas `duplicate_refund_pending` e listagem/resolução de **`platform_error_events`**).
+- **Requisitos do PRD atendidos:** `RF10` (indicadores e monitoramento), `RNF03`, `RNF05`, Seção 12.2 do PRD, `DEC-05`, `DEC-14`.
+- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 6.1 (E), 8.2, 9 e 10 (`ADR-002`, `TP-RVW-010`, `TP-RVW-015`, `TP-RVW-017`).
+- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/db/schema/security.ts`, `src/lib/security/rate-limit.ts`, `src/modules/admin/`, `src/app/(admin)/admin/dashboard/`, `src/app/(admin)/admin/errors/`.
 - **Dependências:** `FEAT-003`, `FEAT-005`, `FEAT-008`.
-- **Recortes técnicos:** hook pós-login + tabela/mecanismo de aviso de sessão revogada (`TP-RVW-003`), middleware/helper de rate limiting, serviço transacional de anonimização LGPD, ação rápida de Takedown auditada e (opcional) rotina de recálculo Nível 2.
+- **Recortes técnicos:** migration `rate_limit_buckets`, implementação `PostgresRateLimiter` com pruning lazy integrada aos endpoints/actions sensíveis, queries agregadas de indicadores comerciais/uso/qualidade (estritamente separando `grant_type = 'courtesy'` do faturamento), UI do dashboard admin e visualização/gestão de `platform_error_events` (retenção 30d), testes de integração.
 - **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-009/`
-- **`IMPLEMENTATION_PLAN`:** `recomendado` (controle de sessão, anonimização de PII e eventual recálculo de tentativas).
-- **Critérios macro de aceite:** segundo login acima de `MAX_CONCURRENT_SESSIONS` revoga sessão antiga e exibe aviso específico ao dispositivo desconectado; excesso de requisições em login/checkout/questões retorna `429`; solicitação de exclusão LGPD anonimiza PII do usuário, encerra sessões e mantém registros fiscais de pedidos; takedown despublica questão imediatamente com log de auditoria.
-- **Testes esperados / Rollback:** testes de integração de limite de sessão + aviso, rate limiting, anonimização LGPD, takedown e (se ativo) recálculo de gabarito; rollback via commit/migration.
-- **Riscos, bloqueios e pendências:** confirmar se Nível 2 (recálculo retroativo automático) entra aqui ou permanece simplificado (`PRD-RVW-008`).
+- **`IMPLEMENTATION_PLAN`:** `dispensável`
+- **Critérios macro de aceite:** rajadas acima do limite nos endpoints sensíveis retornam `429` usando estado compartilhado no PostgreSQL (sem memória de processo) e registros vencidos são limpos automaticamente; painel admin exibe todos os indicadores da Seção 12.2 do PRD com cortesia 100% isolada do faturamento bruto/vendas pagas/ticket médio e lista falhas gravadas em `platform_error_events` + alertas de duplicata/amostra/trava.
+- **Testes esperados / Rollback:** integração de `PostgresRateLimiter` (estouro `429`, reset de janela, pruning) e de precisão dos KPIs (verificando isolamento de cortesia e exibição de `platform_error_events`); rollback via commit/migration.
+- **Riscos, bloqueios e pendências:** nenhum bloqueio técnico.
 - **Status:** `planejado`
 
-### `FEAT-010` — Infraestrutura, Adaptadores Cloud e Deploy em Produção (Decisão Adiada)
-- **ID:** `FEAT-010` | **Tipo:** Feature de infraestrutura / operação | **Trilha:** `completa` | **Incremento:** `INC-003` | **Classificação:** `necessário` (gate para produção pública)
-- **Objetivo e justificativa:** formalizar `ADR-004` escolhendo a topologia final de produção (Híbrida VPS + Neon + R2 vs. 100% VPS vs. PaaS gerenciada), implementar adaptadores de produção (`S3CompatibleStorageProvider` e `ResendEmailProvider`), empacotar deploy (`Dockerfile` standalone ou configuração PaaS) com HTTPS/domínio, configurar backups automatizados + teste real de restauração, monitoramento de `/api/health`, verificação de desempenho 4G (Lighthouse) e homologação ponta a ponta com Pix real.
-- **Requisitos do PRD atendidos:** `RNF02` (LCP/INP 4G), `RNF03` (HTTPS/hardening), `RNF04` (backup/disponibilidade/monitoramento), `PRD-RVW-009`.
-- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 11, 12, 13, 16, 18 (critério 6), `ADR-004` e `TP-RVW-006`.
-- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/storage/s3-adapter.ts`, `src/lib/email/resend-adapter.ts`, `Dockerfile` / manifests de deploy, `.github/workflows/`, `docs/architecture/ADR-004.md`.
-- **Dependências:** `FEAT-008`, `FEAT-009` e decisão humana sobre hospedagem de produção (`ADR-004`).
-- **Recortes técnicos:** adaptadores cloud (`S3`/`Resend`), artefatos de build/deploy e HTTPS, rotina/validação de backup e restore, monitoramento externo e checklist de homologação real (Pix real + reembolso + Lighthouse 4G).
+### `FEAT-010` — Infraestrutura de Produção (`ADR-004`), Adaptadores Cloud, Backup/Restore e Homologação Única
+- **ID:** `FEAT-010` | **Tipo:** Feature de infraestrutura / lançamento | **Trilha:** `completa` | **Incremento:** `INC-004` | **Classificação:** `necessário` (gate final para liberação externa única `DEC-26`)
+- **Objetivo e justificativa:** fechar formalmente a **`ADR-004`** (Railway vs. Vercel Pro vs. VPS), implementar adaptadores cloud de produção (`S3CompatibleStorageProvider` para Cloudflare R2 e `ResendEmailProvider` com SPF/DKIM/DMARC), configurar deploy HTTPS + domínio próprio + monitoramento externo de `/api/health`, ativar **backup automático diário do PostgreSQL** com **ensaio real documentado de restauração (`RPO <= 24h`, `RTO <= 4h`)**, executar auditoria **Lighthouse Mobile 4G** (`LCP <= 2,5s`, `INP <= 200ms`, `CLS <= 0,1`), homologar ponta a ponta Pix + Cartão + estorno no Mercado Pago e carregar/revisar o acervo inicial de Itaberaí – GO para abrir o MVP aos primeiros testadores e vendas.
+- **Requisitos do PRD atendidos:** `RNF01`–`RNF06`, `DEC-25`, `DEC-26`, Critério 10 da Seção 18, dependências `D01`–`D06`.
+- **Decisões arquiteturais relacionadas:** `TECHNICAL_PLAN.md` Seções 6.2, 11, 12, 13, 15, 16 e 18 (`ADR-004`, `LAC-OP-02`).
+- **Componentes e módulos afetados:** `app` (`.`) — `src/lib/storage/s3-adapter.ts`, `src/lib/email/resend-adapter.ts`, `Dockerfile` / configuração de deploy, `.github/workflows/`, `docs/architecture/ADR-004.md`.
+- **Dependências:** `FEAT-008`, `FEAT-009`, `FEAT-011`, decisão humana `ADR-004` e dependências externas `D01`–`D06`.
+- **Recortes técnicos:** adaptadores R2 e Resend, artefatos de deploy/CD com `drizzle-kit migrate` seguro, DNS/HTTPS/SPF-DKIM-DMARC, rotina e teste real de restore de backup, auditoria Lighthouse 4G, homologação Mercado Pago (Pix + Cartão + estorno) e checklist de abertura comercial.
 - **Feature Spec:** `obrigatória` | **Diretório canônico:** `docs/features/FEAT-010/`
-- **`IMPLEMENTATION_PLAN`:** `obrigatório` (provisionamento de produção, segurança de rede, backups, credenciais reais e rollback).
-- **Critérios macro de aceite:** aplicação publicada em HTTPS com domínio próprio e `/api/health` monitorado externamente; upload/exibição de imagens via storage cloud e e-mails reais via `EmailProvider`; execução comprovada de backup e restauração do PostgreSQL; auditoria Lighthouse mobile 4G dentro das metas do PRD; transação Pix real de teste confirmada, liberada e estornada com revogação automática.
-- **Testes esperados / Rollback:** smoke tests pós-deploy, teste real de restore de banco, auditoria Lighthouse 4G e teste real de ciclo Pix/reembolso; rollback via reversão de container/release e restauração de snapshot.
-- **Riscos, bloqueios e pendências:** depende da decisão humana da topologia de hospedagem (`ADR-004`), aquisição de domínio e credenciais produtivas (Mercado Pago, Resend, storage cloud).
-- **Status:** `bloqueado` *(aguardando conclusão de `INC-001`/`INC-002` e decisão humana de hospedagem — bloqueio intencional que não trava `INC-000` nem `INC-001`)*
+- **`IMPLEMENTATION_PLAN`:** `obrigatório` (provisionamento produtivo, segurança DNS/TLS/segredos, backup/restore real e plano de rollback).
+- **Critérios macro de aceite:** app em HTTPS com domínio próprio e `/api/health` monitorado externamente (`>= 99,5%` alvo); imagens via R2 (chaves UUIDv4) e e-mails reais (verificação, troca, reset, recibo) entregues via Resend; backup automático diário configurado e **ensaio real de restauração concluído em `<= 4h`**; Lighthouse Mobile 4G dentro das metas (`LCP <= 2,5s`, `INP <= 200ms`, `CLS <= 0,1`); transações reais de teste no Mercado Pago (Pix + Cartão + estorno com revogação automática) comprovadas; preparatórios iniciais de Itaberaí – GO revisados e validados ponta a ponta.
+- **Testes esperados / Rollback:** smoke tests pós-deploy, teste real de restore de backup, auditoria Lighthouse 4G, validação real de Pix + Cartão + estorno; rollback via reversão de release/container + desativação emergencial de checkout + restore de snapshot.
+- **Riscos, bloqueios e pendências:** depende da decisão humana da `ADR-004` e fechamento externo de `D01`–`D06` (enquadramento fiscal, conta comercial Mercado Pago, textos legais, canais WhatsApp/e-mail e acervo revisado).
+- **Status:** `bloqueado` *(bloqueio intencional de produção até concluir `INC-001`–`INC-003`, `ADR-004` e `D01`–`D06`; não bloqueia nenhum incremento anterior)*
 
 ---
 
 ## 8. Componentes e recortes por repositório/módulo
 
-Em `single-repo`, todas as entregas atuam sobre o repositório `app` (`.`) com documentação PDA em `docs/`:
+Em `single-repo`, toda implementação ocorre no repositório `app` (`.`) com documentação canônica em `docs/`:
 
-| Módulo interno (`src/`) | Responsabilidade | Features que o alteram |
+| Módulo interno (`src/`) | Responsabilidade | Itens que o alteram |
 |---|---|---|
-| `src/lib/db`, `src/lib/logger`, `src/lib/storage`, `src/lib/email` | Conexão Postgres/Drizzle, logs e adaptadores locais/cloud | `FND-001`, `FND-002`, `FEAT-010` |
-| `src/modules/auth` + `src/app/(auth)` | Identidade Better Auth, guards, sessões simultâneas, LGPD | `FND-003`, `FEAT-003`, `FEAT-009` |
-| `src/modules/catalog` + `src/app/(public)` | Bancas, concursos, cargos, matriz do edital e vitrine SEO | `FEAT-001`, `FEAT-007` |
-| `src/modules/questions` + `scripts/content-cli` | Questões, passagens, vínculo 2 camadas, importador, curadoria, versionamento, reportes, CLI IA | `FEAT-002`, `FEAT-004`, `FEAT-006`, `FEAT-009` |
-| `src/modules/study` + `src/app/(student)` | Degustação, Modo Estudo, Modo Simulado, pontuação/pesos, desempenho | `FEAT-004`, `FEAT-005`, `FEAT-007` |
-| `src/modules/billing` + `src/lib/payments` | `access_grants` (cortesia e pago), Pix Mercado Pago, webhooks, reconciliação, prorrogação | `FEAT-003`, `FEAT-008` |
-| `src/modules/admin` + `src/app/(admin)/admin` | Backoffice consolidado e trilha `audit_logs` | `FEAT-001`, `FEAT-002`, `FEAT-003`, `FEAT-004`, `FEAT-005`, `FEAT-008`, `FEAT-009` |
+| `src/lib/db`, `src/lib/logger`, `src/lib/storage`, `src/lib/email` | PostgreSQL/Drizzle, logs mascarados, `platform_error_events`, mídia local/R2 e e-mail local/Resend | `FND-001`, `FND-002`, `FEAT-010` |
+| `src/modules/auth` + `src/app/(auth)` + `src/app/(candidate)/conta` | Better Auth (sem `cookieCache`), verificação/troca de e-mail, sessão única + notices, LGPD | `FND-003`, `FEAT-003` |
+| `src/modules/catalog` + `src/app/(public)` | Bancas, concursos Pré-Edital, cargos/pesos, elegibilidade `ADR-003`, amostras, vitrine SEO/OG | `FEAT-001`, `FEAT-007` |
+| `src/modules/questions` + `src/lib/security/markdown.ts` | Acervo compartilhado (4/5 + Certo/Errado), JSON/CSV, ciclo editorial, revisões, takedown, reportes, avaliações | `FEAT-002`, `FEAT-004` |
+| `src/modules/study` + `src/app/(candidate)/{estudar,simulados,desempenho}` | Demo 5 questões, Modo Estudo, 3 formatos de Simulado, `reconcileExpiredAttempts`, histórico congelado, desempenho/regras | `FEAT-007`, `FEAT-004`, `FEAT-005` |
+| `src/modules/review` + `src/app/(candidate)/revisao` | RF08 completo: favoritas, Caderno de Erradas e listas pessoais | `FEAT-011` |
+| `src/modules/billing` + `src/lib/payments` | `access_grants` (cortesia/pago/troca Pré-Edital), Mercado Pago Pix+Cartão SAQ-A, webhooks, estorno duplicata, recibos | `FEAT-003`, `FEAT-008` |
+| `src/lib/security/rate-limit.ts` + `src/modules/admin` + `src/app/(admin)/admin` | `PostgresRateLimiter`, backoffice, auditoria `audit_logs`, KPIs comerciais/uso/qualidade e erros | `FEAT-001`–`FEAT-005`, `FEAT-008`, `FEAT-009` |
 
 ---
 
@@ -291,72 +302,74 @@ Em `single-repo`, todas as entregas atuam sobre o repositório `app` (`.`) com d
 ### Matriz de dependências
 | Item | Depende de | Desbloqueia |
 |---|---|---|
-| `FND-001` | Confirmação stack base | `FND-002` |
-| `FND-002` | `FND-001`, Docker/Postgres local | `FND-003` |
+| `FND-001` | Arquitetura aprovada *(Design Tokens do Paper recomendados antes)* | `FND-002` |
+| `FND-002` | `FND-001` | `FND-003` |
 | `FND-003` | `FND-002` | `FEAT-001`, `FEAT-003` |
-| `FEAT-001` | `FND-003` | `FEAT-002`, `FEAT-003` |
-| `FEAT-002` | `FEAT-001` | `FEAT-004`, `FEAT-006`, `FEAT-007` |
+| `FEAT-001` | `FND-003` | `FEAT-002`, `FEAT-003`, `FEAT-007` |
+| `FEAT-002` | `FEAT-001` | `FEAT-004`, `FEAT-007` |
 | `FEAT-003` | `FEAT-001` | `FEAT-004`, `FEAT-008`, `FEAT-009` |
-| `FEAT-004` | `FEAT-002`, `FEAT-003` | `FEAT-005`, `FEAT-007` |
-| `FEAT-005` | `FEAT-004` | `FEAT-009` |
-| `FEAT-006` | `FEAT-002` | Curadoria de lotes JSON (paralelo a `FEAT-004`/`005`) |
-| `FEAT-007` | `FEAT-002`, `FEAT-004` | `FEAT-008` |
+| `FEAT-007` | `FEAT-001`, `FEAT-002` | `FEAT-008` |
+| `FEAT-004` | `FEAT-002`, `FEAT-003` | `FEAT-005`, `FEAT-011` |
+| `FEAT-005` | `FEAT-004` | `FEAT-011`, `FEAT-009` |
+| `FEAT-011` | `FEAT-004`, `FEAT-005` | `FEAT-010` |
 | `FEAT-008` | `FEAT-003`, `FEAT-007` | `FEAT-009`, `FEAT-010` |
 | `FEAT-009` | `FEAT-003`, `FEAT-005`, `FEAT-008` | `FEAT-010` |
-| `FEAT-010` | `FEAT-008`, `FEAT-009`, `ADR-004` | Lançamento comercial em produção |
+| `FEAT-010` | `FEAT-008`, `FEAT-009`, `FEAT-011`, `ADR-004`, `D01`–`D06` | Liberação externa única do MVP (`DEC-26`) |
 
 ### Caminho crítico
-- **Caminho crítico até os primeiros testes reais com usuários (`INC-001`):**
-  `FND-001 → FND-002 → FND-003 → FEAT-001 → FEAT-002 → FEAT-004 → FEAT-005` *(com `FEAT-003` e `FEAT-006` executáveis em paralelo após `FEAT-001`/`FEAT-002`)*.
-- **Caminho crítico até vendas abertas em produção (`INC-002` + `INC-003`):**
-  `FEAT-004 → FEAT-007 → FEAT-008 → FEAT-009 → FEAT-010`.
+- **Caminho crítico principal do MVP:**
+  `FND-001 → FND-002 → FND-003 → FEAT-001 → FEAT-002 → FEAT-004 → FEAT-005 → FEAT-009 → FEAT-010`
+- **Trilhas paralelizáveis sem bloqueio:**
+  - `FEAT-003` pode avançar em paralelo a `FEAT-002` (logo após `FEAT-001`);
+  - `FEAT-007` pode avançar em paralelo a `FEAT-004` (logo após `FEAT-002`);
+  - `FEAT-008` pode avançar em paralelo a `FEAT-005`/`FEAT-011` (assim que `FEAT-003` e `FEAT-007` fecharem).
 
 ---
 
 ## 10. Infraestrutura e provisionamentos
 
-- **`INC-000` e `INC-001`:** 100% local (PostgreSQL em Docker Compose ou nativo + disco local para mídia + console para e-mails + chave LLM opcional apenas na máquina local para `FEAT-006`). Nenhum provisionamento pago ou em nuvem exigido.
-- **`INC-002`:** conta Sandbox do Mercado Pago (para testar webhooks e Pix em homologação local/túnel de teste).
-- **`INC-003` (`FEAT-010` — provisionamento adiado até `ADR-004`):** servidor/plataforma de hospedagem (VPS ou PaaS), PostgreSQL de produção com backup automatizado, bucket S3-compatível (ex.: Cloudflare R2), domínio + HTTPS, conta de e-mail transacional (ex.: Resend), monitoramento externo (`/api/health`) e credenciais de produção do Mercado Pago.
+- **`INC-000`, `INC-001` e `INC-002`:** 100% local (Docker `postgres:16` já instalado + disco local + `ConsoleEmailAdapter` + `PostgresRateLimiter`), sem nenhum custo de nuvem.
+- **`INC-003` (`FEAT-008`):** `MockPaymentAdapter` no CI/local + conta **Sandbox do Mercado Pago** para homologação de webhooks Pix/Cartão/estorno.
+- **`INC-004` (`FEAT-010` — `ADR-004`):** hospedagem comercial (Railway, Vercel Pro ou VPS), PostgreSQL 16 gerenciado/produção com backup automático diário, Cloudflare R2 (ou S3), Resend com domínio próprio (SPF/DKIM/DMARC), HTTPS, monitor externo de `/api/health` e credenciais comerciais do Mercado Pago (`D03`/`D04`).
 
 ---
 
 ## 11. Identidade e segurança aplicadas
 
-- **Autenticação base (`FND-003`):** Better Auth com sessões em PostgreSQL (cookies HTTP-only) e hash seguro de senha.
-- **Autorização (`FND-003` + `FEAT-003`):** RBAC (`admin` vs. `student`) + ABAC server-side (`requireActivePositionAccess` checando `access_grants`).
-- **Segurança de mídia e conteúdo (`FND-002`, `FEAT-002`, `FEAT-004`):** bloqueio de Path Traversal em `/api/media`, sanitização de Markdown contra XSS, UUID não enumerável para imagens de questões e projeção estrita sem `is_correct`/explicações em DTOs de resolução (`RN08`).
-- **Segurança financeira e anti-abuso (`FEAT-008`, `FEAT-009`):** validação HMAC + `webhook_events` idempotente + consulta na API do Mercado Pago, lock/índice parcial contra Pix duplicado, limite de sessões simultâneas com aviso amigável e rate limiting.
+- **Identidade (`FND-003`, `FEAT-003`):** Better Auth sobre PostgreSQL com `session.cookieCache` desabilitado, `requireEmailVerification: true`, troca de e-mail verificada, `role`/`status` `input: false`, `scripts/seed-admin.ts`, 1 sessão simultânea + `revoked_session_notices` (cookie assinado + `__Secure-` + pruning), suspensão imediata e anonimização LGPD.
+- **Autorização (`FND-003`, `FEAT-003`, `FEAT-004`, `FEAT-005`, `FEAT-011`):** RBAC (`admin` vs `candidate`) + ABAC server-side (`requireActivePositionAccess`).
+- **Segurança de conteúdo e mídia (`FND-002`, `FEAT-002`, `FEAT-004`, `FEAT-005`, `FEAT-007`):** anti-Path Traversal + *magic bytes* + UUIDv4 CDN, Markdown sanitizado, projeção estrita `QuestionForSolvingDTO` sem gabarito e isolamento da amostra de 5 questões.
+- **Segurança financeira e anti-abuso (`FEAT-008`, `FEAT-009`):** Mercado Pago SAQ-A (zero PAN/CVV no servidor), HMAC + `webhook_events` com *allowlist* anti-PII + `fetchPaymentStatus`, `pg_advisory_xact_lock` em checkout e webhook, estorno externo fora de transação e `PostgresRateLimiter` (com pruning lazy).
 
 ---
 
 ## 12. Contratos e coordenação
 
-- **Fronteiras de porta (`src/lib/*`):** `StorageProvider` e `EmailProvider` definidos em `FND-002` (com adaptadores locais) e estendidos para nuvem apenas em `FEAT-010`; `PaymentProvider` definido apenas na entrada de `FEAT-008` (`TP-RVW-007`).
-- **Contrato de importação (`QuestionBatchImportSchema`):** definido em `FEAT-002` e reutilizado diretamente por `FEAT-006` (CLI offline) garantindo zero descompasso entre geração e importação.
-- **DTOs de estudo (`QuestionForSolving` vs. `AnswerFeedbackDTO` / `MockExamResultDTO`):** definidos em `FEAT-004` e reutilizados por `FEAT-005` (Simulado) e `FEAT-007` (Degustação).
+- **Portas (`src/lib/*`):** `StorageProvider` e `EmailProvider` criados em `FND-002` (adaptadores cloud só em `FEAT-010`); `PaymentProvider` criado apenas na entrada de `FEAT-008` (`TP-RVW-007`); `RateLimiter` (`PostgresRateLimiter`) criado em `FEAT-009`.
+- **Serviço de elegibilidade (`getEligibleQuestionsQuery`):** contrato único definido em `FEAT-001` e consumido por `FEAT-002` (contagem/alertas), `FEAT-004` (Modo Estudo), `FEAT-005` (Simulados) e `FEAT-007` (vitrine).
+- **DTOs de resolução (`QuestionForSolvingDTO` vs `QuestionFeedbackDTO`):** definidos em `FEAT-007`/`FEAT-004` e reutilizados integralmente por `FEAT-005` e `FEAT-011`.
+- **Reconciliação de simulados (`reconcileExpiredAttempts`):** definida em `FEAT-005` e consumida nos KPIs de `FEAT-009`.
 
 ---
 
 ## 13. Testes por incremento
 
-*(Detalhamento completo de comandos e gates será consolidado em `docs/testing/QUALITY_PLAN.md` no `pda:quality`.)*
+*(Detalhamento de riscos `QRSK-###`, comandos `QCMD-###` e homologação `QHML-###` consolidado em `docs/testing/QUALITY_PLAN.md` no `/pda-quality`.)*
 
-- **`INC-000`:** smoke unitário Vitest, integração de `/api/health`, segurança anti-Path Traversal em `/api/media`, autenticação/RBAC (`student` vs. `admin`) e CI (`lint`, `typecheck`, `test`, `next build` seguro sem banco).
-- **`INC-001`:** testes unitários do vínculo em 2 camadas, schema de importação JSON, cálculo de pontuação/pesos/anulação e output do CLI mockado; integração de `requireActivePositionAccess`, sigilo de gabarito, filtro *"somente que errei"*, versionamento e retomada de simulado via `attempt_questions`; Playwright E2E mobile (360px) de estudo + simulado + admin cortesia.
-- **`INC-002`:** integração de isolamento da degustação anônima, validação HMAC/idempotência/corrida de Pix/reconciliação/revogação por reembolso, validade mínima 180 dias, prorrogação em lote, limite de sessões com aviso amigável, rate limiting e anonimização LGPD; E2E da degustação e checkout simulado.
-- **`INC-003`:** smoke tests pós-deploy HTTPS, teste comprovado de backup e restauração do banco, auditoria Lighthouse 4G mobile e teste real ponta a ponta com Pix + estorno.
+- **`INC-000`:** smoke Vitest, integração `/api/health`, `platform_error_events`, anti-Path Traversal/upload em `/api/media`, Better Auth (sem cache, `email_verified`, `role` travado, RBAC) e CI verde (`lint`, `typecheck`, integração com `postgres:16`, `next build` sem banco).
+- **`INC-001`:** unitários de elegibilidade `ADR-003`, parser JSON/CSV e XSS; integração de trava de venda/alertas, índice único de gabarito, ciclo editorial, takedown, sessão única (dev + `__Secure-`), troca de e-mail, LGPD anti-PII, cortesia/suspensão, isolamento da demo 5 questões e `UNIQUE NULLS NOT DISTINCT`; E2E Playwright `360×800` da vitrine + demo.
+- **`INC-002`:** unitários de recomendações e pontuação ponderada/simples; integração de sigilo de gabarito, reporte, avaliação 1–5, limite 1 simulado ativo, `reconcileExpiredAttempts`, histórico congelado com selos e RF08 completo (favoritas, erradas, listas pessoais); E2E Playwright `360×800` de estudo + simulado + revisão.
+- **`INC-003`:** unitários de validade/adiamento e *allowlist* anti-PII; integração/contrato de `pg_advisory_xact_lock` (checkout + webhook), troca Pix↔Cartão, HMAC, idempotência, duplicata tardia + estorno fora da transação, revogação estorno/chargeback, troca Pré-Edital, `PostgresRateLimiter` (com pruning) e precisão de KPIs com cortesia isolada; E2E checkout simulado + Sandbox Mercado Pago.
+- **`INC-004`:** smoke HTTPS pós-deploy, adaptadores R2/Resend reais, **ensaio real de restauração de backup (`RTO <= 4h`)**, auditoria **Lighthouse Mobile 4G** e teste real de Pix + Cartão + estorno no Mercado Pago.
 
 ---
 
 ## 14. Migração, rollout e rollback
 
-- **Migração de banco:** migrations incrementais do Drizzle aplicadas a cada feature que altera o schema; sem base legada a migrar (`Não aplicável` para migração de legado).
-- **Rollout progressivo:**
-  1. Uso local/restrito por primeiros testadores com acesso cortesia após `INC-001`.
-  2. Validação completa de vitrine, degustação e Pix em Sandbox após `INC-002`.
-  3. Abertura pública comercial somente após conclusão e gate de produção de `INC-003`.
-- **Rollback:** em `INC-000`–`INC-002`, reversão via Git/migrations locais; em `INC-003` (produção), reversão de release/container + desativação emergencial de checkout + restauração de snapshot/backup validado.
+- **Migração de dados legados:** `Não aplicável` (projeto greenfield).
+- **Migração de schema:** migrations incrementais Drizzle aplicadas a cada feature; padrão *expand-and-contract* em produção.
+- **Rollout (`DEC-26` — entrega única externa):** construção e validação interna por incremento (`INC-000` → `INC-003`) em ambiente local/homologação, culminando na **liberação externa única** após aprovação integral de `INC-004` (iniciando validação prática em modo Pré-Edital com testadoras de Itaberaí – GO e abrindo vendas comerciais após `D01`–`D06`).
+- **Rollback:** em `INC-000`–`INC-003`, reversão via Git/migrations locais; em `INC-004` (produção), reversão de release/container + desativação emergencial de checkout + restauração de backup validado (`RPO <= 24h`, `RTO <= 4h`).
 
 ---
 
@@ -364,77 +377,76 @@ Em `single-repo`, todas as entregas atuam sobre o repositório `app` (`.`) com d
 
 | Item / Capacidade | Classificação | Alocação / Motivo |
 |---|---|---|
-| Base local, Estudo, Simulado (2 formatos), Curadoria JSON, Acesso Cortesia | `necessário` | `INC-000` + `INC-001` — menor entrega validável com usuários reais |
-| Script CLI local com IA para agilizar curadoria | `recomendado` | `INC-001` (`FEAT-006`) — não bloqueia o app, mas acelera carga de questões |
-| Vitrine SEO, 5 questões grátis, Pix R$ 19,90, Sessões simultâneas, LGPD | `necessário` | `INC-002` — necessário para venda aberta |
-| Infraestrutura, adaptadores cloud, HTTPS, backup/restore | `necessário` (`bloqueado` até `ADR-004`) | `INC-003` — gate obrigatório antes de produção pública |
-| Recálculo retroativo automático de gabarito (Nível 2) | `recomendado` (condicional) | Avaliado em `FEAT-009` — adiado do Bloco 1A para evitar complexidade precoce |
-| Perfil separado `reviewer` | `futuro` | `role` nasce extensível; `student` + `admin` bastam inicialmente (`PRD-RVW-008`) |
-| Combos, cupons, cartão, Google OAuth, favoritas, provas anteriores dedicadas, Certo/Errado, avaliações | `futuro` | Evolução v1.1 pós-validação de 30–50 vendas (`PRD.md` Seção 8) |
-| IA sob demanda pro aluno, modo offline, ranking, gamificação, notificações | `futuro` | Evolução v2.0 (`PRD.md` Seção 8) |
+| Fundação local, Auth verificado + sessão única + LGPD, Catálogo/Elegibilidade, Questões JSON/CSV + ciclo editorial + takedown, Vitrine SEO + 5 grátis | `necessário` | `INC-000` + `INC-001` — base operacional e descoberta pública |
+| Modo Estudo, 3 formatos de Simulado + histórico congelado, Revisão completa RF08, Desempenho/regras, Reporte e Avaliação 1–5 | `necessário` | `INC-002` — proposta de valor pedagógica completa do MVP (`DEC-01`–`DEC-05`) |
+| Mercado Pago Pix + Cartão SAQ-A, validade Pré-Edital/adiamento, estorno/chargeback, troca Pré-Edital, `PostgresRateLimiter`, KPIs/erros | `necessário` | `INC-003` — monetização segura e governança operacional (`DEC-09`–`DEC-14`) |
+| Infraestrutura produção (`ADR-004`), R2/Resend, HTTPS, backup/restore, Lighthouse 4G, carga Itaberaí | `necessário` (`bloqueado` até `INC-003` + `ADR-004`/`D01`–`D06`) | `INC-004` — gate obrigatório da entrega única externa (`DEC-26`) |
+| Script CLI dedicado de IA (`FEAT-006` antiga) e recálculo retroativo Nível 2 | `removido` | Removidos por `DEC-23` (import direto JSON/CSV) e `DEC-19` (histórico congelado com selos) |
+| Upload direto de PDF no painel, imagens nas alternativas, perfis `Editor`/`Suporte`, tickets internos, NFS-e automática, recomendações/análise avançadas com IA | `futuro` | Fase 2 — expansão regional de municípios de Goiás (`PRD.md` Seção 8.1 e 17) |
+| Professor com IA, modo offline, ranking, gamificação, plano automático, notificações, combos/cupons, app nativo | `futuro` | Fase 3 — consolidação estadual/federal (`PRD.md` Seções 8.1, 8.3 e 17) |
 
 ---
 
 ## 16. Riscos, bloqueios e decisões pendentes
 
-### Riscos principais
-- **Disponibilidade de Docker/PostgreSQL local (`TP-RVW-006`):** pode atrasar `FND-002` se não verificado antes de `$pda-increment-zero`.
-- **Falta de questões revisadas para teste real:** o sistema em `INC-001` só gera valor real se houver um lote inicial (ex.: 50–100 questões revisadas do cargo prioritário de Itaberaí).
-- **Mudança de banca ou conteúdo após saída do edital oficial:** mitigado pela edição livre de banca e matriz em `FEAT-001` sem perda das questões gerais.
-- **Atraso na definição da hospedagem de produção:** aceito conscientemente; `INC-003` permanece isolado ao final sem travar `INC-000`, `INC-001` ou `INC-002`.
+### Riscos principais do roadmap
+- **Densidade do MVP sob entrega única externa (`DEC-26` / `PRD-RVW-010`):** 10 features verticais densas até a liberação externa; mitigado por execução estritamente sequencial por incremento interno, sem abrir novas features em paralelo descontrolado, e mantendo visibilidade de prazo frente ao edital de Itaberaí – GO.
+- **Acervo inicial revisado (`D02`):** a prontidão de venda pública depende de atingir o mínimo configurável (ref. 100 questões válidas cobrindo todas as disciplinas por cargo) com explicações próprias; mitigado permitindo iniciar a carga em JSON/CSV logo após concluir `FEAT-002` (`INC-001`), em paralelo à construção de `INC-002`/`INC-003`.
+- **Dependências comerciais/legais externas (`D01`, `D03`–`D06`):** enquadramento contábil/fiscal, credenciais produtivas do Mercado Pago, textos legais e canais WhatsApp/e-mail podem atrasar `INC-004` se deixados para a última semana; iniciar tratativa paralela já durante `INC-002`.
 
-### Decisões pendentes para validação humana
-1. Confirmar disponibilidade de Docker Desktop ou preferência por PostgreSQL nativo local antes de `$pda-increment-zero`.
-2. Confirmar se o recálculo retroativo de gabarito (Nível 2) entra em `FEAT-009` ou permanece simplificado (apenas anulação/nova versão).
-3. Antes de `FEAT-008`: confirmar credenciais e campos de pagador (CPF) no Mercado Pago e textos legais (`D05`).
-4. Antes de `FEAT-010` (`INC-003`): decidir topologia definitiva de produção (`ADR-004`).
+### Decisões pendentes (nenhuma bloqueia `INC-000`–`INC-003`)
+1. **Antes do `INC-000` (opcional mas recomendado):** aprovar o Design Brief e criar Design Tokens + telas-chave no Paper (`apple-design`) para alimentar `FND-001`.
+2. **Antes de `INC-004` (`FEAT-010`):** fechar `ADR-004` (Railway vs. Vercel Pro vs. VPS + domínio) e concluir `D01`–`D06`.
+3. **Após `INC-000`:** atualizar `docs/inputs/ARCHITECTURE_STANDARDS.md` com stack confirmada e comandos reais e rodar `/pda-bootstrap`.
 
 ---
 
 ## 17. Artefatos e prontidão por feature
 
-### Matriz de rastreabilidade PRD → Feature
-| Requisito / Regra do PRD | Features responsáveis |
+### Matriz de rastreabilidade PRD v3.0 → Features
+| Requisito / Regra do PRD v3.0 | Itens responsáveis |
 |---|---|
-| `RF01` (Auth, perfil, histórico de acessos, sessões simultâneas) | `FND-003`, `FEAT-003`, `FEAT-009` |
-| `RF02` (Catálogo público, SEO, Open Graph, degustação 5 questões sem login) | `FEAT-001`, `FEAT-002`, `FEAT-007` |
-| `RF03` + `RN01`–`RN05` (Checkout Pix R$ 19,90, webhooks, reconciliação, validade, reembolso) | `FEAT-008` |
-| `RF04` + `RN09`–`RN12` (Banco de questões, 2 camadas, curadoria IA 6 critérios, versionamento, compliance) | `FEAT-002`, `FEAT-006`, `FEAT-009` |
-| `RF05` + `RN08` (Modo Estudo, filtro de erros, feedback imediato, sigilo de gabarito) | `FEAT-004` |
-| `RF06` + `RN13` (Modo Simulado 2 formatos, pesos, retomada, histórico imutável) | `FEAT-005` |
-| `RF07` (Painel de desempenho, 3 pontos fracos, reporte de erro) | `FEAT-004`, `FEAT-005` |
-| `RF08` + `RN06` (Backoffice, importador JSON, cortesia, fila de reportes, pedidos, prorrogação) | `FEAT-001`, `FEAT-002`, `FEAT-003`, `FEAT-004`, `FEAT-005`, `FEAT-008` |
-| `RNF01`–`RNF06` (Mobile 360px, 4G, segurança, backup/monitoramento, SEO, LGPD/CDC) | `FND-001`, `FND-002`, `FEAT-007`, `FEAT-009`, `FEAT-010` |
+| `RF01` + `RN11` + `RN12` (`DEC-21`, `DEC-22`, `DEC-24` — conta verificada, sessão única, troca e-mail, LGPD, Minhas Compras) | `FND-003`, `FEAT-003`, `FEAT-008` |
+| `RF02` + `RF03` + `RN06` (`DEC-06`, `DEC-08`, `DEC-13`, `DEC-17`, `DEC-25` — catálogo, pesos, Pré-Edital, SEO/OG, 5 grátis, trava venda) | `FEAT-001`, `FEAT-007` |
+| `RF04` + `RN01`–`RN05` (`DEC-09`–`DEC-13` — Pix + Cartão SAQ-A, recompra bloqueada, webhooks, validade/adiamento, estorno/chargeback, troca Pré-Edital) | `FEAT-008` |
+| `RF05` + `RN07` + `RN08` + `RN10` (`DEC-15`, `DEC-16`, `DEC-20`, `DEC-23` — banco compartilhado, 4/5 + Certo/Errado, JSON/CSV, ciclo editorial, takedown) | `FEAT-001`, `FEAT-002` |
+| `RF06` + `RN09` (`DEC-01`, `DEC-02`, `DEC-17`, `DEC-18`, `DEC-19` — Modo Estudo, 3 formatos de Simulado, sigilo, cronômetro, histórico congelado com selos) | `FEAT-004`, `FEAT-005` |
+| `RF07` (`DEC-04`, `DEC-05` — desempenho, evolução temporal, recomendações por regras, reporte de erro e avaliação 1–5 estrelas) | `FEAT-004`, `FEAT-005` |
+| `RF08` (`DEC-03` — Revisão completa: favoritas, Caderno de Erradas e listas pessoais) | `FEAT-011` |
+| `RF10` + Seção 12.2 (`DEC-14`, `DEC-22`, `DEC-23` — painel admin completo, cortesia auditada isolada do faturamento, KPIs e erros) | `FEAT-001`, `FEAT-002`, `FEAT-003`, `FEAT-004`, `FEAT-005`, `FEAT-008`, `FEAT-009` |
+| `RNF01`–`RNF06` (`DEC-07`, `DEC-25` — mobile ≥ 360px instalável, 4G, segurança, rate limiting, backups diários/restore, LGPD/CDC) | `FND-001`, `FND-002`, `FEAT-003`, `FEAT-007`, `FEAT-009`, `FEAT-010` |
 
-### Matriz de artefatos e prontidão
+### Matriz de artefatos e prontidão por item
 | ID | Incremento | Trilha | `FEATURE_SPEC.md` | `IMPLEMENTATION_PLAN.md` | Diretório canônico | Prontidão |
 |---|---|---|---|---|---|---|
-| `FND-001`..`003` | `INC-000` | `média` | Dispensável | Dispensável | `docs/implementation/` (`TASK-INC0-*`) | Pronto para `$pda-increment-zero` |
-| `FEAT-001` | `INC-001` | `média` | Obrigatória | Dispensável | `docs/features/FEAT-001/` | Aguarda `INC-000` |
+| `FND-001`..`003` | `INC-000` | `média` | Dispensável | Dispensável | `docs/planning/TASK_BREAKDOWN.md` (`TASK-INC0-*`) | Pronto para `/pda-increment-zero` |
+| `FEAT-001` | `INC-001` | `média` | Obrigatória | Recomendado | `docs/features/FEAT-001/` | Aguarda `INC-000` |
 | `FEAT-002` | `INC-001` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-002/` | Aguarda `FEAT-001` |
-| `FEAT-003` | `INC-001` | `média` | Obrigatória | Recomendado | `docs/features/FEAT-003/` | Aguarda `FEAT-001` |
-| `FEAT-004` | `INC-001` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-004/` | Aguarda `FEAT-002`, `FEAT-003` |
-| `FEAT-005` | `INC-001` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-005/` | Aguarda `FEAT-004` |
-| `FEAT-006` | `INC-001` | `leve` | Recomendada | Dispensável | `docs/features/FEAT-006/` | Aguarda `FEAT-002` |
-| `FEAT-007` | `INC-002` | `média` | Obrigatória | Dispensável | `docs/features/FEAT-007/` | Aguarda `FEAT-002`, `FEAT-004` |
-| `FEAT-008` | `INC-002` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-008/` | Aguarda `FEAT-003`, `FEAT-007` |
-| `FEAT-009` | `INC-002` | `média` | Obrigatória | Recomendado | `docs/features/FEAT-009/` | Aguarda `FEAT-003`, `FEAT-005`, `FEAT-008` |
-| `FEAT-010` | `INC-003` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-010/` | Bloqueado até `INC-002` + `ADR-004` |
+| `FEAT-003` | `INC-001` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-003/` | Aguarda `FEAT-001` |
+| `FEAT-007` | `INC-001` | `média` | Obrigatória | Dispensável | `docs/features/FEAT-007/` | Aguarda `FEAT-001`, `FEAT-002` |
+| `FEAT-004` | `INC-002` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-004/` | Aguarda `FEAT-002`, `FEAT-003` |
+| `FEAT-005` | `INC-002` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-005/` | Aguarda `FEAT-004` |
+| `FEAT-011` | `INC-002` | `média` | Obrigatória | Dispensável | `docs/features/FEAT-011/` | Aguarda `FEAT-004`, `FEAT-005` |
+| `FEAT-008` | `INC-003` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-008/` | Aguarda `FEAT-003`, `FEAT-007` |
+| `FEAT-009` | `INC-003` | `média` | Obrigatória | Dispensável | `docs/features/FEAT-009/` | Aguarda `FEAT-003`, `FEAT-005`, `FEAT-008` |
+| `FEAT-010` | `INC-004` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-010/` | Bloqueado até `INC-003` + `ADR-004`/`D01`–`D06` |
 
 ---
 
 ## 18. Critérios para detalhamento e conclusão dos incrementos
 
-- **Critério para detalhar uma feature (`$pda-prepare`):** dependências diretas concluídas (ou contrato estável), `FEATURE_SPEC.md` criada (e `IMPLEMENTATION_PLAN.md` quando obrigatório) e decomposição em tarefas executáveis `TASK-FEAT###-###` em `docs/features/<FEAT-ID>/TASK_BREAKDOWN.md`.
-- **Conclusão de `INC-000`:** todas as `TASK-INC0-###` validadas (`$pda-validate`), `/api/health` retornando `200 OK`, auth/RBAC e anti-Path Traversal verificados e CI verde.
-- **Conclusão de `INC-001`:** `FEAT-001` a `FEAT-006` validadas; usuário com acesso cortesia consegue estudar no celular, responder questões no Modo Estudo (com filtro de erros e reporte), concluir Simulado Oficial e Rápido (retomando após fechar) e consultar seu painel de desempenho.
-- **Conclusão de `INC-002`:** `FEAT-007` a `FEAT-009` validadas; vitrine SEO + 5 questões grátis sem login, ciclo completo Pix/webhook/reconciliação/reembolso testado em Sandbox, limite de sessões com aviso e LGPD validados.
-- **Conclusão de `INC-003`:** `FEAT-010` validada com `ADR-004` aprovada, HTTPS, backup/restore testados, Lighthouse 4G aprovado e homologação real de Pix/estorno concluída.
+- **Critério para detalhar uma feature (`$pda-prepare`):** dependências diretas concluídas (ou contrato estável), `FEATURE_SPEC.md` criada em `docs/features/<FEAT-ID>/` (referenciando telas aprovadas no Paper quando aplicável), `IMPLEMENTATION_PLAN.md` criado quando obrigatório e decomposição em tarefas `TASK-FEAT###-###` em `docs/features/<FEAT-ID>/TASK_BREAKDOWN.md`.
+- **Conclusão de `INC-000`:** todas as `TASK-INC0-###` validadas (`$pda-validate`), Docker Postgres + migrations + `/api/health` (`200 OK`), Better Auth seguro (sem `cookieCache`), anti-Path Traversal e CI verde com `postgres:16` e build sem banco.
+- **Conclusão de `INC-001`:** `FEAT-001`, `FEAT-002`, `FEAT-003` e `FEAT-007` validadas — catálogo/elegibilidade, importação JSON/CSV + ciclo editorial + takedown, conta verificada/sessão única/LGPD/cortesia e vitrine SEO + 5 questões grátis operando em 360px.
+- **Conclusão de `INC-002`:** `FEAT-004`, `FEAT-005` e `FEAT-011` validadas — Modo Estudo, 3 formatos de Simulado com `reconcileExpiredAttempts` e histórico congelado com selos, Revisão completa RF08, desempenho/regras, reporte e avaliação 1–5 estrelas.
+- **Conclusão de `INC-003`:** `FEAT-008` e `FEAT-009` validadas — ciclo completo Mercado Pago Pix + Cartão (troca na mesma `order`, webhook tardio com estorno externo, validade Pré-Edital/adiamento, revogação estorno/chargeback), `PostgresRateLimiter` e painel completo de KPIs/erros.
+- **Conclusão de `INC-004` (Gate de Lançamento Único):** `FEAT-010` validada com `ADR-004` fechada, `D01`–`D06` prontas, backup diário + restore comprovado (`RTO <= 4h`), Lighthouse 4G aprovado, homologação real de Pix + Cartão + estorno e acervo inicial de Itaberaí – GO revisado.
 
 ---
 
 ## 19. Próximas ações
 
-1. Executar **`$pda-quality` (P-08)** para gerar `docs/testing/QUALITY_PLAN.md` alinhado às features `FEAT-001`–`FEAT-010` e aos riscos identificados.
-2. Quando o dono do produto autorizar iniciar o código (confirmando Docker/PostgreSQL local), executar **`$pda-increment-zero`** para decompor `INC-000` em tarefas executáveis `TASK-INC0-###` e criar `docs/implementation/PROJECT_STATE.md`.
-3. Ao finalizar `INC-000`, preparar e executar sequencialmente o Bloco 1A (`$pda-prepare FEAT-001` → `$pda-run` → `$pda-validate`), avançando até colocar os primeiros usuários estudando com acesso cortesia.
+1. Executar **`/pda-quality` (P-08)** para reemitir `docs/testing/QUALITY_PLAN.md` alinhado aos incrementos `INC-000`–`INC-004` e às 10 features deste Development Plan v2.0.
+2. Criar o **Design System e as telas-chave no Paper (`apple-design`)** em um novo chat dedicado, lendo `PRD.md` v3.0, `TECHNICAL_PLAN.md` v2.1 e este `DEVELOPMENT_PLAN.md` v2.0 (para alimentar `FND-001` e os `/pda-prepare` futuros).
+3. Executar **`/pda-increment-zero`** para reemitir `docs/planning/TASK_BREAKDOWN.md` com as tarefas executáveis `TASK-INC0-###` e inicializar `docs/implementation/PROJECT_STATE.md`.
+4. Executar e validar `INC-000` (`/pda-run` + `/pda-validate`), atualizar `docs/inputs/ARCHITECTURE_STANDARDS.md` e rodar `/pda-bootstrap` antes de iniciar `/pda-prepare FEAT-001`.
