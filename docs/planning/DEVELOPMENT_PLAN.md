@@ -430,6 +430,9 @@ Em `single-repo`, toda implementação ocorre no repositório `app` (`.`) com do
 | `FEAT-008` | `INC-003` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-008/` | Aguarda `FEAT-003`, `FEAT-007` |
 | `FEAT-009` | `INC-003` | `média` | Obrigatória | Dispensável | `docs/features/FEAT-009/` | Aguarda `FEAT-003`, `FEAT-005`, `FEAT-008` |
 | `FEAT-010` | `INC-004` | `completa` | Obrigatória | Obrigatório | `docs/features/FEAT-010/` | Bloqueado até `INC-003` + `ADR-004`/`D01`–`D06` |
+| `FEAT-012` | `Pré-MVP (Validação)` | `média` | Obrigatória | Obrigatório | `docs/features/FEAT-012/` | Pronta para execução (`TASK-INC0-001` concluída; validação Fake Door · Lista VIP sem banco) |
+
+> **Adendo `FEAT-012` (2026-12-29):** Feature enxuta de validação de demanda regional (Landing Page Prefeituras de Goiás · Lista VIP / Fake Door sem cobrança e sem dependência de PostgreSQL/Auth), inserida sobre `TASK-INC0-001` por decisão do dono do produto para validar interesse real antes de investir no restante de `INC-000`–`INC-004`, mantendo intacto o roadmap `FEAT-001`–`FEAT-011`.
 
 ---
 
