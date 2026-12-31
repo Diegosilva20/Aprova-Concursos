@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design Tokens oficiais — Aprova Concursos (MVP v3)
+ * Fonte: Paper (01MB1HZ9JK3029EXA9DWT3209C · artboard 00 · Design System & Tokens)
+ * contentHash.tokens: 91a95d2e
+ */
+@theme {
+  /* Cores de superfície e texto (light) */
+  --color-bg: #FFFFFF;
+  --color-bg-grouped: #F5F8FC;
+  --color-bg-cell: #FFFFFF;
+  --color-fill-2: #EBF1F8;
+  --color-separator: #DCE5F0;
+  --color-label: #0F1C2E;
+  --color-label-2: #4B5B70;
+  --color-placeholder: #516175;
+  --color-label-3: #93A3B8;
+
+  /* Cores de marca e destaque (azul institucional) */
+  --color-accent-fill: #0072CE;
+  --color-accent-text: #0066B8;
+  --color-accent-text-soft: #005CA8;
+  --color-accent-bright: #0EA5E9;
+  --color-accent-soft: #E6F4FF;
+
+  /* Cores semânticas (contraste WCAG AA) */
+  --color-green-fill: #157347;
+  --color-green-text: #11613B;
+  --color-green-soft: #E7F6EE;
+  --color-amber-text: #925400;
+  --color-amber-text-soft: #7D4700;
+  --color-amber-icon: #D98A00;
+  --color-amber-soft: #FEF4DC;
+  --color-red-fill: #C92A2A;
+  --color-red-text: #A82020;
+  --color-red-soft: #FDECEC;
+
+  /* Superfícies translúcidas */
+  --color-glass-bg: rgb(255 255 255 / 82%);
+  --color-glass-border: rgb(220 229 240 / 90%);
+
+  /* Cores modo escuro */
+  --color-dark-bg-grouped: #0B1017;
+  --color-dark-bg-cell: #151C26;
+  --color-dark-label: #F2F6FB;
+  --color-dark-label-2: #A6B5C9;
+  --color-dark-accent-fill: #0074D4;
+  --color-dark-accent-text: #5BB8FF;
+
+  /* Escala tipográfica */
+  --text-caption-2: 11px;
+  --text-caption-1: 12px;
+  --text-footnote: 13px;
+  --text-subhead: 15px;
+  --text-callout: 16px;
+  --text-body: 17px;
+  --text-title-3: 20px;
+  --text-title-2: 22px;
+  --text-title-1: 28px;
+  --text-large-title: 34px;
+
+  /* Pesos tipográficos */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Tracking */
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.01em;
+  --tracking-wider: 0.02em;
+
+  /* Alturas de linha */
+  --leading-caption-2: 13px;
+  --leading-caption-1: 16px;
+  --leading-footnote: 18px;
+  --leading-subhead: 20px;
+  --leading-callout: 21px;
+  --leading-body: 22px;
+  --leading-question: 24px;
+  --leading-title-3: 25px;
+  --leading-title-2: 28px;
+  --leading-title-1: 34px;
+  --leading-large-title: 41px;
+
+  /* Opacidades */
+  --opacity-subtle: 12%;
+  --opacity-muted: 40%;
+  --opacity-glass: 82%;
+
+  /* Breakpoints mobile-first (a partir de 360px) */
+  --breakpoint-mobile-min: 360px;
+  --breakpoint-mobile: 390px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 900px;
+
+  /* Containers */
+  --container-tabbar: 358px;
+  --container-content: 720px;
+
+  /* Espaçamentos */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+
+  /* Raios */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-tabbar: 28px;
+  --radius-pill: 999px;
+}
+
+/* Mapeamento dinâmico de fontes next/font e tokens semânticos shadcn/ui */
+@theme inline {
+  --font-display: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --background: #F5F8FC;
+  --foreground: #0F1C2E;
+  --card: #FFFFFF;
+  --card-foreground: #0F1C2E;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F1C2E;
+  --primary: #0072CE;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EBF1F8;
+  --secondary-foreground: #0F1C2E;
+  --muted: #EBF1F8;
+  --muted-foreground: #4B5B70;
+  --accent: #E6F4FF;
+  --accent-foreground: #005CA8;
+  --destructive: #C92A2A;
+  --destructive-foreground: #FFFFFF;
+  --border: #DCE5F0;
+  --input: #DCE5F0;
+  --ring: #0072CE;
+  --radius: 14px;
+}
+
+.dark {
+  --background: #0B1017;
+  --foreground: #F2F6FB;
+  --card: #151C26;
+  --card-foreground: #F2F6FB;
+  --popover: #151C26;
+  --popover-foreground: #F2F6FB;
+  --primary: #0074D4;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1E2836;
+  --secondary-foreground: #F2F6FB;
+  --muted: #1E2836;
+  --muted-foreground: #A6B5C9;
+  --accent: #102A43;
+  --accent-foreground: #5BB8FF;
+  --destructive: #C92A2A;
+  --destructive-foreground: #FFFFFF;
+  --border: #253244;
+  --input: #253244;
+  --ring: #5BB8FF;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-width: 320px;
+    overflow-x: clip;
+  }
+}
